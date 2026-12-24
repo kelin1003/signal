@@ -1,69 +1,101 @@
-const components = [
-  ['Action', 'Run a command or open a destination.', 'M6 3l14 9-6 1 4 6-3 2-4-6-3 5z'],
-  ['Filter', 'Narrow a set of results.', 'M3 5h18M6 12h12M9 19h6'],
-  ['Status', 'Pair a state with text and shape.', 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6'],
-  ['Metric', 'Show a value, unit and timestamp.', 'M4 20v-7m8 7V4m8 16V9'],
-  ['Table', 'Compare sites and sort readings.', 'M3 4h18v16H3zM3 9h18M3 14h18M10 9v11'],
-  ['Trend', 'Inspect time series and missing data.', 'M3 18l5-7 5 3 8-10M3 21h18'],
-  ['Dialog', 'Inspect details without losing your place.', 'M3 5h18v14H3zM3 10h18M16 7.5h1'],
-  ['Notice', 'Explain a change and the next step.', 'M12 3L2 20h20zM12 10v4m0 3v.1'],
+import catalogue from '@signal/ui/catalogue.json' with { type: 'json' };
+import { replayMinutes, snapshot } from '@signal/incident-model';
+import * as art from './art.mjs';
+
+export const directions = ['Precision','Relay','Atlas','Fusion','Folio'];
+const codes = ['A','B','C','D','E'];
+const descriptions = ['Trigger a command','Narrow the results','Communicate state','Present a reading','Compare records','Explore a time series','Inspect details','Explain a change'];
+const foundations = ['Color','Typography','Spacing'];
+const frames = replayMinutes.map(m => {
+  const { time, north } = snapshot(m);
+  return { ...north, time };
+});
+const wordmark = `<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14v6m6.5-12v16M16 11v10M22.5 4v22M29 13v5" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>`;
+const search = `<button class="search" aria-keyshortcuts="/" aria-label="Search documentation"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>`;
+const links = `<a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#example">Playground</a>`;
+const previews = [
+  '<div class="swatches">'+['text','brand','mid','pale','wash'].map(key=>`<i style="background:var(--${key==='text'||key==='brand'?'sg-':''}${key})"></i>`).join('')+'</div>',
+  '<div class="type">Aa <span>0123</span></div>',
+  '<div class="scale">'+[4,8,12,16,24,32].map(n=>`<i style="width:${n}px"></i>`).join('')+'</div>',
 ];
+const title = (num,text) => `<h2><small aria-hidden="true">0${num}</small>${text}</h2>`;
+const modePicker = `<div class="modes" role="group" aria-label="Color scheme">
+  <button data-mode="light" aria-pressed="true" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Light</span></button>
+  <button data-mode="dark" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><span>Dark</span></button>
+</div>`;
 
-// A decorative field of offset waves, separate from the measured data in the demos.
-function wave() {
-  const paths = Array.from({length:48}, (_, i) => {
-    const d = Array.from({length:161}, (_, j) => {
-      const x = j * 5;
-      const z = (i - 23.5) / 23.5;
-      const y = 198 + z * 72 + 107 * Math.sin(x / 77 + z * 1.48) *
-        Math.exp(-(((x - 425) / 278) ** 2)) + 24 * Math.sin(x / 46 - z);
-      return (j ? 'L' : 'M') + x + ' ' + y.toFixed(1);
-    }).join('');
-    return `<path d="${d}" stroke-opacity="${(.48 + i / 100).toFixed(2)}"/>`;
-  }).join('');
-  return `<svg aria-hidden="true" class="wave" viewBox="0 0 800 400" fill="none" stroke="url(#ink)">
-    <defs><linearGradient id="ink"><stop stop-color="#43e2ca" stop-opacity="0"/><stop offset=".37" stop-color="#52ead2"/><stop offset="1" stop-color="#73aafa"/></linearGradient></defs>${paths}</svg>`;
-}
+export function render(name, { study = false } = {}) {
+  const root = study ? '..' : '.';
+  const switcher = `<nav class="switch" aria-label="Visual directions"><span>Design study</span>${directions.map((item,i)=>`<a href="./${item.toLowerCase()}.html" ${item===name?'aria-current="page"':''}><b>${codes[i]}</b>${item}</a>`).join('')}</nav>`;
+  const story = entry => root + '/storybook/?path=/story/' + entry.story;
+  const components = `<section id="components">${title(2,'Components')}
+  <div class="list">${catalogue.map((entry,i)=>`<a href="${story(entry)}"><span class="idx" aria-hidden="true">0${i+1}</span><strong>${entry.name}</strong><span>${descriptions[i]}</span><b aria-hidden="true">↗</b></a>`).join('')}</div>
+</section>`;
+  const play = `<section id="example">${title(3,'Trend playground')}
+<div class="demo"><div class="row"><h3>North 07</h3><span class="sg-status"></span>
+<label>Snapshot <select class="sg-input">${replayMinutes.map(m=>`<option>${snapshot(m).time} UTC</option>`).join('')}</select></label></div>
+<figure><sg-trend></sg-trend><figcaption aria-live="polite"></figcaption></figure>
+<details><summary>Minute readings</summary><table class="sg-table"><thead><tr><th scope="col">UTC</th><th scope="col">p95 latency</th></tr></thead><tbody></tbody></table></details></div>
+<a class="more" href="${root}/storybook/?path=/story/components-trend--overview">Trend API and examples ↗</a></section>`;
+  const searchList = [['Overview','#top'],['Color, typography and spacing','#foundations'],['Trend playground','#example'],['Network console',root + '/console/'],['Handover report',root + '/report/5.html'],['Maintenance handover',root + '/maintenance/'],['Storybook',root + '/storybook/'],...catalogue.map(e=>[e.name,story(e)])];
 
-export const home = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Signal — Design system for network operations</title>
-<link rel="icon" href="signal.svg"><link rel="stylesheet" href="ui/styles.css"><link rel="stylesheet" href="home.css">
-</head>
-<body>
-<header class="wrap">
-  <a class="logo" href="./"><img width="32" height="32" src="signal.svg" alt="">Signal</a>
-  <nav aria-label="Main"><a href="#components">Components</a><a href="./storybook/?path=/story/foundations--tokens">Foundations</a><a href="./storybook/">Storybook ↗</a></nav>
-</header>
+
+  const look = name.toLowerCase();
+  const precision = look==='precision';
+  const relay = look==='relay';
+  const fusion = look==='fusion';
+  const folio = look==='folio';
+  const dualTheme = fusion || folio;
+  const heading = precision?'Signal<br>Design System':'Signal';
+  return `<!doctype html>
+<html lang="en" data-look="${look}" data-theme="${relay?'dark':'light'}" data-density="${relay||fusion?'compact':'comfortable'}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${study ? `Signal · ${name} direction` : 'Signal — Design system for network operations'}</title>
+<link rel="stylesheet" href="${root}/ui/styles.css"><link rel="stylesheet" href="${root}/docs/themes.css"><link rel="stylesheet" href="${root}/docs/home.css">
+${dualTheme?`<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>`:''}
+<script type="module" src="${root}/docs/interactions.js"></script></head>
+<body id="top">
+${study ? switcher : ''}
+<header><div class="bar"><a href="#top" class="logo">${wordmark}Signal</a><span class="version">v0.1</span>
+<nav aria-label="Documentation">${links}</nav>${search}${dualTheme?modePicker:''}<a class="external" href="${root}/console/">Console ↗</a></div></header>
+<div class="page">
+${precision||dualTheme?`<aside><nav aria-label="Contents">
+<h3>Get started</h3><a href="#top" class="current">Overview</a><a href="${root}/storybook/?path=/story/introduction--start-here">Installation ↗</a>
+<h3>Foundations</h3>${foundations.map(f=>`<a href="#${f.toLowerCase()}">${f}</a>`).join('')}
+<h3>Components</h3>${catalogue.map(e=>`<a href="${story(e)}">${e.name}</a>`).join('')}
+<h3>Examples</h3>${study ? '' : '<a href="#investigation">North 07 investigation</a>'}<a href="#example">Trend playground</a><a href="${root}/report/8.html">Shift handover ↗</a></nav></aside>`:''}
 <main>
-  <section class="hero" data-theme="dark">
-    ${wave()}
-    <div class="wrap">
-      <div class="tag">Design system <span>v0.1.0</span></div>
-      <h1>Signal</h1>
-      <p>Accessible components for network operations, built on native HTML and Web Components.</p>
-      <div class="links">
-        <a class="sg-button" data-variant="primary" href="./console/">Open console <span aria-hidden="true">↗</span></a>
-        <a class="sg-button" href="./report/5.html">View handover report</a>
-      </div>
-    </div>
-  </section>
-  <section class="wrap catalog" id="components">
-    <div class="heading"><h2>Components</h2><a href="./storybook/">Explore Storybook →</a></div>
-    <div class="grid">${components.map(([title, description, path])=>`
-      <a href="./storybook/?path=/story/components-${title.toLowerCase()}--overview">
-        <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>
-        <h3>${title}</h3><p>${description}</p>
-      </a>`).join('')}
-    </div>
-  </section>
-  <section class="wrap guide">
-    <h2>Investigate a latency warning</h2>
-    <p>Open North 07 in the React console. Advance the simulation from 10:05 to 10:08 UTC and watch what changes when the monitoring feed falls silent. Compare the same observations in a static HTML report.</p>
-    <div class="links"><a href="./console/?minute=8">Inspect the stale feed →</a><a href="./report/8.html">Read the snapshot →</a><a href="./maintenance/">View maintenance handover →</a></div>
-  </section>
-</main>
-<footer class="wrap">Signal · Independent design system · Synthetic network data</footer>
+<section class="hero">
+<div class="intro"><div class="eyebrow">${precision?'Documentation':folio?'Design system / Overview':relay?'Network operations / Design system':fusion?'Design system / Network operations':'A design system for network operations'}</div>
+<h1>${heading}${relay||fusion?'<span aria-hidden="true">_</span>':''}</h1>
+<p>Accessible components and design foundations for ${look==='atlas'?'teams building network monitoring tools.':'network operations interfaces.'}</p>
+<div class="actions"><a class="sg-button" data-variant="primary" href="#components">Explore components <span aria-hidden="true">→</span></a>
+<a class="secondary" href="#example">Try the playground</a></div></div>
+${fusion ? art.relay : folio ? art.atlas : art[look]}</section>
+<section id="foundations"><div class="row">${title(1,'Foundations')}<a href="${root}/storybook/?path=/story/foundations--tokens" class="more">Core tokens ↗</a></div>
+<div class="tiles">${foundations.map((f,i)=>`<a id="${f.toLowerCase()}" href="#${f.toLowerCase()}" data-sample="${i}"><div class="sample" aria-hidden="true">${previews[i]}</div><div class="tileLabel"><strong>${f}</strong><b aria-hidden="true">↗</b></div></a>`).join('')}</div>
+</section>
+${relay||fusion?'<div class="split">'+components+play+'</div>':components+play}
+${study ? '<footer>Signal · Local design study <a href="../">Current documentation ↗</a></footer>' : `
+<section id="investigation">
+  ${title(4,'Investigate North 07')}
+  <p>Open the console at 10:05 UTC and advance to 10:08. Compare the last known latency with the shift report when the monitoring feed goes silent.</p>
+  <div class="actions">
+    <a class="sg-button" data-variant="primary" href="./console/">Open console <span aria-hidden="true">↗</span></a>
+    <a class="secondary" href="./report/8.html">Shift report ↗</a>
+    <a class="secondary" href="./maintenance/">Maintenance handover ↗</a>
+  </div>
+</section>
+<footer>Signal · Synthetic network data <a href="./storybook/">Explore Storybook ↗</a></footer>`}
+</main></div>
+<dialog class="sg-dialog" id="finder" aria-labelledby="queryLabel">
+<form method="dialog"><button class="close" aria-label="Close search">×</button></form>
+<label class="sg-field" id="queryLabel">Search documentation<input type="search" autofocus placeholder="Find a component or foundation"></label>
+<nav aria-label="Results">${searchList.map(([label,url])=>`<a href="${url}">${label}</a>`).join('')}</nav>
+<p hidden>No matching pages</p></dialog>
+<dialog class="sg-dialog" aria-labelledby="spec-title" id="spec">
+<form method="dialog"><button class="close" aria-label="Close foundation">×</button></form>
+<h2 id="spec-title"></h2><div id="spec-body"></div></dialog>
+<script type="application/json" id="frames">${JSON.stringify(frames)}</script>
 </body></html>`;
+}

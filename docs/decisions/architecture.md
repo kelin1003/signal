@@ -25,3 +25,9 @@ Native patterns require documentation beyond a custom element manifest. Storyboo
 Git owns semantic aliases. The source uses a subset of DTCG 2025.10 with opaque sRGB colors and aliases. Style Dictionary resolves references. The build checks both themes, important text pairs, graphic colors and control edges. Font, dimensions, density and motion are CSS foundations in the token build. The design is original. No external design file or credentials are required.
 
 For a future Figma review, map the semantic key `sg.warning` to a color variable named `sg/warning` with light and dark modes, and bind the status and notice text to that variable. Compare both modes against `tokens/dist/colors.json`. Inspect the relevant selection through an approved connection, review a Git diff of the affected aliases and run the token and browser checks. Never treat a single selected mode as a complete collection export.
+
+## 005 · Folio documentation
+
+Folio is the default documentation design. Its serif headings, geometric artwork and warm light and dark palettes belong to the documentation site. Keep operational status and chart semantics in the shared UI library. The console, report and Storybook retain their existing themes.
+
+The homepage and the visual studies share a renderer and playground. Only the pages under `/directions/` show the comparison controls. Keep links relative so the site works under a path prefix.

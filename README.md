@@ -18,7 +18,7 @@ pnpm preview
 
 | Open with the preview running | What to try |
 | --- | --- |
-| [Design system](http://127.0.0.1:4173/) | Browse the eight pieces and jump to live documentation |
+| [Design system](http://127.0.0.1:4173/) | Browse Folio in light or dark mode, search the catalogue and try North 07 |
 | [Operations console](http://127.0.0.1:4173/console/) | Sort, filter to warnings, open North 07, advance and reset |
 | [Static handover](http://127.0.0.1:4173/report/8.html) | Compare readings with JavaScript disabled |
 | [Trend story](http://127.0.0.1:4173/storybook/?path=/story/components-trend--overview) | Change the cutoff, theme, density or direction, then inspect the failure case |
