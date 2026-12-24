@@ -1,3 +1,4 @@
+import mark from '../../tokens/mark.json' with { type: 'json' };
 import catalogue from '@signal/ui/catalogue.json' with { type: 'json' };
 import { replayMinutes, snapshot } from '@signal/incident-model';
 import * as art from './art.mjs';
@@ -10,7 +11,7 @@ const frames = replayMinutes.map(m => {
   const { time, north } = snapshot(m);
   return { ...north, time };
 });
-const wordmark = `<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14v6m6.5-12v16M16 11v10M22.5 4v22M29 13v5" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>`;
+const wordmark = `<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="${mark.path}" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>`;
 const search = `<button class="search" aria-keyshortcuts="/" aria-label="Search documentation"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>`;
 const links = `<a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#example">Playground</a>`;
 const previews = [
@@ -51,7 +52,7 @@ export function render(name, { study = false } = {}) {
 <html lang="en" data-look="${look}" data-theme="${relay?'dark':'light'}" data-density="${relay||fusion?'compact':'comfortable'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${study ? `Signal · ${name} direction` : 'Signal — Design system for network operations'}</title>
-<link rel="stylesheet" href="${root}/ui/styles.css"><link rel="stylesheet" href="${root}/docs/themes.css"><link rel="stylesheet" href="${root}/docs/home.css">
+<link rel="stylesheet" href="${root}/ui/styles.css"><link rel="stylesheet" href="${root}/docs/themes.css"><link rel="stylesheet" href="${root}/docs/folio.css"><link rel="stylesheet" href="${root}/docs/home.css">
 ${dualTheme?`<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>`:''}
 <script type="module" src="${root}/docs/interactions.js"></script></head>
 <body id="top">

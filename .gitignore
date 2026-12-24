@@ -11,3 +11,4 @@ apps/console/public/signal.svg
 .env*
 *.tgz
 artifacts/
+apps/console/public/folio.css

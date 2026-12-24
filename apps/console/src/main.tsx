@@ -32,7 +32,7 @@ function Header({ minute }: { minute: ReplayMinute }) {
     <header className="topbar">
       <a className="sg-button skip-link" href="#overview">Skip to overview</a>
       <div className="shell masthead">
-        <a className="brand" href="../"><img src="./signal.svg" alt="" width="32" height="32" />Signal</a>
+        <a className="brand" href="../"><span className="folio-mark" aria-hidden="true" />Signal</a>
         <nav aria-label="Signal">
           <a aria-current="page" href="#overview"><LayoutDashboard />Console</a>
           <a href={`../report/${minute}.html`}><FileText /><span>Handover<span className="wide-label"> report</span></span></a>
@@ -103,7 +103,7 @@ function Console() {
       <Header minute={minute} />
       <main className="shell" id="overview" tabIndex={-1}>
         <div className="page-title">
-          <h1>Network overview</h1>
+          <div><div className="kicker">Operations / Site health</div><h1>Network overview</h1></div>
           {controls}
         </div>
         {!inspection && live}

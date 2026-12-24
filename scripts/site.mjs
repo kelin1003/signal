@@ -11,6 +11,7 @@ const ui = dirname(fileURLToPath(import.meta.resolve('@signal/ui/styles.css')));
 await cp(ui, 'dist/ui', { recursive:true });
 await copyFile('public/signal.svg', 'dist/signal.svg');
 await mkdir('dist/docs', {recursive:true});
+await copyFile('tokens/dist/folio.css', 'dist/docs/folio.css');
 await copyFile('tokens/directions.css', 'dist/docs/themes.css');
 for (const file of ['home.css','interactions.js']) await copyFile('apps/docs/' + file, 'dist/docs/' + file);
 await writeFile('dist/index.html', render('Folio'));

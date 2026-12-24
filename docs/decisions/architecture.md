@@ -31,3 +31,7 @@ For a future Figma review, map the semantic key `sg.warning` to a color variable
 Folio is the default documentation design. Its serif headings, geometric artwork and warm light and dark palettes belong to the documentation site. Keep operational status and chart semantics in the shared UI library. The console, report and Storybook retain their existing themes.
 
 The homepage and the visual studies share a renderer and playground. Only the pages under `/directions/` show the comparison controls. Keep links relative so the site works under a path prefix.
+
+## 006 · Folio across interactive hosts
+
+Extend decision 005 to the console and Storybook. Both opt into the same Folio aliases as the documentation homepage. The manager follows the preview theme. Keep the semantic state colors and tabular figures from the UI package, and use serif type for headings. The report, maintenance example and package defaults remain independent. The token build checks contrast for both Folio modes.

@@ -18,3 +18,22 @@ test('every public recipe has a working example and a failure case', async ({pag
   expect(problems).toEqual([]);
 });
 
+test('Folio follows the Storybook theme in the manager and preview', async ({page}, info) => {
+  await page.goto('/storybook/?path=/story/components-trend--overview&globals=theme:dark');
+  const story = page.frameLocator('#storybook-preview-iframe');
+  await expect(story.locator('[data-point]')).toHaveCount(5);
+  await expect(story.locator('html')).toHaveAttribute('data-theme', 'dark');
+  const selected = page.locator('.sidebar-item[data-selected="true"]');
+  const selection = () => selected.evaluate(el => getComputedStyle(el, '::before').backgroundColor);
+  const sidebar = page.locator('.sidebar-container');
+  const background = () => sidebar.evaluate(el => getComputedStyle(el).backgroundColor);
+  const darkBackground = await background();
+  const selectedBackground = await selection();
+  await page.screenshot({path:info.outputPath('dark.png')});
+  await page.getByText('dark', {exact:true}).first().click();
+  await page.getByText('light', {exact:true}).first().click();
+  await expect(story.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect.poll(background).not.toBe(darkBackground);
+  await expect.poll(selection).toBe(selectedBackground);
+  await page.screenshot({path:info.outputPath('light.png')});
+});

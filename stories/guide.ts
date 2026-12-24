@@ -13,7 +13,7 @@ export function page(section: string, title: string, description: string) {
   const main = document.createElement('main')
   main.className = 'guide'
   main.innerHTML = `<header>
-    <div class="eyebrow"><img src="./signal.svg" width="28" height="28" alt=""> Signal &nbsp;/&nbsp; ${section}</div>
+    <div class="eyebrow"><span class="folio-mark" aria-hidden="true"></span> Signal &nbsp;/&nbsp; ${section}</div>
     <h1>${title}</h1><p class="lead">${description}</p>
   </header>`
   return main

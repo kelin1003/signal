@@ -14,7 +14,7 @@ export const Tokens = {
           <strong>--sg-${name}</strong><span>--sg-${name}-bg</span>
         </div>`).join('')}</div>
       <h2>Typography and spacing</h2>
-      <p>The interface uses Inter with system fallbacks. Measurements use tabular figures. Use the 4 px spacing scale to align controls and groups.</p>
+      <p>Folio pairs Georgia headings with Inter for interface text and monospace for technical labels. Measurements use tabular figures. Use the 4 px spacing scale to align controls and groups.</p>
       <div class="row" style="margin-block:1rem">
         ${Array.from({ length: 8 }, (_, i) => `<div style="text-align:center">
           <div style="block-size:1rem;inline-size:var(--sg-space-${i+1});background:var(--sg-brand);margin-inline:auto"></div>

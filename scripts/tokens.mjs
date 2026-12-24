@@ -1,3 +1,5 @@
+import mark from '../tokens/mark.json' with { type: 'json' };
+import folio from '../tokens/folio.json' with { type: 'json' };
 import { mkdir, writeFile } from 'node:fs/promises';
 import StyleDictionary from 'style-dictionary';
 
@@ -32,6 +34,11 @@ async function theme(mode) {
     if (!/^#[a-f\d]{6}$/i.test(hex)) throw Error(`Unsupported color at ${mode}.sg.${key}`);
     colors[key] = hex;
   }
+  validate(colors);
+  return colors;
+}
+
+function validate(colors) {
   for (const bg of surfaces) {
     for (const fg of pairs) checkContrast(colors, fg, bg, ['control-border','chart','focus'].includes(fg) ? 3 : 4.5);
   }
@@ -40,7 +47,6 @@ async function theme(mode) {
     checkContrast(colors, tone, 'surface');
   }
   checkContrast(colors, 'on-brand', 'brand');
-  return colors;
 }
 
 const modes = { light: await theme('light'), dark: await theme('dark') };
@@ -79,4 +85,28 @@ await writeFile(destination + '/tokens.css', `@font-face {
   [data-density="compact"] { --sg-control-height: 32px; --sg-cell-padding: 8px; }
   @media (prefers-reduced-motion: reduce) { :root { --sg-motion-fast: 0s; } }
 }
+`);
+
+// The site, Storybook and console opt in without changing package defaults.
+const folioCSS = Object.entries(folio).map(([mode, { art, ...aliases }]) => {
+  validate({ ...modes[mode], ...aliases });
+  const selector = mode === 'light' ? '[data-look=atlas], [data-look=folio]' : '[data-look=folio][data-theme=dark]';
+  return `${selector} {
+    --art: ${art};
+    ${Object.entries(aliases).map(([key,value]) => `--sg-${key}: ${value};`).join('\n    ')}
+  }`;
+}).join('\n');
+await writeFile(destination + '/folio.css', `[data-look=atlas], [data-look=folio] {
+  --display: Georgia, 'Times New Roman', serif;
+  --label: var(--sg-mono);
+  --sg-radius: 0px;
+}
+.folio-mark {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  background: var(--art);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='${mark.path}' stroke='black' stroke-width='3.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+${folioCSS}
 `);
