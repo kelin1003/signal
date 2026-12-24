@@ -9,3 +9,5 @@ test-results/
 *.tsbuildinfo
 apps/console/public/signal.svg
 .env*
+*.tgz
+artifacts/

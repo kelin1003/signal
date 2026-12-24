@@ -1,0 +1,138 @@
+{
+  "entries": [
+    ".",
+    "./trend",
+    "./styles.css",
+    "./custom-elements.json",
+    "./catalogue.json"
+  ],
+  "types": [
+    "export type Sample = Readonly<{",
+    "    atMs: number;",
+    "    value: number | null;",
+    "}>;",
+    "export type TrendModel = Readonly<{",
+    "    /** Sorted, unique observations. Include null for each missing period. */",
+    "    samples: readonly Sample[];",
+    "    threshold: number;",
+    "    unit: string;",
+    "    label: string;",
+    "    locale?: string;",
+    "    timeZone?: string;",
+    "    interval?: Readonly<{",
+    "        startMs: number;",
+    "        endMs: number;",
+    "    }>;",
+    "}>;",
+    "export type SortDirection = 'ascending' | 'descending';",
+    "/** Sort unformatted values of one kind. Missing values stay last in either direction. */",
+    "export declare function sortRows<T>(rows: readonly T[], get: (row: T) => string | number | null, direction: SortDirection): T[];",
+    "export declare function formatValue(value: number | null, locale?: string): string;",
+    "/** Give the title tabindex=\"-1\" for long content. Supply a stable fallback when filtering. */",
+    "export declare function openDialog(dialog: HTMLDialogElement, opener: HTMLElement, fallback?: HTMLElement): void;"
+  ],
+  "elements": [
+    {
+      "tagName": "sg-trend",
+      "members": [
+        {
+          "kind": "field",
+          "name": "model",
+          "description": "Replace the model as a DOM property. Never put arrays in attributes.",
+          "type": {
+            "text": "TrendModel | undefined"
+          }
+        }
+      ]
+    }
+  ],
+  "variables": [
+    "--sg-bg",
+    "--sg-border",
+    "--sg-brand",
+    "--sg-cell-padding",
+    "--sg-chart",
+    "--sg-control-border",
+    "--sg-control-height",
+    "--sg-danger",
+    "--sg-danger-bg",
+    "--sg-elevation",
+    "--sg-focus",
+    "--sg-font",
+    "--sg-info",
+    "--sg-info-bg",
+    "--sg-mono",
+    "--sg-motion-fast",
+    "--sg-muted",
+    "--sg-on-brand",
+    "--sg-radius",
+    "--sg-space-1",
+    "--sg-space-2",
+    "--sg-space-3",
+    "--sg-space-4",
+    "--sg-space-5",
+    "--sg-space-6",
+    "--sg-space-7",
+    "--sg-space-8",
+    "--sg-subtle",
+    "--sg-success",
+    "--sg-success-bg",
+    "--sg-surface",
+    "--sg-text",
+    "--sg-warning",
+    "--sg-warning-bg"
+  ],
+  "patterns": [
+    {
+      "selector": ".sg-button",
+      "variants": [
+        "primary",
+        "quiet"
+      ]
+    },
+    {
+      "selector": ".sg-field"
+    },
+    {
+      "selector": ".sg-status",
+      "tones": [
+        "neutral",
+        "warning",
+        "success",
+        "info",
+        "danger"
+      ]
+    },
+    {
+      "selector": ".sg-metric",
+      "helpers": [
+        "formatValue"
+      ]
+    },
+    {
+      "selector": ".sg-table",
+      "helpers": [
+        "sortRows"
+      ]
+    },
+    {
+      "selector": "sg-trend"
+    },
+    {
+      "selector": ".sg-dialog",
+      "helpers": [
+        "openDialog"
+      ]
+    },
+    {
+      "selector": ".sg-notice",
+      "tones": [
+        "neutral",
+        "warning",
+        "success",
+        "info",
+        "danger"
+      ]
+    }
+  ]
+}

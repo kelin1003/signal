@@ -42,6 +42,11 @@
     "test": "vitest run packages",
     "e2e": "playwright test",
     "verify:package": "node scripts/verify-package.mjs",
-    "verify": "pnpm run build && pnpm lint && pnpm test && pnpm verify:package && pnpm e2e"
+    "verify": "pnpm run build && pnpm check && pnpm test && pnpm verify:package && pnpm release:rehearse && pnpm e2e",
+    "api:update": "node scripts/check-api.mjs --write",
+    "check": "eslint . && tsc -p stories && tsc -p tests && node scripts/check-api.mjs",
+    "release:rehearse": "node scripts/rehearse.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "pack:ui": "pnpm build:libs && mkdir -p artifacts && npm pack ./packages/ui --cache ./node_modules/.cache/pack --offline --ignore-scripts --pack-destination artifacts"
   }
 }
