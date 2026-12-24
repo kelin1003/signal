@@ -1,0 +1,61 @@
+{
+  "sg": {
+    "bg": {
+      "$value": "{palette.c0d141e}"
+    },
+    "surface": {
+      "$value": "{palette.c141f2c}"
+    },
+    "subtle": {
+      "$value": "{palette.c1d2b3b}"
+    },
+    "text": {
+      "$value": "{palette.ceaf1f8}"
+    },
+    "muted": {
+      "$value": "{palette.cafc0d1}"
+    },
+    "border": {
+      "$value": "{palette.c324154}"
+    },
+    "control-border": {
+      "$value": "{palette.c8496aa}"
+    },
+    "brand": {
+      "$value": "{palette.c58dfc6}"
+    },
+    "on-brand": {
+      "$value": "{palette.c092d27}"
+    },
+    "focus": {
+      "$value": "{palette.c86b8ff}"
+    },
+    "chart": {
+      "$value": "{palette.c79adff}"
+    },
+    "warning": {
+      "$value": "{palette.cffc579}"
+    },
+    "warning-bg": {
+      "$value": "{palette.c3e2d1c}"
+    },
+    "success": {
+      "$value": "{palette.c74e4c5}"
+    },
+    "success-bg": {
+      "$value": "{palette.c123b35}"
+    },
+    "danger": {
+      "$value": "{palette.cff9ea8}"
+    },
+    "danger-bg": {
+      "$value": "{palette.c44212c}"
+    },
+    "info": {
+      "$value": "{palette.c9bc4ff}"
+    },
+    "info-bg": {
+      "$value": "{palette.c1a314f}"
+    }
+  }
+}

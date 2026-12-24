@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  esbuild: true
+  sharp: false
+  rs-module-lexer: false
+minimumReleaseAgeExclude:
+  - vite@8.4.6
+verifyDepsBeforeRun: false
