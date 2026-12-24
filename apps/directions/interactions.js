@@ -64,3 +64,18 @@ for(const a of document.querySelectorAll('.switch a')) a.onclick = event => {
   url.hash = location.hash;
   location.assign(url);
 };
+
+const modes = document.querySelectorAll('[data-mode]');
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === theme));
+}
+if (modes.length) {
+  applyTheme(document.documentElement.dataset.theme);
+  for (const button of modes) button.onclick = () => {
+    applyTheme(button.dataset.mode);
+    const url = new URL(location.href);
+    url.searchParams.set('theme', button.dataset.mode);
+    history.replaceState(null, '', url);
+  };
+}

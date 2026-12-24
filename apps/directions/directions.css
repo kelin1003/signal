@@ -180,3 +180,69 @@ aside .current{background:var(--wash);border-radius:6px;color:var(--sg-brand);fo
   small{margin-right:8px}
   .switch b{display:none}
 }
+
+/* Fusion combines a reference sidebar with Relay's compact instruments. */
+.modes,.modes button{display:flex;align-items:center;gap:6px}
+.modes{padding:3px;border:1px solid var(--sg-border);background:var(--sg-subtle);border-radius:7px;gap:2px}
+.modes button{font:550 13px var(--sg-font);background:none;border:1px solid transparent;color:var(--sg-muted);padding:6px 10px;border-radius:5px}
+.modes svg{height:16px;width:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+.modes [aria-pressed=true]{background:var(--sg-surface);border-color:var(--sg-border);color:var(--sg-brand)}
+[data-look=fusion] {
+  body{--pad:clamp(20px,3vw,48px);background:var(--sg-bg)}
+  .bar{height:68px}
+  .bar nav{display:none}
+  .logo{font:700 24px var(--sg-mono);letter-spacing:-.06em}
+  .page{display:grid;grid-template-columns:clamp(175px,16vw,225px) 1fr;gap:clamp(30px,4vw,64px)}
+  aside nav{position:sticky;top:58px;max-height:calc(100dvh - 70px);overflow-y:auto;padding:2px 4px 8px}
+  aside h3{font:600 11px var(--label);text-transform:uppercase;letter-spacing:.095em;margin:22px 0 9px 12px;color:var(--sg-muted)}
+  aside a{color:var(--sg-text);padding:6px 12px}
+  aside .current{box-shadow:inset 3px 0 var(--art);color:var(--sg-brand);border-radius:0 5px 5px 0}
+  aside a:hover{background:var(--sg-subtle)}
+  .hero{padding-block:clamp(32px,4vw,58px);grid-template-columns:1fr 1.1fr;gap:4%}
+  h1{font-size:clamp(68px,7vw,102px);font-weight:570;line-height:1;margin:12px 0 20px}
+  h1 span{color:var(--art)}
+  .eyebrow{font-size:11px}
+  .hero p{font-size:clamp(16px,1.3vw,19px);max-width:38ch}
+  .hero .sg-button{background:var(--accent);color:var(--accent-ink);border-color:var(--art);min-height:42px;padding-inline:15px;gap:10px}
+  .hero .sg-button:hover{background:var(--pale)}
+  .more,.external,.secondary{font:550 13px var(--label)}
+  h2{font-size:24px;letter-spacing:-.035em}
+  small::before{content:'/'}
+  small{margin-right:13px}
+  #foundations,.split{padding-block:28px 34px}
+  .tiles{gap:14px;margin-top:20px}
+  .tiles a,.demo{background:var(--sg-surface)}
+  .tileLabel{padding:13px 17px;font:14px var(--label);border-top:1px solid var(--sg-border)}
+  .sample{height:100px}
+  .swatches i{border-radius:2px;width:clamp(28px,3.1vw,46px);height:44px;margin:0 2px}
+  .swatches i:nth-child(3){background:var(--accent)!important}
+  .type span{font:400 .48em var(--label);letter-spacing:0}
+  .scale i{height:45px}
+  .split{grid-template-columns:1fr 1.14fr;gap:4%}
+  .list a{gap:12px}
+  .list span{font-size:13px}
+  .demo{padding:18px}
+  @media(max-width:1080px){
+    .split .list span:not(.idx){display:none}
+    .hero{grid-template-columns:1.08fr 1fr}
+  }
+  @media(max-width:900px){
+    .page{display:block}
+    .search span{display:none}
+  }
+  @media(max-width:680px){
+    .bar{height:62px;gap:10px}
+    .external,.modes span{display:none}
+    .modes button{padding:7px}
+    .hero{grid-template-columns:1fr;gap:22px}
+    .art{max-height:184px}
+    .swatches i{width:19px;height:32px}
+    .tileLabel{padding:8px;font-size:13px;border:0}
+    .sample{height:76px}
+    .tiles a{background:var(--sg-subtle)}
+    .actions{margin-top:20px}
+    h2{font-size:21px}
+    .demo{padding:12px}
+  }
+}
+@media(max-width:390px){.switch a{padding-inline:7px;font-size:12px}}

@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 test('compare candidate foundations without changing the observation cutoff', async ({page}) => {
   await page.goto('/directions/precision.html#example');
   await page.getByRole('combobox').selectOption({index:1});
-  for (const direction of ['Precision','Relay','Atlas']) {
+  for (const direction of ['Precision','Relay','Atlas','Fusion']) {
     await page.getByRole('link',{name:new RegExp(direction)}).click();
     await expect(page.locator('figcaption')).toContainText('Stale. Last reading 88 ms at 10:05 UTC.');
     await expect(page.locator('[data-point]')).toHaveCount(5);
@@ -19,8 +19,8 @@ test('compare candidate foundations without changing the observation cutoff', as
 });
 
 test('direction layouts and contrast', async ({page,browserName},info) => {
-  for (const name of ['precision','relay','atlas']) {
-    await page.goto('/directions/'+name+'.html');
+  for (const name of ['precision','relay','atlas','fusion','fusion-dark']) {
+    await page.goto('/directions/'+name.replace('-dark','')+'.html'+(name.endsWith('-dark')?'?theme=dark':''));
     await page.evaluate(()=>document.fonts.ready);
     if (browserName==='chromium') {
       await page.screenshot({path:info.outputPath(name+'.png')});
@@ -31,5 +31,17 @@ test('direction layouts and contrast', async ({page,browserName},info) => {
       await page.setViewportSize({width,height:960});
       expect.soft(await page.evaluate(()=>document.documentElement.scrollWidth),name).toBeLessThanOrEqual(width);
     }
+  }
+});
+
+test('Fusion switches mode in place and preserves the chosen reading', async ({page}) => {
+  await page.goto('/directions/fusion.html');
+  await page.getByRole('button',{name:'Previous reading'}).click();
+  for(const mode of ['Dark','Light']) {
+    const button = page.getByRole('button',{name:mode+' mode'});
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('html')).toHaveAttribute('data-theme',mode.toLowerCase());
+    await expect(page.locator('sg-trend')).toContainText('10:04 UTC · 91 ms');
   }
 });

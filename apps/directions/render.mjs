@@ -2,8 +2,8 @@ import catalogue from '@signal/ui/catalogue.json' with { type: 'json' };
 import { replayMinutes, snapshot } from '@signal/incident-model';
 import * as art from './art.mjs';
 
-const directions = ['Precision','Relay','Atlas'];
-const codes = ['A','B','C'];
+export const directions = ['Precision','Relay','Atlas','Fusion'];
+const codes = ['A','B','C','D'];
 const descriptions = ['Trigger a command','Narrow the results','Communicate state','Present a reading','Compare records','Explore a time series','Inspect details','Explain a change'];
 const foundations = ['Color','Typography','Spacing'];
 const frames = replayMinutes.map(m => {
@@ -31,39 +31,46 @@ const play = `<section id="example">${title(3,'Trend playground')}
 <a class="more" href="../storybook/?path=/story/components-trend--overview">Trend API and examples ↗</a></section>`;
 const searchList = [['Overview','#top'],['Color, typography and spacing','#foundations'],['Trend playground','#example'],['Network console','../console/'],['Handover report','../report/5.html'],...catalogue.map(e=>[e.name,story(e)])];
 
+const modePicker = `<div class="modes" role="group" aria-label="Color scheme">
+  <button data-mode="light" aria-pressed="true" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Light</span></button>
+  <button data-mode="dark" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><span>Dark</span></button>
+</div>`;
+
 export function render(name) {
   const look = name.toLowerCase();
   const precision = look==='precision';
   const relay = look==='relay';
+  const fusion = look==='fusion';
   const heading = precision?'Signal<br>Design System':'Signal';
   return `<!doctype html>
-<html lang="en" data-look="${look}" data-theme="${relay?'dark':'light'}" data-density="${relay?'compact':'comfortable'}">
+<html lang="en" data-look="${look}" data-theme="${relay?'dark':'light'}" data-density="${relay||fusion?'compact':'comfortable'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signal · ${name} direction</title>
 <link rel="stylesheet" href="../ui/styles.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="directions.css">
+${fusion?`<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>`:''}
 <script type="module" src="interactions.js"></script></head>
 <body id="top">
 <nav class="switch" aria-label="Visual directions"><span>Design study</span>${directions.map((item,i)=>`<a href="./${item.toLowerCase()}.html" ${item===name?'aria-current="page"':''}><b>${codes[i]}</b>${item}</a>`).join('')}</nav>
 <header><div class="bar"><a href="#top" class="logo">${wordmark}Signal</a><span class="version">v0.1</span>
-<nav aria-label="Documentation">${links}</nav>${search}<a class="external" href="../console/">Console ↗</a></div></header>
+<nav aria-label="Documentation">${links}</nav>${search}${fusion?modePicker:''}<a class="external" href="../console/">Console ↗</a></div></header>
 <div class="page">
-${precision?`<aside><nav aria-label="Contents">
+${precision||fusion?`<aside><nav aria-label="Contents">
 <h3>Get started</h3><a href="#top" class="current">Overview</a><a href="../storybook/?path=/story/introduction--start-here">Installation ↗</a>
 <h3>Foundations</h3>${foundations.map(f=>`<a href="#${f.toLowerCase()}">${f}</a>`).join('')}
 <h3>Components</h3>${catalogue.map(e=>`<a href="${story(e)}">${e.name}</a>`).join('')}
 <h3>Examples</h3><a href="#example">Trend playground</a><a href="../report/8.html">Shift handover ↗</a></nav></aside>`:''}
 <main>
 <section class="hero">
-<div class="intro"><div class="eyebrow">${precision?'Documentation':relay?'Network operations / Design system':'A design system for network operations'}</div>
-<h1>${heading}${relay?'<span>_</span>':''}</h1>
+<div class="intro"><div class="eyebrow">${precision?'Documentation':relay?'Network operations / Design system':fusion?'Design system / Network operations':'A design system for network operations'}</div>
+<h1>${heading}${relay||fusion?'<span aria-hidden="true">_</span>':''}</h1>
 <p>Accessible components and design foundations for ${look==='atlas'?'teams building network monitoring tools.':'network operations interfaces.'}</p>
 <div class="actions"><a class="sg-button" data-variant="primary" href="#components">Explore components <span aria-hidden="true">→</span></a>
 <a class="secondary" href="#example">Try the playground</a></div></div>
-${art[look]}</section>
+${fusion?art.relay:art[look]}</section>
 <section id="foundations"><div class="row">${title(1,'Foundations')}<a href="../storybook/?path=/story/foundations--tokens" class="more">Core tokens ↗</a></div>
 <div class="tiles">${foundations.map((f,i)=>`<a id="${f.toLowerCase()}" href="#${f.toLowerCase()}" data-sample="${i}"><div class="sample" aria-hidden="true">${previews[i]}</div><div class="tileLabel"><strong>${f}</strong><b aria-hidden="true">↗</b></div></a>`).join('')}</div>
 </section>
-${relay?'<div class="split">'+components+play+'</div>':components+play}
+${relay||fusion?'<div class="split">'+components+play+'</div>':components+play}
 <footer>Signal · Local design study <a href="../">Current documentation ↗</a></footer>
 </main></div>
 <dialog class="sg-dialog" id="finder" aria-labelledby="queryLabel">
