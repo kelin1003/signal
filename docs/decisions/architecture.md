@@ -1,0 +1,27 @@
+# Signal architecture decisions
+
+These decisions describe the local 0.1 preview. Preserve the reasoning here when a later decision supersedes one.
+
+## 001 · Native controls and one custom element
+
+A labelled field, sortable table and modal already have browser semantics. Signal supplies namespaced styles and small helpers. The trend benefits from encapsulating SVG rendering, resize observation and selection, so it owns an autonomous custom element. An explicit browser entry keeps the package root safe to import when generating HTML.
+
+Light DOM keeps native relationships inspectable. Cascade layers make overrides easy, so an unlayered host rule can override a component. Scope application rules narrowly and test the actual hosts. Revisit Shadow DOM for demonstrated collisions, or Lit if maintaining several reactive renderers becomes expensive.
+
+## 002 · Shared evidence, independent views
+
+The private incident model normalizes minute samples and derives the incident history, freshness and simulated check. Each host chooses its presentation. A clock tick extends the requested interval with nulls and preserves historical observations. The warning stays open through the first recovery observation.
+
+The console passes a model property to a registered element in React 19. The report writes headings, numbers, observation timestamps, decisions and a table into the HTML at build time. Its module progressively adds the same SVG. A selected minute is local chart state. The chart has no network access. The one-series plot uses direct SVG paths because straight segments and gaps require little machinery. Revisit D3 scales if additional axes or more complex scales become necessary.
+
+## 003 · One package and a public record
+
+Ship styles, optional chart registration, types, catalogue and Custom Elements Manifest together. Only the UI package has a consumer version. Maintain one compatibility fixture per host using the packed artifact. A separate token release would make sense if a consumer requires an independent release cycle.
+
+Native patterns require documentation beyond a custom element manifest. Storybook serves interactive examples and failure cases. The homepage links into the stories. Build output under `dist/storybook/manifests/` and `services/core/docgen/` provides discovery alongside the stable package metadata. A custom MCP service would duplicate this path without a demonstrated gap.
+
+## 004 · Design handoff
+
+Git owns semantic aliases. The source uses a subset of DTCG 2025.10 with opaque sRGB colors and aliases. Style Dictionary resolves references. The build checks both themes, important text pairs, graphic colors and control edges. Font, dimensions, density and motion are CSS foundations in the token build. The design is original. No external design file or credentials are required.
+
+For a future Figma review, map the semantic key `sg.warning` to a color variable named `sg/warning` with light and dark modes, and bind the status and notice text to that variable. Compare both modes against `tokens/dist/colors.json`. Inspect the relevant selection through an approved connection, review a Git diff of the affected aliases and run the token and browser checks. Never treat a single selected mode as a complete collection export.
