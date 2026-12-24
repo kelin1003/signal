@@ -1,15 +1,6 @@
-import type { DetailedHTMLProps, HTMLAttributes } from 'react'
 import { Expand, Lightbulb } from 'lucide-react'
 import { formatTime, type Site, type Status } from '@signal/incident-model'
-import { formatValue, type TrendModel } from '@signal/ui'
-
-declare module 'react' {
-  namespace JSX {
-    interface IntrinsicElements {
-      'sg-trend': DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & { model: TrendModel }
-    }
-  }
-}
+import { formatValue } from '@signal/ui'
 
 const tones = { Warning: 'warning', Stale: 'neutral', Normal: 'success', Unknown: 'neutral' }
 

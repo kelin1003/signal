@@ -1,0 +1,33 @@
+* { box-sizing: border-box }
+[hidden] { display:none }
+body { margin:0 auto; max-width:1180px; padding:0 clamp(14px,4vw,54px); background:var(--sg-bg); color:var(--sg-text); font: .9375rem/1.56 var(--sg-font); font-variant-numeric: tabular-nums }
+a { color:var(--sg-brand); font-weight:600; text-underline-offset:4px }
+a:focus-visible { outline:3px solid var(--sg-focus); outline-offset:3px }
+header,.wordmark,nav,h1 { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+header { padding:20px 0; border-bottom:1px solid var(--sg-border); margin-bottom:42px }
+.wordmark { color:inherit; font-size:1.25rem; font-weight:710; text-decoration:none; margin-inline-end:auto; gap:9px }
+.eyebrow { font:600 .8125rem var(--sg-mono); color:var(--sg-brand); text-transform:uppercase; letter-spacing:.065em }
+h1 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.04em; margin:4px 0; gap:18px }
+h1 span { letter-spacing:normal }
+h2,caption { font-size:1.0625rem; font-weight:650; margin:24px 0 8px; text-align:start }
+p { margin:0; color:var(--sg-muted) }
+nav { margin:24px 0; gap:4px }
+nav a { padding:6px 12px; text-decoration:none; border-radius:var(--sg-radius); color:var(--sg-muted) }
+nav a:hover { text-decoration:underline }
+nav [aria-current] { color:var(--sg-on-brand); background:var(--sg-brand) }
+.layout { display:grid; grid-template-columns:1.25fr 1fr; gap:4%; padding:28px 0 60px; border-top:1px solid var(--sg-border) }
+section { min-width:0 }
+figure { margin:20px 0 }
+figcaption { margin-top:16px }
+.sg-table { width:100% }
+.sg-table :is(th,td) { padding-inline:8px; white-space:normal; overflow-wrap:anywhere }
+.sg-table caption { margin:0 0 14px }
+@media(max-width:900px){ .layout { display:block } section+section { margin-top:30px } }
+@media print {
+  html[data-theme] { color-scheme:light; --sg-text:black; --sg-bg:white; --sg-muted:#333; --sg-surface:white; --sg-brand:black; --sg-chart:blue; --sg-warning:#743900; --sg-subtle:#eee }
+  header,nav,.sg-trend-controls { display:none }
+  body { font-size:10pt; padding:0 }
+  .layout { display:block; padding:10px 0 }
+  .sg-table :is(th,td) { padding-block:3px }
+  tr,figure { break-inside:avoid }
+}

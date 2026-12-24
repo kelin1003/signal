@@ -1,0 +1,62 @@
+import { snapshot, replayMinutes, formatTime, threshold } from '@signal/incident-model';
+import { formatValue } from '@signal/ui';
+
+export function report(minute) {
+  const { time, north } = snapshot(minute);
+  const tone = north.stale ? 'neutral' : north.warning ? 'warning' : 'success';
+  const rows = north.samples.map(({atMs, value}) => {
+    const event = atMs === north.openedAtMs ? 'Warning opened' :
+      atMs === north.closedAtMs ? 'Warning cleared' :
+      value === null ? 'No measurement' : value > threshold ? 'Above threshold' : 'Within limit';
+    return `<tr><th scope="row">${formatTime(atMs)}</th><td>${value === null ? 'Missing' : formatValue(value) + ' ms'}</td><td>${event}</td></tr>`;
+  }).join('');
+  return `<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North 07 · ${time} UTC · Signal handover</title>
+  <link rel="icon" href="../signal.svg">
+  <link rel="stylesheet" href="../ui/styles.css">
+  <link rel="stylesheet" href="./report.css">
+  <script type="module" src="./enhance.js"></script>
+</head>
+<body>
+<header>
+  <a href="../" class="wordmark"><img width="30" height="30" alt="" src="../signal.svg">Signal</a>
+  <a href="../console/?minute=${minute}">Open console ↗</a>
+  <button class="sg-button" id="theme" hidden>Light mode</button>
+  <button class="sg-button" id="print" hidden>Print</button>
+</header>
+<main>
+  <div class="eyebrow">Shift handover · Synthetic data</div>
+  <h1>North 07 <span class="sg-status" data-tone="${tone}">${north.status}</span></h1>
+  <p>15 January 2026 · Snapshot at ${time} UTC</p>
+  <nav aria-label="Snapshot time (UTC)">${replayMinutes.map(m => `<a href="./${m}.html" ${m === minute ? 'aria-current="page"' : ''}>${snapshot(m).time}</a>`).join('')}</nav>
+  <div class="layout">
+    <section>
+      <dl class="sg-metric"><dt>${north.stale ? 'Last known' : 'Latest'} p95 latency</dt>
+        <dd>${north.latency} ms</dd><dd>${north.lastTime} UTC</dd>
+      </dl>
+      <figure>
+        <sg-trend></sg-trend>
+        <figcaption>${north.summary}</figcaption>
+      </figure>
+      <aside class="sg-notice" data-tone="${tone}">
+        <strong>Suggested check · Simulation</strong>
+        <div>${north.recommendation}</div>
+      </aside>
+      <h2>How to interpret this report</h2>
+      <p>Two consecutive minutes above ${threshold} ms open a warning. Two at or below it clear the warning. A missing minute breaks either run. A reading older than two minutes cannot establish current health.</p>
+    </section>
+    <section>
+      <table class="sg-table">
+        <caption>Minute readings</caption>
+        <thead><tr><th scope="col">UTC</th><th scope="col">p95</th><th scope="col">Observation</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </section>
+  </div>
+</main>
+<script type="application/json" id="series">${JSON.stringify(north.model).replaceAll('<','\\u003c')}</script>
+</body></html>`;
+}
