@@ -61,6 +61,9 @@ for(const a of document.querySelectorAll('.switch a')) a.onclick = event => {
   event.preventDefault();
   const url = new URL(a.href);
   if(select.selectedIndex) url.searchParams.set('time',frames[select.selectedIndex].time);
+  if (modes.length && /\/(fusion|folio)\.html$/.test(url.pathname)) {
+    url.searchParams.set('theme', document.documentElement.dataset.theme);
+  }
   url.hash = location.hash;
   location.assign(url);
 };

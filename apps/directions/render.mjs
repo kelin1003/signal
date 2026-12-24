@@ -2,8 +2,8 @@ import catalogue from '@signal/ui/catalogue.json' with { type: 'json' };
 import { replayMinutes, snapshot } from '@signal/incident-model';
 import * as art from './art.mjs';
 
-export const directions = ['Precision','Relay','Atlas','Fusion'];
-const codes = ['A','B','C','D'];
+export const directions = ['Precision','Relay','Atlas','Fusion','Folio'];
+const codes = ['A','B','C','D','E'];
 const descriptions = ['Trigger a command','Narrow the results','Communicate state','Present a reading','Compare records','Explore a time series','Inspect details','Explain a change'];
 const foundations = ['Color','Typography','Spacing'];
 const frames = replayMinutes.map(m => {
@@ -41,32 +41,34 @@ export function render(name) {
   const precision = look==='precision';
   const relay = look==='relay';
   const fusion = look==='fusion';
+  const folio = look==='folio';
+  const dualTheme = fusion || folio;
   const heading = precision?'Signal<br>Design System':'Signal';
   return `<!doctype html>
 <html lang="en" data-look="${look}" data-theme="${relay?'dark':'light'}" data-density="${relay||fusion?'compact':'comfortable'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signal · ${name} direction</title>
 <link rel="stylesheet" href="../ui/styles.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="directions.css">
-${fusion?`<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>`:''}
+${dualTheme?`<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>`:''}
 <script type="module" src="interactions.js"></script></head>
 <body id="top">
 <nav class="switch" aria-label="Visual directions"><span>Design study</span>${directions.map((item,i)=>`<a href="./${item.toLowerCase()}.html" ${item===name?'aria-current="page"':''}><b>${codes[i]}</b>${item}</a>`).join('')}</nav>
 <header><div class="bar"><a href="#top" class="logo">${wordmark}Signal</a><span class="version">v0.1</span>
-<nav aria-label="Documentation">${links}</nav>${search}${fusion?modePicker:''}<a class="external" href="../console/">Console ↗</a></div></header>
+<nav aria-label="Documentation">${links}</nav>${search}${dualTheme?modePicker:''}<a class="external" href="../console/">Console ↗</a></div></header>
 <div class="page">
-${precision||fusion?`<aside><nav aria-label="Contents">
+${precision||dualTheme?`<aside><nav aria-label="Contents">
 <h3>Get started</h3><a href="#top" class="current">Overview</a><a href="../storybook/?path=/story/introduction--start-here">Installation ↗</a>
 <h3>Foundations</h3>${foundations.map(f=>`<a href="#${f.toLowerCase()}">${f}</a>`).join('')}
 <h3>Components</h3>${catalogue.map(e=>`<a href="${story(e)}">${e.name}</a>`).join('')}
 <h3>Examples</h3><a href="#example">Trend playground</a><a href="../report/8.html">Shift handover ↗</a></nav></aside>`:''}
 <main>
 <section class="hero">
-<div class="intro"><div class="eyebrow">${precision?'Documentation':relay?'Network operations / Design system':fusion?'Design system / Network operations':'A design system for network operations'}</div>
+<div class="intro"><div class="eyebrow">${precision?'Documentation':folio?'Design system / Overview':relay?'Network operations / Design system':fusion?'Design system / Network operations':'A design system for network operations'}</div>
 <h1>${heading}${relay||fusion?'<span aria-hidden="true">_</span>':''}</h1>
 <p>Accessible components and design foundations for ${look==='atlas'?'teams building network monitoring tools.':'network operations interfaces.'}</p>
 <div class="actions"><a class="sg-button" data-variant="primary" href="#components">Explore components <span aria-hidden="true">→</span></a>
 <a class="secondary" href="#example">Try the playground</a></div></div>
-${fusion?art.relay:art[look]}</section>
+${fusion ? art.relay : folio ? art.atlas : art[look]}</section>
 <section id="foundations"><div class="row">${title(1,'Foundations')}<a href="../storybook/?path=/story/foundations--tokens" class="more">Core tokens ↗</a></div>
 <div class="tiles">${foundations.map((f,i)=>`<a id="${f.toLowerCase()}" href="#${f.toLowerCase()}" data-sample="${i}"><div class="sample" aria-hidden="true">${previews[i]}</div><div class="tileLabel"><strong>${f}</strong><b aria-hidden="true">↗</b></div></a>`).join('')}</div>
 </section>
