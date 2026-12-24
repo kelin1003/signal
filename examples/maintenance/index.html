@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maintenance handover · Signal</title>
+    <link rel="icon" href="../signal.svg">
+    <link rel="stylesheet" href="../ui/styles.css">
+    <link rel="stylesheet" href="./handover.css">
+    <script src="./handover.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="../"><img src="../signal.svg" width="32" height="32" alt="">Signal</a>
+      <span>Network operations</span>
+      <button id="print" class="sg-button" hidden>Print handover</button>
+    </header>
+    <main>
+      <p class="kicker">Shift report · Synthetic data</p>
+      <h1>Maintenance handover</h1>
+      <p>Prepared <time datetime="2026-01-15T10:05:00Z">15 January 2026 at 10:05 UTC</time> for the incoming operator.</p>
+      <div class="metrics">
+        <dl class="sg-metric"><dt>Maintenance window</dt><dd>10:30–11:30</dd><dd>15 January · UTC</dd></dl>
+        <dl class="sg-metric"><dt>Scheduled</dt><dd>2 sites</dd><dd>As of 10:05 UTC</dd></dl>
+        <dl class="sg-metric"><dt>On hold</dt><dd>1 site</dd><dd>As of 10:05 UTC</dd></dl>
+      </div>
+      <p class="sg-notice" data-tone="warning">
+        <strong>North 07 is on hold.</strong> A latency warning opened at 10:04 UTC.
+        Check the latest readings with the duty lead before rescheduling.
+      </p>
+      <div class="schedule" role="region" aria-label="Maintenance schedule" tabindex="0">
+        <table class="sg-table">
+          <caption>Planned work</caption>
+          <thead>
+            <tr><th scope="col">Site</th><th scope="col">Slot (UTC)</th><th scope="col">Work</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">West 03</th><td>10:30–11:00</td><td>Router update</td><td><span class="sg-status" data-tone="info">Scheduled</span></td></tr>
+            <tr><th scope="row">East 12</th><td>11:00–11:30</td><td>Backup link test</td><td><span class="sg-status" data-tone="info">Scheduled</span></td></tr>
+            <tr><th scope="row">North 07</th><td>Unassigned</td><td>Switch upgrade</td><td><span class="sg-status" data-tone="warning">On hold</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <form autocomplete="off">
+        <fieldset>
+          <legend>Incoming shift checklist</legend>
+          <label><input type="checkbox">Confirm both scheduled slots with the field team.</label>
+          <label><input type="checkbox">Flag the North 07 hold in the shift log.</label>
+          <label><input type="checkbox">Arrange a follow-up with the duty lead at 11:30 UTC.</label>
+        </fieldset>
+        <div class="progress">
+          <span role="status"></span>
+          <button class="sg-button" type="reset">Reset checklist</button>
+        </div>
+      </form>
+      <p>Checklist changes stay on this page. No network operations are performed.</p>
+    </main>
+  </body>
+</html>
