@@ -1,0 +1,32 @@
+{
+  "name": "@signal/ui",
+  "version": "0.1.0",
+  "description": "Native controls, styles and accessible trends for operational interfaces",
+  "type": "module",
+  "files": [
+    "dist",
+    "catalogue.json"
+  ],
+  "sideEffects": [
+    "./dist/trend.js",
+    "*.css"
+  ],
+  "customElements": "dist/custom-elements.json",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./trend": {
+      "types": "./dist/trend.d.ts",
+      "default": "./dist/trend.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./catalogue.json": "./catalogue.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node styles.mjs && cem analyze",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

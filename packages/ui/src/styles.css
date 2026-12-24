@@ -1,0 +1,276 @@
+@layer signal.components {
+  :where(.sg-button, .sg-input, .sg-field, .sg-status, .sg-notice, .sg-metric,
+         .sg-dialog, .sg-table, sg-trend) {
+    font-family: var(--sg-font);
+    color: var(--sg-text);
+    box-sizing: border-box;
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+
+  :is(.sg-button, .sg-input, .sg-field :is(input, select), .sg-table button,
+      .sg-dialog :is(button, a, [tabindex])):focus-visible {
+    outline: 3px solid var(--sg-focus);
+    outline-offset: 2px;
+    scroll-margin-block: var(--sg-space-4);
+  }
+
+  .sg-button, .sg-input, .sg-field :is(input, select) {
+    box-sizing: border-box;
+    font: 500 .875rem/1.4 var(--sg-font);
+    color: var(--sg-text);
+    background: var(--sg-surface);
+    min-block-size: var(--sg-control-height);
+    border: 1px solid var(--sg-control-border);
+    border-radius: var(--sg-radius);
+    padding: var(--sg-space-1) var(--sg-space-3);
+    transition: background-color var(--sg-motion-fast), border-color var(--sg-motion-fast);
+  }
+
+  .sg-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sg-space-2);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sg-button[data-variant="quiet"] {
+    color: var(--sg-brand);
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .sg-button:hover { background-color: var(--sg-subtle); }
+  .sg-button[data-variant="primary"] {
+    background-color: var(--sg-brand);
+    border-color: var(--sg-brand);
+    color: var(--sg-on-brand);
+  }
+  .sg-button[data-variant="primary"]:hover {
+    background-color: color-mix(in srgb, var(--sg-brand), var(--sg-text) 14%);
+  }
+  .sg-button:is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+    opacity: .55;
+  }
+  .sg-button[aria-busy="true"] { cursor: progress; }
+
+  .sg-field {
+    display: grid;
+    gap: var(--sg-space-1);
+    font-weight: 600;
+    min-inline-size: 0;
+  }
+  .sg-input, .sg-field :is(input, select) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-weight: 400;
+  }
+  .sg-input::placeholder, .sg-field input::placeholder { color: var(--sg-muted); }
+  .sg-input[aria-invalid="true"], .sg-field [aria-invalid="true"] {
+    border-color: var(--sg-danger);
+  }
+
+  .sg-status, .sg-notice {
+    --_ink: var(--sg-muted);
+    --_fill: var(--sg-subtle);
+    color: var(--_ink);
+    background: var(--_fill);
+  }
+  :is(.sg-status, .sg-notice)[data-tone="warning"] {
+    --_ink: var(--sg-warning);
+    --_fill: var(--sg-warning-bg);
+  }
+  :is(.sg-status, .sg-notice)[data-tone="success"] {
+    --_ink: var(--sg-success);
+    --_fill: var(--sg-success-bg);
+  }
+  :is(.sg-status, .sg-notice)[data-tone="danger"] {
+    --_ink: var(--sg-danger);
+    --_fill: var(--sg-danger-bg);
+  }
+  :is(.sg-status, .sg-notice)[data-tone="info"] {
+    --_ink: var(--sg-info);
+    --_fill: var(--sg-info-bg);
+  }
+  .sg-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px var(--sg-space-2);
+    border-radius: var(--sg-radius);
+    font-size: .75rem;
+    font-weight: 650;
+    vertical-align: middle;
+  }
+  .sg-status::before {
+    content: "";
+    box-sizing: border-box;
+    inline-size: .62em;
+    block-size: .62em;
+    flex: none;
+    border: 1.5px solid currentColor;
+  }
+  .sg-status[data-tone="warning"]::before {
+    border: 0;
+    background: currentColor;
+    inline-size: .85em;
+    block-size: .78em;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  }
+  .sg-status[data-tone="danger"]::before { transform: rotate(45deg); }
+  .sg-status[data-tone="success"]::before { background: currentColor; border-radius: 50%; }
+  .sg-status[data-tone="info"]::before { border-radius: 50%; }
+
+  .sg-notice {
+    padding: var(--sg-space-3) var(--sg-space-4);
+    border-inline-start: 3px solid;
+    border-radius: var(--sg-radius);
+  }
+  .sg-notice > :first-child { margin-block-start: 0; }
+  .sg-notice > :last-child { margin-block-end: 0; }
+
+  .sg-metric { margin: 0; color: var(--sg-muted); }
+  .sg-metric dt { font-weight: 550; }
+  .sg-metric dd { margin: 0; font-size: .8125rem; }
+  .sg-metric dt + dd {
+    color: var(--sg-text);
+    font-weight: 600;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin-block: var(--sg-space-1);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.035em;
+  }
+
+  .sg-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    font-variant-numeric: tabular-nums;
+  }
+  .sg-table :is(th, td) {
+    padding: var(--sg-cell-padding) var(--sg-space-4);
+    text-align: start;
+    border-block-end: 1px solid var(--sg-border);
+  }
+  .sg-table th { font-weight: 600; }
+  .sg-table thead th {
+    background: var(--sg-subtle);
+    font-size: .8125rem;
+    color: var(--sg-muted);
+    padding-block: var(--sg-space-2);
+  }
+  .sg-table thead button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+    border: none;
+    min-block-size: 32px;
+    cursor: pointer;
+  }
+  .sg-table thead button:hover { text-decoration: underline; }
+  .sg-table tbody tr:is(:hover, :focus-within) { background: var(--sg-subtle); }
+
+  .sg-dialog {
+    background: var(--sg-surface);
+    inline-size: min(42rem, 96vw);
+    max-block-size: 90dvh;
+    border: 1px solid var(--sg-border);
+    border-radius: calc(2 * var(--sg-radius));
+    box-shadow: var(--sg-elevation);
+    padding: clamp(.75rem, 3vw, 1.5rem);
+    overscroll-behavior: contain;
+  }
+  .sg-dialog::backdrop { background: rgb(6 20 37 / 48%); }
+
+  sg-trend {
+    display: block;
+    min-inline-size: 0;
+    container-type: inline-size;
+  }
+  .sg-trend-graph { cursor: crosshair; }
+  .sg-trend-graph svg {
+    display: block;
+    inline-size: 100%;
+    fill: var(--sg-muted);
+    font: .6875rem var(--sg-mono);
+    overflow: visible;
+  }
+  .sg-trend-grid { stroke: var(--sg-border); }
+  .sg-trend-cursor { stroke: var(--sg-control-border); stroke-dasharray: 2 3; }
+  .sg-trend-graph [data-threshold] {
+    stroke: var(--sg-warning);
+    stroke-width: 1.75;
+    stroke-dasharray: 6 4;
+  }
+  .sg-trend-graph [data-series] {
+    fill: none;
+    stroke: var(--sg-chart);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  .sg-trend-graph [data-point] {
+    fill: var(--sg-chart);
+    stroke: var(--sg-surface);
+    stroke-width: 1.5;
+  }
+  .sg-trend-graph [data-selected] {
+    fill: var(--sg-surface);
+    stroke: var(--sg-chart);
+    stroke-width: 3;
+  }
+  .sg-trend-legend, .sg-trend-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--sg-space-2) var(--sg-space-4);
+    flex-wrap: wrap;
+    font-size: .8125rem;
+    font-weight: 550;
+  }
+  .sg-trend-legend { margin-block-end: var(--sg-space-2); }
+  .sg-trend-legend span { display: inline-flex; align-items: center; gap: var(--sg-space-2); }
+  .sg-trend-legend span::before {
+    content: "";
+    inline-size: 20px;
+    border-block-start: 3px solid var(--sg-chart);
+  }
+  .sg-trend-legend span + span::before { border-block-start: 2px dashed var(--sg-warning); }
+  .sg-trend-controls {
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    margin-block-start: var(--sg-space-3);
+  }
+  .sg-trend-controls .sg-button {
+    padding: 0;
+    min-block-size: 32px;
+    min-inline-size: 32px;
+    font-size: 1rem;
+  }
+  @container (max-width: 320px) {
+    .sg-trend-controls { gap: var(--sg-space-2); }
+    .sg-trend-controls span { font-size: .75rem; }
+  }
+
+  .sg-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (forced-colors: active) {
+    .sg-status::before { forced-color-adjust: none; color: CanvasText; }
+    .sg-trend-graph text { fill: CanvasText; }
+    .sg-trend-graph :is([data-threshold], [data-series], .sg-trend-cursor) { stroke: CanvasText; }
+    .sg-trend-graph [data-point] { fill: CanvasText; stroke: Canvas; }
+    .sg-trend-graph [data-selected] { fill: Canvas; stroke: CanvasText; }
+    .sg-button[aria-disabled="true"] { color: GrayText; opacity: 1; }
+  }
+}

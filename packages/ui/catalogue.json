@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Action",
+    "selector": ".sg-button",
+    "markup": "<button class=\"sg-button\" type=\"button\">Reset</button>",
+    "variants": ["primary", "quiet"],
+    "guidance": "Use a button for an action or an anchor with href for navigation. Preserve the accessible name, including for icon-only buttons. Use native disabled to block actions.",
+    "story": "components-action--overview",
+    "failure": "components-action--failure"
+  },
+  {
+    "name": "Filter",
+    "selector": ".sg-field",
+    "markup": "<label class=\"sg-field\">Search <input class=\"sg-input\" type=\"search\"></label>",
+    "guidance": "Label every input and select. Provide a clear action, result count and zero-results explanation. Keep focus in the input during filtering.",
+    "story": "components-filter--overview",
+    "failure": "components-filter--failure"
+  },
+  {
+    "name": "Status",
+    "selector": ".sg-status",
+    "markup": "<span class=\"sg-status\" data-tone=\"warning\">Warning</span>",
+    "tones": ["neutral", "warning", "success", "info", "danger"],
+    "guidance": "Always supply explicit text. Use the neutral tone for unknown states. Keep announcements separate from repeated labels.",
+    "story": "components-status--overview",
+    "failure": "components-status--failure"
+  },
+  {
+    "name": "Metric",
+    "selector": ".sg-metric",
+    "markup": "<dl class=\"sg-metric\"><dt>Last known latency</dt><dd>88 ms</dd><dd>10:05 UTC</dd></dl>",
+    "helpers": ["formatValue"],
+    "guidance": "Supply a label, unit and timestamp. Preserve zero and distinguish missing from stale. Never append a unit to a missing value.",
+    "story": "components-metric--overview",
+    "failure": "components-metric--failure"
+  },
+  {
+    "name": "Table",
+    "selector": ".sg-table",
+    "markup": "<table class=\"sg-table\"><caption>Latency</caption><thead><tr><th scope=\"col\" aria-sort=\"ascending\"><button type=\"button\">Time</button></th></tr></thead><tbody><tr><td>10:05 UTC</td></tr></tbody></table>",
+    "helpers": ["sortRows"],
+    "guidance": "Bind sorting to header buttons. Use aria-sort only on the sorted header. Sort raw values, keep missing values last and preserve focus.",
+    "story": "components-table--overview",
+    "failure": "components-table--failure"
+  },
+  {
+    "name": "Trend",
+    "selector": "sg-trend",
+    "markup": "<sg-trend></sg-trend>",
+    "register": "@signal/ui/trend",
+    "property": "model",
+    "guidance": "Assign the TrendModel property after registration. Provide a visible caption and accessible HTML readings table outside this element. Supply ordered unique samples with explicit nulls for gaps. Use a replacement model for updates.",
+    "story": "components-trend--overview",
+    "failure": "components-trend--failure"
+  },
+  {
+    "name": "Dialog",
+    "selector": ".sg-dialog",
+    "markup": "<dialog class=\"sg-dialog\" aria-labelledby=\"title\"><h2 id=\"title\" tabindex=\"-1\">Details</h2><form method=\"dialog\"><button class=\"sg-button\">Close</button></form></dialog>",
+    "helpers": ["openDialog"],
+    "guidance": "Supply a unique heading ID, accessible name and close button. Use openDialog with the opener and an optional focusable fallback if the opener disappears.",
+    "story": "components-dialog--overview",
+    "failure": "components-dialog--failure"
+  },
+  {
+    "name": "Notice",
+    "selector": ".sg-notice",
+    "markup": "<p class=\"sg-notice\" data-tone=\"warning\">Feed unavailable. Check the connection.</p>",
+    "tones": ["neutral", "warning", "success", "info", "danger"],
+    "guidance": "Explain what changed and what the reader can do. Announce meaningful transitions once using one application-level live region.",
+    "story": "components-notice--overview",
+    "failure": "components-notice--failure"
+  }
+]
