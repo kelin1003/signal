@@ -50,3 +50,20 @@ Assign a new `TrendModel` object when data changes. The host owns time normaliza
 ## Discover patterns
 
 Use `@signal/ui/catalogue.json` for native markup, usage guidance and story IDs. The generated `@signal/ui/custom-elements.json` describes the custom element. Treat the classes in the catalogue and documented data attributes as the styling interface. The chart's internal DOM and selectors can change.
+
+## Opt into Folio
+
+Import both stylesheets in the application entry point. Set the look and mode on the same document element. Existing applications can keep the base appearance by omitting the second import.
+
+```js
+import '@signal/ui/styles.css'
+import '@signal/ui/folio.css'
+document.documentElement.dataset.look = 'folio'
+document.documentElement.dataset.theme = 'light'
+```
+
+Use `--sg-display` for editorial headings, `--sg-font` for controls and `--sg-mono` for identifiers. Reserve `--sg-art` for decorative marks. Application styles can use `--sg-surface`, `--sg-text`, `--sg-muted`, `--sg-focus`, `--sg-brand` and `--sg-on-brand`. For build tools, `@signal/ui/colors.json` exposes `base` and `folio`, each with `light` and `dark` maps keyed by the semantic name without the CSS prefix.
+
+## Interactive patterns
+
+Use the exact DOM in the catalogue. Initialize tabs with `bindTabs(root)` and tooltips with `bindTooltip(trigger)` from the package root after mounting. Call the returned disposal function before replacing the nodes. Native form controls, progress indicators and links do not need registration. Provide unique IDs per instance. Keep selection, validation and permission checks in the host application.

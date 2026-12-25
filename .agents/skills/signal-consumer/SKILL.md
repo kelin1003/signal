@@ -10,3 +10,5 @@ Load `@signal/ui/styles.css` once. A static page can use the corresponding emitt
 For trends, register `@signal/ui/trend` before rendering, assign a replacement model property, and keep the caption and minute table readable without the graph. Treat null as missing, zero as measured, and stale numbers as historical. Keep incident rules in the shared model.
 
 For an adoption exercise, limit edits to the consumer and its tests. Record any public contract that cannot support the task. Check keyboard flow, dark and narrow layouts, and script failure on static pages. Report the commands run, what failed and any missing verification. Label self-tests and disclose prior access to implementation code.
+
+The standalone console exposed an adoption issue when its theme depended on a workspace-relative import. For Folio import `@signal/ui/folio.css` after the base styles and put `data-look="folio"` on the same root as `data-theme`. Inspect `@signal/ui/colors.json` for resolved color values. Keep generated files out of consumer imports.

@@ -52,7 +52,7 @@ export function render(name, { study = false } = {}) {
 <html lang="en" data-look="${look}" data-theme="${relay?'dark':'light'}" data-density="${relay||fusion?'compact':'comfortable'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${study ? `Signal · ${name} direction` : 'Signal — Design system for network operations'}</title>
-<link rel="stylesheet" href="${root}/ui/styles.css"><link rel="stylesheet" href="${root}/docs/themes.css"><link rel="stylesheet" href="${root}/docs/folio.css"><link rel="stylesheet" href="${root}/docs/home.css">
+<link rel="stylesheet" href="${root}/ui/styles.css"><link rel="stylesheet" href="${root}/docs/themes.css"><link rel="stylesheet" href="${root}/ui/folio.css"><link rel="stylesheet" href="${root}/docs/home.css">
 ${dualTheme?`<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>`:''}
 <script type="module" src="${root}/docs/interactions.js"></script></head>
 <body id="top">

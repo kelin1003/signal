@@ -39,7 +39,11 @@ async function verifyMetadata(ui) {
   const catalogue = json(join(ui, 'catalogue.json'));
   const storyIndex = 'dist/storybook/index.json';
   const stories = existsSync(storyIndex) ? json(storyIndex).entries : null;
-  assert.equal(new Set(catalogue.map(item => item.name)).size, 8);
+  const colors = json(join(ui, metadata.exports['./colors.json']));
+  const folio = readFileSync(join(ui, metadata.exports['./folio.css']), 'utf8');
+  for (const mode of ['light','dark']) assert.ok(folio.includes(colors.folio[mode].brand));
+  assert.equal(new Set(catalogue.map(item => item.name)).size, catalogue.length);
+  assert.equal(new Set(catalogue.flatMap(item => [item.story, item.failure])).size, catalogue.length * 2);
   for (const entry of catalogue) {
     assert.ok(styles.includes(entry.selector), 'Missing style ' + entry.selector);
     for (const helper of entry.helpers ?? []) assert.equal(typeof api[helper], 'function', helper);

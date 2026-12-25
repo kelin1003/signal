@@ -21,6 +21,8 @@
       "types": "./dist/trend.d.ts",
       "default": "./dist/trend.js"
     },
+    "./folio.css": "./dist/folio.css",
+    "./colors.json": "./dist/colors.json",
     "./styles.css": "./dist/styles.css",
     "./custom-elements.json": "./dist/custom-elements.json",
     "./catalogue.json": "./catalogue.json"

@@ -88,16 +88,21 @@ await writeFile(destination + '/tokens.css', `@font-face {
 `);
 
 // The site, Storybook and console opt in without changing package defaults.
+const palettes = {};
 const folioCSS = Object.entries(folio).map(([mode, { art, ...aliases }]) => {
-  validate({ ...modes[mode], ...aliases });
+  palettes[mode] = { ...modes[mode], ...aliases };
+  validate(palettes[mode]);
   const selector = mode === 'light' ? '[data-look=atlas], [data-look=folio]' : '[data-look=folio][data-theme=dark]';
   return `${selector} {
-    --art: ${art};
+    --sg-art: ${art};
+    --art: var(--sg-art);
     ${Object.entries(aliases).map(([key,value]) => `--sg-${key}: ${value};`).join('\n    ')}
   }`;
 }).join('\n');
+await writeFile(destination + '/palettes.json', JSON.stringify({ base: modes, folio: palettes }, null, 2));
 await writeFile(destination + '/folio.css', `[data-look=atlas], [data-look=folio] {
-  --display: Georgia, 'Times New Roman', serif;
+  --sg-display: Georgia, 'Times New Roman', serif;
+  --display: var(--sg-display);
   --label: var(--sg-mono);
   --sg-radius: 0px;
 }

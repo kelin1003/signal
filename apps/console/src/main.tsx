@@ -5,6 +5,7 @@ import { replayMinutes, snapshot, type ReplayMinute, type Site } from '@signal/i
 import { openDialog } from '@signal/ui'
 import '@signal/ui/trend'
 import '@signal/ui/styles.css'
+import '@signal/ui/folio.css'
 import './console.css'
 import { Evidence, SiteTitle } from './Evidence'
 import { SiteList } from './SiteList'

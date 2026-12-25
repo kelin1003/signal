@@ -35,3 +35,7 @@ The homepage and the visual studies share a renderer and playground. Only the pa
 ## 006 · Folio across interactive hosts
 
 Extend decision 005 to the console and Storybook. Both opt into the same Folio aliases as the documentation homepage. The manager follows the preview theme. Keep the semantic state colors and tabular figures from the UI package, and use serif type for headings. The report, maintenance example and package defaults remain independent. The token build checks contrast for both Folio modes.
+
+## 007 · Public opt-in theme
+
+Consumers install the base stylesheet once and can add `@signal/ui/folio.css` to select the documentation look. `@signal/ui/colors.json` exposes both resolved palettes to documentation and validation tools. The base appearance stays compatible with the shift report. The console's isolated installation must build with no access to the workspace token directory. This replaces copying a theme into its public directory.
