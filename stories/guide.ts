@@ -7,6 +7,26 @@ export const components = {
   Trend: 'Inspect one series against a threshold, including gaps.',
   Dialog: 'Inspect details without leaving the current task.',
   Notice: 'Explain a change in service and what to do next.',
+  'Icon Button': 'Offer a familiar action where space is limited.',
+  'Button Group': 'Keep related commands together.',
+  'Text Input': 'Collect a short value with a persistent label.',
+  'Select': 'Choose one option from a short, known list.',
+  'Checkbox': 'Include or exclude an independent option.',
+  'Radio': 'Choose exactly one of several visible options.',
+  'Switch': 'Apply an on or off preference immediately.',
+  'Search': 'Find records by entering and submitting a query.',
+  'Toast': 'Acknowledge an action without taking focus.',
+  'Badge': 'Attach a compact quantity to a label.',
+  'Progress': 'Show the completion of a bounded task.',
+  'Skeleton': 'Reserve space while real data loads.',
+  'Tabs': 'Switch between related panels in one view.',
+  'Breadcrumbs': 'Retrace the route to a parent view.',
+  'Pagination': 'Move through bounded sets of results.',
+  'Side Navigation': 'Move between sections of an application.',
+  'Drawer': 'Inspect supporting details from the edge of the screen.',
+  'Tooltip': 'Explain an unfamiliar control on hover or focus.',
+  'Popover': 'Reveal nearby information on demand.',
+  'Empty State': 'Explain why a view contains no records.',
 }
 
 export function page(section: string, title: string, description: string) {
@@ -47,7 +67,7 @@ export function example(guide: Guide, failed = false) {
   const { name, inputs, guidance, keyboard, html, react, failure, demo } = guide
   const main = page('Components', name, components[name])
   const target = failed ? 'overview' : 'failure'
-  const id = 'components-' + name.toLowerCase() + '--' + target
+  const id = 'components-' + name.toLowerCase().replaceAll(' ', '-') + '--' + target
   main.insertAdjacentHTML('beforeend', `
     <section class="example">
       <header>

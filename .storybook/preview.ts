@@ -1,7 +1,9 @@
 import type { Preview } from '@storybook/web-components-vite'
 import '@signal/ui/styles.css'
-import '../tokens/dist/folio.css'
+import '@signal/ui/folio.css'
 import '../stories/catalogue.css'
+
+if (new URLSearchParams(location.search).get('embed') === 'demo') document.documentElement.dataset.embed = 'demo'
 
 export default {
   parameters: {

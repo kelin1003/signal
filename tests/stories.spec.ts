@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import entries from '@signal/ui/catalogue.json' with { type: 'json' };
 
 test('every public recipe has a working example and a failure case', async ({page}) => {
-  test.setTimeout(90000);
+  test.setTimeout(180000);
   const problems = [];
   for (const entry of entries) {
     for (const id of [entry.story, entry.failure]) {

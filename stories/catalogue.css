@@ -36,3 +36,15 @@ html, body { background: var(--sg-surface); margin: 0; }
 .guide .swatch { padding:1.25rem; border-radius:var(--sg-radius); border:1px solid var(--sg-border); display:grid; gap:.25rem; font: .875rem/1.5 var(--sg-mono); }
 .guide .inputs { font-family:var(--sg-mono); font-size:.875rem; overflow-wrap:anywhere; }
 .guide .sg-table :is(td,th) { padding-inline: clamp(.25rem, 2vw, 1rem); }
+.guide fieldset { min-inline-size: 0; padding: var(--sg-space-3); border: 1px solid var(--sg-border); }
+.guide legend { font-weight: 600; }
+.guide .demo > .stack > .sg-button { justify-self: start; }
+.guide .demo .sg-toast { margin-block-start: 1rem; }
+.guide .demo .sg-popover .sg-button, .guide .demo .sg-drawer form { margin-block-start: 1rem; }
+.guide .demo .sg-tooltip-anchor { margin-block-end: 4.5rem; justify-self: start; }
+.guide .demo .sg-side-navigation { max-inline-size: 18rem; }
+.guide .demo .sg-popover { margin: auto; }
+html[data-embed="demo"] .guide > :not(.example),
+html[data-embed="demo"] .guide .example > header { display: none; }
+html[data-embed="demo"] .guide { padding: 0; max-inline-size: none; }
+html[data-embed="demo"] .guide .example { margin: 0; border: 0; }

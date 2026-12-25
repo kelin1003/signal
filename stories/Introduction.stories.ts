@@ -9,7 +9,7 @@ export const StartHere = {
       <h2>Component catalogue</h2>
       <nav aria-label="Components" class="cards">
         ${Object.entries(components).map(([name, description]) => `
-          <a href="./?path=/story/components-${name.toLowerCase()}--overview" target="_top">
+          <a href="./?path=/story/components-${name.toLowerCase().replaceAll(' ', '-')}--overview" target="_top">
             ${name}<span>${description}</span>
           </a>`).join('')}
       </nav>

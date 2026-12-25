@@ -51,3 +51,109 @@ export function openDialog(
     if (opener.ownerDocument.activeElement !== opener) fallback?.focus();
   }, { once: true });
 }
+
+/**
+ * Enhance a horizontal tablist with automatic activation. Give each tab a
+ * unique aria-controls target inside root. Dispose before replacing its markup.
+ */
+export function bindTabs(root: HTMLElement): () => void {
+  const list = root.querySelector('[role="tablist"]');
+  if (!list) throw new TypeError('Tabs must include a labelled tablist.');
+  const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('button[role="tab"]'));
+  const targets = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+  const panels = tabs.map(tab => {
+    const id = tab.getAttribute('aria-controls');
+    const panel = id && targets.find(target => target.id === id);
+    if (!panel) {
+      throw new TypeError('Each tab must reference its own tabpanel in the same container.');
+    }
+    return panel;
+  });
+  const enabled = tabs.filter(tab => !tab.disabled);
+  if (!enabled.length || new Set(panels).size !== tabs.length) {
+    throw new TypeError('Tabs require distinct panels and at least one enabled tab.');
+  }
+
+  function activate(current: HTMLButtonElement) {
+    tabs.forEach((tab, index) => {
+      const selected = current === tab;
+      tab.tabIndex = selected ? 0 : -1;
+      tab.setAttribute('aria-selected', String(selected));
+      panels[index].hidden = !selected;
+    });
+  }
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  activate(enabled.find(tab => tab.getAttribute('aria-selected') === 'true') ?? enabled[0]);
+  enabled.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab), { signal });
+    tab.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const forward = getComputedStyle(tab).direction === 'rtl' ? -1 : 1;
+      let destination: number;
+      switch (event.key) {
+        case 'ArrowRight': destination = index + forward; break;
+        case 'ArrowLeft': destination = index - forward; break;
+        case 'Home': destination = 0; break;
+        case 'End': destination = enabled.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      const next = enabled[(destination + enabled.length) % enabled.length];
+      activate(next);
+      next.focus();
+    }, { signal });
+  });
+  return () => controller.abort();
+}
+
+/**
+ * Enhance an existing, adjacent role=tooltip description. Keep interactive
+ * content in a popover. The returned function disconnects all listeners.
+ */
+export function bindTooltip(trigger: HTMLElement): () => void {
+  const description = trigger.nextElementSibling;
+  const ids = trigger.getAttribute('aria-describedby')?.split(/\s+/);
+  if (!(description instanceof HTMLElement) || description.getAttribute('role') !== 'tooltip' || !ids?.includes(description.id)) {
+    throw new TypeError('The trigger must describe itself with the adjacent tooltip ID.');
+  }
+  const controller = new AbortController();
+  const { signal } = controller;
+  let timer: ReturnType<typeof setTimeout>;
+
+  const tip = description;
+  function hide() {
+    clearTimeout(timer);
+    tip.hidden = true;
+    trigger.ownerDocument.removeEventListener('keydown', escape);
+  }
+  function escape(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      hide();
+    }
+  }
+  function show() {
+    clearTimeout(timer);
+    tip.hidden = false;
+    trigger.ownerDocument.addEventListener('keydown', escape);
+  }
+  function deferHide() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!trigger.matches(':focus, :hover') && !tip.matches(':hover')) hide();
+    }, 120);
+  }
+  for (const node of [trigger, tip]) {
+    node.addEventListener('pointerenter', show, { signal });
+    node.addEventListener('pointerleave', deferHide, { signal });
+  }
+  trigger.addEventListener('focus', show, { signal });
+  trigger.addEventListener('blur', deferHide, { signal });
+  hide();
+  return () => {
+    controller.abort();
+    hide();
+  };
+}
