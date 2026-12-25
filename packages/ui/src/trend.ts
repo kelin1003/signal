@@ -29,7 +29,13 @@ export class SignalTrend extends HTMLElement {
   #reading = node('span');
   #previous = button('Previous reading', '←');
   #next = button('Next reading', '→');
-  #observer = new ResizeObserver(() => this.#draw());
+  #plotWidth = 0;
+  #resizeFrame = 0;
+  #observer = new ResizeObserver(() => {
+    // Replacing the SVG can change the observed height during layout.
+    cancelAnimationFrame(this.#resizeFrame);
+    this.#resizeFrame = requestAnimationFrame(() => this.#draw());
+  });
 
   constructor() {
     super();
@@ -67,6 +73,7 @@ export class SignalTrend extends HTMLElement {
 
   disconnectedCallback() {
     this.#observer.disconnect();
+    cancelAnimationFrame(this.#resizeFrame);
   }
 
   #render() {
@@ -114,7 +121,10 @@ export class SignalTrend extends HTMLElement {
 
   #draw() {
     if (!this.isConnected || !this.#time || !this.#model) return;
-    this.#plot = drawPlot(this.#model, Math.max(200, this.#graph.clientWidth), this.#time);
+    const width = Math.max(200, this.#graph.clientWidth);
+    if (this.#plot && this.#plotWidth === width) return;
+    this.#plot = drawPlot(this.#model, width, this.#time);
+    this.#plotWidth = width;
     this.#graph.replaceChildren(this.#plot.svg);
     this.#plot.select(this.#index);
   }

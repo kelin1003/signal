@@ -9,6 +9,7 @@ test('North 07 investigation under a GitHub Pages project path', async ({ page }
   try {
     const root = server.resolvedUrls!.local[0];
     const failures: string[] = [];
+    page.on('pageerror', error => failures.push(error.message));
     page.on('response', response => {
       if (response.status() >= 400 || !response.url().startsWith(root)) failures.push(response.url());
     });
