@@ -2,7 +2,10 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  workers: 3,
+  // Hosted macOS machines share CPU between browser processes and the preview server.
+  workers: process.env.CI ? 2 : 3,
+  timeout: process.env.CI ? 60000 : 30000,
+  expect: { timeout: process.env.CI ? 15000 : 5000 },
   use: {
     baseURL: 'http://127.0.0.1:4173',
     viewport: { width: 1366, height: 960 },
