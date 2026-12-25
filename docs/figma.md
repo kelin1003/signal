@@ -12,7 +12,7 @@ This local development plugin creates 28 editable component sets, previews and b
 
 ## Update and review
 
-Build the UI and incident model with `pnpm build:libs`, then run `pnpm build:figma`. The builder requires the local `zip` utility. Replace the files in the same plugin folder if you installed from an archive. Keep the plugin ID unchanged. All commands run in the current design file.
+Build the UI and incident model with `pnpm build:libs`, then run `pnpm build:figma`. The builder requires the local `zip` utility. Replace the files in the same plugin folder if you installed from an archive. Keep the plugin ID unchanged. For drafts created with the Figma connector, use the current plugin build. Both hosts use the shared namespace `signal.folio.v1` for library identifiers. Earlier desktop builds cannot identify connector-created assets. All commands run in the current design file.
 
 1. Use **Review local token differences** before applying changes. It compares Figma’s current values against the embedded build. This view is read-only. For example, edit the warning foreground in Figma, then check both modes against the proposed values.
 2. If a design edit is intentional, propose the corresponding change in Git, rebuild and verify contrast and visual differences before distributing a new build. The plugin does not write the repository.

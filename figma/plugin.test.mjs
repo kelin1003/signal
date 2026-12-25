@@ -22,7 +22,11 @@ function file(singleMode = false) {
     const data = new Map()
     return {
       getPluginData: key => data.get(key) || '',
-      setPluginData: (key, value) => data.set(key, value),
+      getSharedPluginData: (namespace, key) => data.get(namespace + ':' + key) || '',
+      setSharedPluginData(namespace, key, value) {
+        assert.equal(namespace, 'signal.folio.v1')
+        data.set(namespace + ':' + key, value)
+      },
     }
   }
   function node(type) {
@@ -138,6 +142,8 @@ test('review is read-only and applying tokens reuses both variables and componen
   assert.match(await run('sync'), /^Created/)
   const count = variables.length
   const warning = variables.find(v => v.name === 'sg/warning')
+  assert.equal(warning.getSharedPluginData('signal.folio.v1', 'signal-folio-v1'), 'sg/warning')
+  assert.ok(warning.scopes.includes('ALL_FILLS'))
   const original = JSON.stringify(warning.valuesByMode.b)
   warning.valuesByMode.b = { r: 0, g: 0, b: 0 }
   sets[0].name = 'Local experiment'

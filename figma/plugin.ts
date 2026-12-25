@@ -14,6 +14,13 @@ declare const kit: {
 
 const themes: Theme[] = ['light', 'dark']
 const owner = 'signal-folio-v1'
+const namespace = 'signal.folio.v1'
+
+// The connector and the desktop plugin have separate private data stores.
+// Retain support for files created by the original desktop-only generator.
+function metadata(node: PluginDataMixin, key: string) {
+  return node.getSharedPluginData(namespace, key) || node.getPluginData(key)
+}
 type Values = Record<string, number | RGB>
 type Collection = { collection: VariableCollection; dark: string; light: string }
 
@@ -34,23 +41,23 @@ function readable(value: VariableValue | undefined): string {
 
 async function collectionForFile(review: boolean): Promise<Collection> {
   const collections = await figma.variables.getLocalVariableCollectionsAsync()
-  let collection = collections.find(c => c.getPluginData(owner) === 'tokens')
+  let collection = collections.find(c => metadata(c, owner) === 'tokens')
   if (!collection) {
     if (review) throw Error('Create the Signal library in this file before comparing tokens.')
     collection = figma.variables.createVariableCollection('Signal · Folio')
-    collection.setPluginData(owner, 'tokens')
+    collection.setSharedPluginData(namespace, owner, 'tokens')
     collection.renameMode(collection.defaultModeId, 'Light')
     try {
       collection.addMode('Dark')
     } catch (error) {
       if (!/limited to .* modes/i.test(String(error))) throw error
       // Files limited to one mode get separate light and dark color variables.
-      collection.setPluginData('singleMode', 'yes')
+      collection.setSharedPluginData(namespace, 'singleMode', 'yes')
     }
   }
   const light = collection.modes.find(mode => mode.name === 'Light')
-  const dark = collection.getPluginData('singleMode') ? undefined : collection.modes.find(mode => mode.name === 'Dark')
-  if (!light || (!dark && !collection.getPluginData('singleMode'))) {
+  const dark = metadata(collection, 'singleMode') ? undefined : collection.modes.find(mode => mode.name === 'Dark')
+  if (!light || (!dark && !metadata(collection, 'singleMode'))) {
     throw Error('Restore the original Signal mode names before syncing.')
   }
   return { collection, light: light.modeId, dark: dark?.modeId ?? light.modeId }
@@ -79,12 +86,15 @@ async function variablesFor(modes: Collection, review: boolean) {
   const changes: string[] = []
   for (const [name, values] of Object.entries(wanted)) {
     const type = typeof values[modes.light] === 'number' ? 'FLOAT' : 'COLOR'
-    let variable = local.find(v => v.getPluginData(owner) === name)
+    let variable = local.find(v => metadata(v, owner) === name)
     if (variable && variable.resolvedType !== type) throw Error('Incompatible variable ' + name)
     if (!variable && !review) {
       if (local.some(v => v.name === name)) throw Error('Rename the unmanaged variable ' + name)
       variable = figma.variables.createVariable(name, modes.collection, type)
-      variable.setPluginData(owner, name)
+      variable.setSharedPluginData(namespace, owner, name)
+      variable.scopes = type === 'COLOR' ? ['ALL_FILLS', 'STROKE_COLOR']
+        : name.includes('/type/') ? ['FONT_SIZE']
+        : name.endsWith('/radius') ? ['CORNER_RADIUS'] : ['GAP', 'WIDTH_HEIGHT']
       if (!name.startsWith('sg/type/')) variable.setVariableCodeSyntax('WEB', 'var(--sg-' + name.split('sg/')[1] + ')')
     }
     if (variable) variables.set(name, variable)
@@ -499,7 +509,7 @@ function buildLibrary(modes: Collection, variables: Map<string, Variable>, font:
 
 async function run() {
   const review = figma.command === 'review'
-  const existing = figma.root.getPluginData(owner)
+  const existing = metadata(figma.root, owner)
   const font = !review && !existing ? await fonts() : null
   const modes = await collectionForFile(review)
   const { changes, variables } = await variablesFor(modes, review)
@@ -513,7 +523,7 @@ async function run() {
   }
   if (font) {
     const board = buildLibrary(modes, variables, font)
-    figma.root.setPluginData(owner, board.id)
+    figma.root.setSharedPluginData(namespace, owner, board.id)
   }
   figma.closePlugin(font ? 'Created Signal · Folio' : 'Updated ' + changes.length + ' token values. Component edits preserved.')
 }
