@@ -11,3 +11,10 @@ apps/console/public/signal.svg
 .env*
 *.tgz
 artifacts/
+# Keep local documents and credentials outside the public source tree.
+*.pdf
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc

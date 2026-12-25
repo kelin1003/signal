@@ -46,7 +46,7 @@ function overview({root, study, look, story}) {
 <h1>${heading}${relay||fusion?'<span aria-hidden="true">_</span>':''}</h1>
 <p>Accessible components and design foundations for ${look==='atlas'?'teams building network monitoring tools.':'network operations interfaces.'}</p>
 <div class="actions"><a class="sg-button" data-variant="primary" href="${study ? '#components' : './components.html'}">Explore components <span aria-hidden="true">→</span></a>
-<a class="secondary" href="#example">Try the playground</a></div></div>
+${study ? '<a class="secondary" href="#example">Try the playground</a>' : '<a class="secondary" href="./north-07.html">Investigate North 07 →</a>'}</div></div>
 ${fusion ? art.relay : folio ? art.atlas : art[look]}</section>
 <section id="foundations"><div class="row">${title(1,'Foundations')}<a href="${study ? '../storybook/?path=/story/foundations--tokens' : './foundations.html'}" class="more">${study ? 'Core tokens ↗' : 'All foundations →'}</a></div>
 <div class="tiles">${foundations.map((f,i)=>`<a id="${f.toLowerCase()}" href="${study ? '#'+f.toLowerCase() : './'+f.toLowerCase()+'.html'}" ${study ? `data-sample="${i}"` : ''}><div class="sample" aria-hidden="true">${previews[i]}</div><div class="tileLabel"><strong>${f}</strong><b aria-hidden="true">↗</b></div></a>`).join('')}</div>
@@ -80,6 +80,8 @@ export function render(name, { study = false, page } = {}) {
   return `<!doctype html>
 <html lang="en" data-look="${look}" data-theme="${relay?'dark':'light'}" data-density="${relay||look==='fusion'?'compact':'comfortable'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${page?.slug === 'north-07' ? 'Investigate a missing network measurement across a React console, an alarm queue and a script-free report.' : 'Signal is an independent design system for network operations. Explore native components, accessible charts and synthetic incidents.'}">
+<link rel="icon" href="${root}/signal.svg">
 <title>${page ? page.title + ' · Signal' : study ? `Signal · ${name} direction` : 'Signal — Design system for network operations'}</title>
 <link rel="stylesheet" href="${root}/ui/styles.css"><link rel="stylesheet" href="${root}/docs/themes.css"><link rel="stylesheet" href="${root}/ui/folio.css"><link rel="stylesheet" href="${root}/docs/home.css">
 ${dualTheme?`<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>`:''}

@@ -2,7 +2,13 @@
 
 A design system for network operations. Twenty-eight native patterns and components support a React console, an alarm queue, a static shift report and a standalone maintenance planner. All telemetry is synthetic.
 
-**Try North 07.** At 10:05 UTC the site is reporting 88 ms. Advance to 10:08 without receiving another measurement. The chart preserves the gap, the warning stays in history and the suggested check changes to the monitoring feed. Advance twice more to see why one fresh observation is insufficient to close the incident.
+**Try North 07.** Open North 07 in the console and advance from 10:05 to 10:08 UTC. The screen still says 88 ms. Three samples are missing. The chart leaves a gap, the warning stays open and the next action changes to checking the feed. Advance twice more to see why a single fresh observation cannot close the incident.
+
+## What to inspect
+
+- **Product decisions.** The [incident model](packages/incident-model/src/incident.ts) owns freshness and recovery. The [trend component](packages/ui/src/trend.ts) shows gaps and supports keyboard inspection without knowing a network threshold.
+- **Design handoff.** The [Figma plugin](docs/figma.md) generates editable variants from the catalogue and applies repository tokens in place. A desktop sync test preserved the edited button label and all 241 variable, component set and variant IDs in a single-mode draft.
+- **Adoption.** The [planner](examples/planner/README.md) consumes a packed archive. The [static report](apps/report/render.mjs) still explains the incident with JavaScript disabled. Both are author-built examples. Independent team adoption and manual screen reader evaluation remain open.
 
 ![Signal console showing North 07 and a gap at 10:02](tests/visual.spec.ts-snapshots/current-chromium-darwin.png)
 
@@ -66,4 +72,9 @@ Verification builds the hosts and local archives, exercises a simulated Figma ho
 
 ## Status
 
-This is an independent, experimental local preview. No package or public demo has been released. The project name, package scope and open-source license need confirmation before distribution. The UI archive includes the Inter font license.
+This is an independent experimental project. The UI package is distributed for local evaluation as a build artifact. No npm release or open-source license has been issued. The UI archive includes the Inter font license.
+
+
+## GitHub Pages
+
+The workflow verifies pushes and pull requests without deploying. For a reviewed public repository, select **Settings → Pages → GitHub Actions** and restrict the `github-pages` environment to `main`. A manual run of the verification workflow on `main` publishes the freshly verified `dist/` directory, including Storybook and local evaluation downloads. Keep the previous working commit available for rollback. Reverting a change requires a new manual deployment to update Pages.
