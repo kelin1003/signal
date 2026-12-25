@@ -1,6 +1,6 @@
 # Signal
 
-A design system for network operations. Twenty-eight native patterns and components support a React console, an alarm queue, a static shift report and a standalone maintenance planner. All telemetry is synthetic.
+Signal is an independent design system for network operations by Kelin Chauhan. Twenty-eight native patterns and components support a React console, an alarm queue, a static shift report and a standalone maintenance planner. All telemetry is synthetic.
 
 **Try North 07.** Open North 07 in the console and advance from 10:05 to 10:08 UTC. The screen still says 88 ms. Three samples are missing. The chart leaves a gap, the warning stays open and the next action changes to checking the feed. Advance twice more to see why a single fresh observation cannot close the incident.
 
