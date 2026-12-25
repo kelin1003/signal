@@ -1,0 +1,15 @@
+{
+  "name": "signal-window-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./"
+  },
+  "dependencies": {
+    "@signal/ui": "file:./signal-ui.tgz"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}

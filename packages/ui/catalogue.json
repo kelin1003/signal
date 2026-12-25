@@ -9,7 +9,9 @@
     ],
     "guidance": "Use a button for an action or an anchor with href for navigation. Preserve the accessible name, including for icon-only buttons. Use native disabled to block actions.",
     "story": "components-action--overview",
-    "failure": "components-action--failure"
+    "failure": "components-action--failure",
+    "description": "Trigger a command or take someone to another page.",
+    "anatomy": "A native button carries the action label. An optional leading icon reinforces the verb. Pending feedback stays outside the disabled control."
   },
   {
     "name": "Filter",
@@ -17,7 +19,9 @@
     "markup": "<label class=\"sg-field\">Search <input class=\"sg-input\" type=\"search\"></label>",
     "guidance": "Label every input and select. Provide a clear action, result count and zero-results explanation. Keep focus in the input during filtering.",
     "story": "components-filter--overview",
-    "failure": "components-filter--failure"
+    "failure": "components-filter--failure",
+    "description": "Narrow a set of sites and show how many remain.",
+    "anatomy": "Pair a labelled field with a result count, a clear action and a path out of zero results."
   },
   {
     "name": "Status",
@@ -32,7 +36,9 @@
     ],
     "guidance": "Always supply explicit text. Use the neutral tone for unknown states. Keep announcements separate from repeated labels.",
     "story": "components-status--overview",
-    "failure": "components-status--failure"
+    "failure": "components-status--failure",
+    "description": "Pair a short state label with a shape and a tone.",
+    "anatomy": "A shape precedes a short state label. The tone controls both the shape and its surface."
   },
   {
     "name": "Metric",
@@ -43,7 +49,9 @@
     ],
     "guidance": "Supply a label, unit and timestamp. Preserve zero and distinguish missing from stale. Never append a unit to a missing value.",
     "story": "components-metric--overview",
-    "failure": "components-metric--failure"
+    "failure": "components-metric--failure",
+    "description": "Present a measurement, its unit and its timestamp.",
+    "anatomy": "A definition term names the measurement. The first value includes the unit. The second records when it was measured."
   },
   {
     "name": "Table",
@@ -54,7 +62,9 @@
     ],
     "guidance": "Bind sorting to header buttons. Use aria-sort only on the sorted header. Sort raw values, keep missing values last and preserve focus.",
     "story": "components-table--overview",
-    "failure": "components-table--failure"
+    "failure": "components-table--failure",
+    "description": "Compare sites and sort their readings without losing context.",
+    "anatomy": "A caption names the dataset. Column headers hold sort controls. A row header identifies each record."
   },
   {
     "name": "Trend",
@@ -64,7 +74,9 @@
     "property": "model",
     "guidance": "Assign the TrendModel property after registration. Provide a visible caption and accessible HTML readings table outside this element. Supply ordered unique samples with explicit nulls for gaps. Use a replacement model for updates.",
     "story": "components-trend--overview",
-    "failure": "components-trend--failure"
+    "failure": "components-trend--failure",
+    "description": "Inspect one series against a threshold, including gaps.",
+    "anatomy": "A legend identifies the series and threshold. The plot breaks at missing samples. Reading controls, a caption and a table provide the same evidence without pointer input."
   },
   {
     "name": "Dialog",
@@ -75,7 +87,9 @@
     ],
     "guidance": "Supply a unique heading ID, accessible name and close button. Use openDialog with the opener and an optional focusable fallback if the opener disappears.",
     "story": "components-dialog--overview",
-    "failure": "components-dialog--failure"
+    "failure": "components-dialog--failure",
+    "description": "Inspect details without leaving the current task.",
+    "anatomy": "A trigger opens a named modal. A focusable heading introduces the content. A visible close action ends the interaction."
   },
   {
     "name": "Notice",
@@ -90,7 +104,9 @@
     ],
     "guidance": "Explain what changed and what the reader can do. Announce meaningful transitions once using one application-level live region.",
     "story": "components-notice--overview",
-    "failure": "components-notice--failure"
+    "failure": "components-notice--failure",
+    "description": "Explain a change in service and what to do next.",
+    "anatomy": "A leading edge marks the tone. A concise summary describes the change and supporting copy explains what to do next."
   },
   {
     "name": "Icon Button",
@@ -98,7 +114,9 @@
     "markup": "<button class=\"sg-button sg-icon-button\" type=\"button\" aria-label=\"Refresh readings\">\n  <svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n    <path d=\"M20 11a8 8 0 1 0-2 7M20 4v7h-7\"/>\n  </svg>\n</button>",
     "guidance": "Give the button a specific accessible name and hide its decorative icon. Keep less familiar actions visibly labelled.",
     "story": "components-icon-button--overview",
-    "failure": "components-icon-button--failure"
+    "failure": "components-icon-button--failure",
+    "description": "Offer a familiar action where space is limited.",
+    "anatomy": "A square button surrounds a single decorative icon. An accessible label supplies the action verb."
   },
   {
     "name": "Button Group",
@@ -106,7 +124,9 @@
     "markup": "<div class=\"sg-button-group\" role=\"group\" aria-label=\"Chart overlays\">\n  <button class=\"sg-button\" type=\"button\" aria-pressed=\"true\">Threshold</button>\n  <button class=\"sg-button\" type=\"button\" aria-pressed=\"false\">Events</button>\n</div>",
     "guidance": "Name the group and keep labels stable when toggling aria-pressed. Use radio buttons when only one value is permitted.",
     "story": "components-button-group--overview",
-    "failure": "components-button-group--failure"
+    "failure": "components-button-group--failure",
+    "description": "Keep related commands together.",
+    "anatomy": "A named group contains related buttons. Each toggle exposes its own pressed state."
   },
   {
     "name": "Text Input",
@@ -114,7 +134,9 @@
     "markup": "<label class=\"sg-field\">Report name\n  <input class=\"sg-input sg-text-input\" name=\"report\" required aria-describedby=\"report-help\" maxlength=\"40\">\n  <small id=\"report-help\">Use up to 40 characters.</small>\n</label>",
     "guidance": "Use a visible label. Associate instructions and errors with aria-describedby. Mark an invalid field only after validation.",
     "story": "components-text-input--overview",
-    "failure": "components-text-input--failure"
+    "failure": "components-text-input--failure",
+    "description": "Collect a short value with a persistent label.",
+    "anatomy": "A visible label precedes a single-line input. Connect instructions or validation text through a unique description ID."
   },
   {
     "name": "Select",
@@ -122,7 +144,9 @@
     "markup": "<label class=\"sg-field\">Region\n  <select class=\"sg-input sg-select\" name=\"region\" required>\n    <option value=\"\">Choose region</option>\n    <option>North</option><option>West</option>\n  </select>\n</label>",
     "guidance": "Keep native options and a visible label. Provide an empty option when there is no safe default.",
     "story": "components-select--overview",
-    "failure": "components-select--failure"
+    "failure": "components-select--failure",
+    "description": "Choose one option from a short, known list.",
+    "anatomy": "A visible label describes a native select. Each option has a meaningful label and a stable value."
   },
   {
     "name": "Checkbox",
@@ -130,7 +154,9 @@
     "markup": "<label class=\"sg-checkbox\"><input type=\"checkbox\" name=\"history\"> Include incident history</label>",
     "guidance": "Use native checked and disabled states. Wrap related choices in a fieldset with a legend.",
     "story": "components-checkbox--overview",
-    "failure": "components-checkbox--failure"
+    "failure": "components-checkbox--failure",
+    "description": "Include or exclude an independent option.",
+    "anatomy": "The checkbox and its label form one target. A checked state changes independently of adjacent choices."
   },
   {
     "name": "Radio",
@@ -138,7 +164,9 @@
     "markup": "<fieldset>\n  <legend>Report interval</legend>\n  <label class=\"sg-radio\"><input name=\"interval\" type=\"radio\" value=\"hour\" checked> Last hour</label>\n  <label class=\"sg-radio\"><input name=\"interval\" type=\"radio\" value=\"shift\"> Full shift</label>\n</fieldset>",
     "guidance": "Use the same name for a set, associate each input with its label and name the set with a legend.",
     "story": "components-radio--overview",
-    "failure": "components-radio--failure"
+    "failure": "components-radio--failure",
+    "description": "Choose exactly one of several visible options.",
+    "anatomy": "A fieldset groups inputs with a shared name. The legend states the question and each label names an answer."
   },
   {
     "name": "Switch",
@@ -146,7 +174,9 @@
     "markup": "<label class=\"sg-switch\"><input type=\"checkbox\" role=\"switch\" name=\"dense\"> Compact readings</label>",
     "guidance": "Use a checkbox with role=switch and keep its visible name constant. Use a checkbox for changes awaiting form submission.",
     "story": "components-switch--overview",
-    "failure": "components-switch--failure"
+    "failure": "components-switch--failure",
+    "description": "Apply an on or off preference immediately.",
+    "anatomy": "A labelled checkbox exposes a switch role. The thumb position mirrors the checked state."
   },
   {
     "name": "Search",
@@ -154,7 +184,9 @@
     "markup": "<form class=\"sg-search\" role=\"search\" aria-label=\"Site directory\">\n  <label class=\"sg-field\">Site name<input class=\"sg-input\" type=\"search\" name=\"q\"></label>\n  <button class=\"sg-button\" type=\"submit\">Search</button>\n  <button class=\"sg-button\" type=\"reset\">Clear</button>\n</form>",
     "guidance": "Name the search landmark and input. Provide a clear action and announce the number of results after submission.",
     "story": "components-search--overview",
-    "failure": "components-search--failure"
+    "failure": "components-search--failure",
+    "description": "Find records by entering and submitting a query.",
+    "anatomy": "A search landmark contains the labelled field and submit action. A result message follows the form."
   },
   {
     "name": "Toast",
@@ -162,7 +194,9 @@
     "markup": "<div class=\"sg-toast\">\n  <span role=\"status\">Report saved.</span>\n  <button type=\"button\" class=\"sg-button\">Dismiss</button>\n</div>",
     "guidance": "Use a status region mounted before the action. Keep the message until dismissal. Put failures requiring a decision in a persistent notice.",
     "story": "components-toast--overview",
-    "failure": "components-toast--failure"
+    "failure": "components-toast--failure",
+    "description": "Acknowledge an action without taking focus.",
+    "anatomy": "A short completion message and a dismiss control share a temporary surface. A status region announces the outcome."
   },
   {
     "name": "Badge",
@@ -170,7 +204,9 @@
     "markup": "<span>Open incidents <span class=\"sg-badge\">3</span></span>",
     "guidance": "Explain what is counted and preserve zero. Use Status for health or severity.",
     "story": "components-badge--overview",
-    "failure": "components-badge--failure"
+    "failure": "components-badge--failure",
+    "description": "Attach a compact quantity to a label.",
+    "anatomy": "A small text value sits alongside its parent label. The label explains what is counted."
   },
   {
     "name": "Progress",
@@ -178,7 +214,9 @@
     "markup": "<label class=\"sg-progress\">Preparing report · 40%\n  <progress value=\"40\" max=\"100\">40%</progress>\n</label>",
     "guidance": "Label the progress element. Omit value while the total is unknown. Announce completion separately.",
     "story": "components-progress--overview",
-    "failure": "components-progress--failure"
+    "failure": "components-progress--failure",
+    "description": "Show the completion of a bounded task.",
+    "anatomy": "A label describes the task. The progress element holds a maximum and an optional current value."
   },
   {
     "name": "Skeleton",
@@ -186,7 +224,9 @@
     "markup": "<p role=\"status\">Loading site summary…</p>\n<div aria-busy=\"true\">\n  <span class=\"sg-skeleton\" aria-hidden=\"true\"></span>\n  <span class=\"sg-skeleton\" aria-hidden=\"true\"></span>\n</div>",
     "guidance": "Hide decorative placeholders from assistive technology. Mark the destination busy and provide a separate loading message. Replace stalled loading with an explanation and retry.",
     "story": "components-skeleton--overview",
-    "failure": "components-skeleton--failure"
+    "failure": "components-skeleton--failure",
+    "description": "Reserve space while real data loads.",
+    "anatomy": "A loading message sits outside a busy region. Decorative bars approximate the incoming content."
   },
   {
     "name": "Tabs",
@@ -197,7 +237,9 @@
     ],
     "guidance": "Use immediately available panels. Give tabs and panels unique paired IDs and associate the tablist with its purpose. Dispose and rebind if the tab set changes.",
     "story": "components-tabs--overview",
-    "failure": "components-tabs--failure"
+    "failure": "components-tabs--failure",
+    "description": "Switch between related panels in one view.",
+    "anatomy": "A labelled tablist contains one selected tab. Each tab controls a distinct named panel."
   },
   {
     "name": "Breadcrumbs",
@@ -205,7 +247,9 @@
     "markup": "<nav class=\"sg-breadcrumbs\" aria-label=\"Breadcrumb\">\n  <ol><li><a href=\"./\">Sites</a></li><li aria-current=\"page\">North 07</li></ol>\n</nav>",
     "guidance": "Use a labelled navigation landmark and an ordered list. Identify the current location with aria-current. Keep parent destinations meaningful.",
     "story": "components-breadcrumbs--overview",
-    "failure": "components-breadcrumbs--failure"
+    "failure": "components-breadcrumbs--failure",
+    "description": "Retrace the route to a parent view.",
+    "anatomy": "A named navigation landmark wraps an ordered list of parent links and the current location."
   },
   {
     "name": "Pagination",
@@ -213,7 +257,9 @@
     "markup": "<nav class=\"sg-pagination\" aria-label=\"Site pages\">\n  <button type=\"button\" disabled>Previous</button>\n  <button type=\"button\" aria-current=\"page\" aria-label=\"Page 1\">1</button>\n  <button type=\"button\" aria-label=\"Page 2\">2</button>\n  <button type=\"button\">Next</button>\n</nav>",
     "guidance": "Name the navigation, identify the current page and announce result changes. Disable unavailable directions at the boundaries.",
     "story": "components-pagination--overview",
-    "failure": "components-pagination--failure"
+    "failure": "components-pagination--failure",
+    "description": "Move through bounded sets of results.",
+    "anatomy": "A labelled navigation region groups previous, numbered and next controls. One item represents the current page."
   },
   {
     "name": "Side Navigation",
@@ -221,7 +267,9 @@
     "markup": "<nav class=\"sg-side-navigation\" aria-label=\"Operations\">\n  <ul><li><a href=\"./sites\" aria-current=\"page\">Sites</a></li>\n    <li><a href=\"./reports\">Reports</a></li></ul>\n</nav>",
     "guidance": "Use a labelled nav and ordinary destination links. Mark the active destination with aria-current. Avoid menu roles for site navigation.",
     "story": "components-side-navigation--overview",
-    "failure": "components-side-navigation--failure"
+    "failure": "components-side-navigation--failure",
+    "description": "Move between sections of an application.",
+    "anatomy": "A labelled navigation region groups destination links. The current page has a text and edge treatment."
   },
   {
     "name": "Drawer",
@@ -232,7 +280,9 @@
     ],
     "guidance": "Use a named modal dialog with an explicit close button. Keep background controls inert until dismissal and restore focus to the opener.",
     "story": "components-drawer--overview",
-    "failure": "components-drawer--failure"
+    "failure": "components-drawer--failure",
+    "description": "Inspect supporting details from the edge of the screen.",
+    "anatomy": "A named modal aligns to the trailing edge. A heading, contextual details and a close control make up the panel."
   },
   {
     "name": "Tooltip",
@@ -243,7 +293,9 @@
     ],
     "guidance": "Place a brief noninteractive description next to its trigger. Link it with aria-describedby and use a unique ID. Keep essential instructions visible.",
     "story": "components-tooltip--overview",
-    "failure": "components-tooltip--failure"
+    "failure": "components-tooltip--failure",
+    "description": "Explain an unfamiliar control on hover or focus.",
+    "anatomy": "A focusable trigger references an adjacent description by ID. The description contains plain text."
   },
   {
     "name": "Popover",
@@ -251,7 +303,9 @@
     "markup": "<button class=\"sg-button\" type=\"button\" popovertarget=\"sampling\">Sampling details</button>\n<div class=\"sg-popover\" id=\"sampling\" popover>\n  <p>One reading per minute. Times are shown in UTC.</p>\n  <button class=\"sg-button\" type=\"button\" popovertarget=\"sampling\" popovertargetaction=\"hide\">Close</button>\n</div>",
     "guidance": "Use an explicit button with popovertarget and a unique popover ID. Keep the page usable while open. A blocking decision belongs in a dialog.",
     "story": "components-popover--overview",
-    "failure": "components-popover--failure"
+    "failure": "components-popover--failure",
+    "description": "Reveal nearby information on demand.",
+    "anatomy": "A button targets a named element by ID. The surface contains contextual information and a close control."
   },
   {
     "name": "Empty State",
@@ -259,6 +313,8 @@
     "markup": "<div class=\"sg-empty-state\">\n  <strong>No matching sites</strong>\n  <p>Try another region or remove the site filter.</p>\n  <button class=\"sg-button\" type=\"button\">Clear filters</button>\n</div>",
     "guidance": "Distinguish an empty result from a failed request. Explain the next useful action without implying that an unknown state is healthy.",
     "story": "components-empty-state--overview",
-    "failure": "components-empty-state--failure"
+    "failure": "components-empty-state--failure",
+    "description": "Explain why a view contains no records.",
+    "anatomy": "A heading identifies the empty result. Supporting text explains why, followed by one recovery action."
   }
 ]

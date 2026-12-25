@@ -1,3 +1,4 @@
+import { article, navigation, searchPages, patternLinks } from './reference.mjs';
 import mark from '../../tokens/mark.json' with { type: 'json' };
 import catalogue from '@signal/ui/catalogue.json' with { type: 'json' };
 import { replayMinutes, snapshot } from '@signal/incident-model';
@@ -25,12 +26,14 @@ const modePicker = `<div class="modes" role="group" aria-label="Color scheme">
   <button data-mode="dark" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><span>Dark</span></button>
 </div>`;
 
-export function render(name, { study = false } = {}) {
-  const root = study ? '..' : '.';
-  const switcher = `<nav class="switch" aria-label="Visual directions"><span>Design study</span>${directions.map((item,i)=>`<a href="./${item.toLowerCase()}.html" ${item===name?'aria-current="page"':''}><b>${codes[i]}</b>${item}</a>`).join('')}</nav>`;
-  const story = entry => root + '/storybook/?path=/story/' + entry.story;
-  const components = `<section id="components">${title(2,'Components')}
-  <div class="list">${catalogue.map((entry,i)=>`<a href="${story(entry)}"><span class="idx" aria-hidden="true">0${i+1}</span><strong>${entry.name}</strong><span>${descriptions[i]}</span><b aria-hidden="true">↗</b></a>`).join('')}</div>
+function overview({root, study, look, story}) {
+  const precision = look==='precision';
+  const relay = look==='relay';
+  const fusion = look==='fusion';
+  const folio = look==='folio';
+  const heading = precision?'Signal<br>Design System':'Signal';
+  const components = `<section id="components"><div class="row">${title(2, study ? 'Components' : 'Featured components')}${study ? '' : `<a class="more" href="./components.html">All ${catalogue.length} components →</a>`}</div>
+  <div class="list">${catalogue.slice(0,8).map((entry,i)=>`<a href="${story(entry)}"><span class="idx" aria-hidden="true">0${i+1}</span><strong>${entry.name}</strong><span>${descriptions[i]}</span><b aria-hidden="true">↗</b></a>`).join('')}</div>
 </section>`;
   const play = `<section id="example">${title(3,'Trend playground')}
 <div class="demo"><div class="row"><h3>North 07</h3><span class="sg-status"></span>
@@ -38,43 +41,15 @@ export function render(name, { study = false } = {}) {
 <figure><sg-trend></sg-trend><figcaption aria-live="polite"></figcaption></figure>
 <details><summary>Minute readings</summary><table class="sg-table"><thead><tr><th scope="col">UTC</th><th scope="col">p95 latency</th></tr></thead><tbody></tbody></table></details></div>
 <a class="more" href="${root}/storybook/?path=/story/components-trend--overview">Trend API and examples ↗</a></section>`;
-  const searchList = [['Overview','#top'],['Color, typography and spacing','#foundations'],['Trend playground','#example'],['Network console',root + '/console/'],['Handover report',root + '/report/5.html'],['Maintenance handover',root + '/maintenance/'],['Storybook',root + '/storybook/'],...catalogue.map(e=>[e.name,story(e)])];
-
-
-  const look = name.toLowerCase();
-  const precision = look==='precision';
-  const relay = look==='relay';
-  const fusion = look==='fusion';
-  const folio = look==='folio';
-  const dualTheme = fusion || folio;
-  const heading = precision?'Signal<br>Design System':'Signal';
-  return `<!doctype html>
-<html lang="en" data-look="${look}" data-theme="${relay?'dark':'light'}" data-density="${relay||fusion?'compact':'comfortable'}">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${study ? `Signal · ${name} direction` : 'Signal — Design system for network operations'}</title>
-<link rel="stylesheet" href="${root}/ui/styles.css"><link rel="stylesheet" href="${root}/docs/themes.css"><link rel="stylesheet" href="${root}/ui/folio.css"><link rel="stylesheet" href="${root}/docs/home.css">
-${dualTheme?`<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>`:''}
-<script type="module" src="${root}/docs/interactions.js"></script></head>
-<body id="top">
-${study ? switcher : ''}
-<header><div class="bar"><a href="#top" class="logo">${wordmark}Signal</a><span class="version">v0.1</span>
-<nav aria-label="Documentation">${links}</nav>${search}${dualTheme?modePicker:''}<a class="external" href="${root}/console/">Console ↗</a></div></header>
-<div class="page">
-${precision||dualTheme?`<aside><nav aria-label="Contents">
-<h3>Get started</h3><a href="#top" class="current">Overview</a><a href="${root}/storybook/?path=/story/introduction--start-here">Installation ↗</a>
-<h3>Foundations</h3>${foundations.map(f=>`<a href="#${f.toLowerCase()}">${f}</a>`).join('')}
-<h3>Components</h3>${catalogue.map(e=>`<a href="${story(e)}">${e.name}</a>`).join('')}
-<h3>Examples</h3>${study ? '' : '<a href="#investigation">North 07 investigation</a>'}<a href="#example">Trend playground</a><a href="${root}/report/8.html">Shift handover ↗</a></nav></aside>`:''}
-<main>
-<section class="hero">
+  return `<section class="hero">
 <div class="intro"><div class="eyebrow">${precision?'Documentation':folio?'Design system / Overview':relay?'Network operations / Design system':fusion?'Design system / Network operations':'A design system for network operations'}</div>
 <h1>${heading}${relay||fusion?'<span aria-hidden="true">_</span>':''}</h1>
 <p>Accessible components and design foundations for ${look==='atlas'?'teams building network monitoring tools.':'network operations interfaces.'}</p>
-<div class="actions"><a class="sg-button" data-variant="primary" href="#components">Explore components <span aria-hidden="true">→</span></a>
+<div class="actions"><a class="sg-button" data-variant="primary" href="${study ? '#components' : './components.html'}">Explore components <span aria-hidden="true">→</span></a>
 <a class="secondary" href="#example">Try the playground</a></div></div>
 ${fusion ? art.relay : folio ? art.atlas : art[look]}</section>
-<section id="foundations"><div class="row">${title(1,'Foundations')}<a href="${root}/storybook/?path=/story/foundations--tokens" class="more">Core tokens ↗</a></div>
-<div class="tiles">${foundations.map((f,i)=>`<a id="${f.toLowerCase()}" href="#${f.toLowerCase()}" data-sample="${i}"><div class="sample" aria-hidden="true">${previews[i]}</div><div class="tileLabel"><strong>${f}</strong><b aria-hidden="true">↗</b></div></a>`).join('')}</div>
+<section id="foundations"><div class="row">${title(1,'Foundations')}<a href="${study ? '../storybook/?path=/story/foundations--tokens' : './foundations.html'}" class="more">${study ? 'Core tokens ↗' : 'All foundations →'}</a></div>
+<div class="tiles">${foundations.map((f,i)=>`<a id="${f.toLowerCase()}" href="${study ? '#'+f.toLowerCase() : './'+f.toLowerCase()+'.html'}" ${study ? `data-sample="${i}"` : ''}><div class="sample" aria-hidden="true">${previews[i]}</div><div class="tileLabel"><strong>${f}</strong><b aria-hidden="true">↗</b></div></a>`).join('')}</div>
 </section>
 ${relay||fusion?'<div class="split">'+components+play+'</div>':components+play}
 ${study ? '<footer>Signal · Local design study <a href="../">Current documentation ↗</a></footer>' : `
@@ -83,20 +58,55 @@ ${study ? '<footer>Signal · Local design study <a href="../">Current documentat
   <p>Open the console at 10:05 UTC and advance to 10:08. Compare the last known latency with the shift report when the monitoring feed goes silent.</p>
   <div class="actions">
     <a class="sg-button" data-variant="primary" href="./console/">Open console <span aria-hidden="true">↗</span></a>
+    <a class="secondary" href="./alarms/">Alarm workspace ↗</a>
     <a class="secondary" href="./report/8.html">Shift report ↗</a>
     <a class="secondary" href="./maintenance/">Maintenance handover ↗</a>
   </div>
 </section>
-<footer>Signal · Synthetic network data <a href="./storybook/">Explore Storybook ↗</a></footer>`}
+<section id="patterns">${title(5,'Patterns')}${patternLinks}</section>
+<footer>Signal · Synthetic network data <a href="./storybook/">Explore Storybook ↗</a></footer>`}`;
+}
+
+export function render(name, { study = false, page } = {}) {
+  const root = study ? '..' : '.';
+  const switcher = study && `<nav class="switch" aria-label="Visual directions"><span>Design study</span>${directions.map((item,i)=>`<a href="./${item.toLowerCase()}.html" ${item===name?'aria-current="page"':''}><b>${codes[i]}</b>${item}</a>`).join('')}</nav>`;
+  const story = entry => root + '/storybook/?path=/story/' + entry.story;
+  const searchList = [['Overview',page?'./':'#top'],['Trend playground',page?'./#example':'#example'],['Alarm workspace',root+'/alarms/'],['Network console',root + '/console/'],['Handover report',root + '/report/5.html'],['Maintenance handover',root + '/maintenance/'],['Storybook',root + '/storybook/'],...(study ? catalogue.slice(0,8).map(e=>[e.name,story(e)]) : searchPages)];
+  const menu = study ? '' : navigation(page);
+  const look = name.toLowerCase();
+  const precision = look === 'precision';
+  const relay = look === 'relay';
+  const dualTheme = look === 'fusion' || look === 'folio';
+  return `<!doctype html>
+<html lang="en" data-look="${look}" data-theme="${relay?'dark':'light'}" data-density="${relay||look==='fusion'?'compact':'comfortable'}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${page ? page.title + ' · Signal' : study ? `Signal · ${name} direction` : 'Signal — Design system for network operations'}</title>
+<link rel="stylesheet" href="${root}/ui/styles.css"><link rel="stylesheet" href="${root}/docs/themes.css"><link rel="stylesheet" href="${root}/ui/folio.css"><link rel="stylesheet" href="${root}/docs/home.css">
+${dualTheme?`<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>`:''}
+<script type="module" src="${root}/docs/interactions.js"></script></head>
+<body id="top" class="${study ? 'study' : 'docs'}">
+<a class="skip sg-button" href="#main">Skip to content</a>
+${study ? switcher : ''}
+<header><div class="bar"><a href="${page ? './' : '#top'}" class="logo">${wordmark}Signal</a><span class="version">v0.1</span>
+<nav aria-label="Documentation">${study ? links : '<a href="./foundations.html">Foundations</a><a href="./components.html">Components</a><a href="./patterns.html">Patterns</a>'}</nav>${search}${dualTheme?modePicker:''}<a class="external" href="${root}/console/">Console ↗</a></div></header>
+${study ? '' : `<details class="mobile-menu"><summary>Browse documentation</summary><nav aria-label="Mobile contents">${menu}</nav></details>`}
+<div class="page">
+${!study ? `<aside><nav aria-label="Contents">${menu}</nav></aside>` : precision||dualTheme?`<aside><nav aria-label="Contents">
+<h3>Get started</h3><a href="#top" class="current">Overview</a><a href="${root}/storybook/?path=/story/introduction--start-here">Installation ↗</a>
+<h3>Foundations</h3>${foundations.map(f=>`<a href="#${f.toLowerCase()}">${f}</a>`).join('')}
+<h3>Components</h3>${catalogue.slice(0,8).map(e=>`<a href="${story(e)}">${e.name}</a>`).join('')}
+<h3>Examples</h3><a href="#example">Trend playground</a><a href="${root}/report/8.html">Shift handover ↗</a></nav></aside>`:''}
+<main id="main" tabindex="-1">
+${page ? article(page) : overview({root, study, look, story})}
 </main></div>
 <dialog class="sg-dialog" id="finder" aria-labelledby="queryLabel">
 <form method="dialog"><button class="close" aria-label="Close search">×</button></form>
-<label class="sg-field" id="queryLabel">Search documentation<input type="search" autofocus placeholder="Find a component or foundation"></label>
+<label class="sg-field" id="queryLabel">Search documentation<input type="search" autofocus placeholder="Find a guide, pattern or component"></label>
 <nav aria-label="Results">${searchList.map(([label,url])=>`<a href="${url}">${label}</a>`).join('')}</nav>
 <p hidden>No matching pages</p></dialog>
 <dialog class="sg-dialog" aria-labelledby="spec-title" id="spec">
 <form method="dialog"><button class="close" aria-label="Close foundation">×</button></form>
 <h2 id="spec-title"></h2><div id="spec-body"></div></dialog>
-<script type="application/json" id="frames">${JSON.stringify(frames)}</script>
+<script type="application/json" id="frames">${page ? '[]' : JSON.stringify(frames)}</script>
 </body></html>`;
 }

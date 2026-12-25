@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-look="folio" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Window planner · Signal starter</title>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header><strong><span class="folio-mark" aria-hidden="true"></span>Signal</strong>
+    <label class="sg-switch"><input type="checkbox" role="switch" id="dark">Dark mode</label>
+  </header>
+  <main>
+    <p class="eyebrow">Maintenance / Local draft</p>
+    <h1>Window planner</h1>
+    <p>Prepare a shift note for a synthetic maintenance window. All times are UTC. Nothing is scheduled or sent.</p>
+    <form>
+      <section aria-labelledby="schedule">
+        <h2 id="schedule">Schedule</h2>
+        <label class="sg-field">Region
+          <select name="region" class="sg-select"><option>North</option><option>South</option><option>East</option><option>West</option></select>
+        </label>
+        <label class="sg-field">Start time (UTC)<input required type="time" name="start" value="01:00"></label>
+        <fieldset><legend>Duration</legend>
+          <label class="sg-radio"><input type="radio" name="length" value="30" checked>30 minutes</label>
+          <label class="sg-radio"><input type="radio" name="length" value="60">60 minutes</label>
+        </fieldset>
+        <label class="sg-checkbox"><input type="checkbox" name="check" checked>Include a rollback check</label>
+      </section>
+      <section aria-labelledby="preview">
+        <h2 id="preview">Shift note</h2>
+        <div class="sg-notice" aria-live="polite">
+          <strong id="summary"></strong>
+          <p id="next"></p>
+        </div>
+        <div class="sg-button-group">
+          <button class="sg-button" data-variant="primary">Download note</button>
+          <button type="reset" class="sg-button">Reset</button>
+        </div>
+        <p role="status"></p>
+      </section>
+    </form>
+  </main>
+</body>
+</html>

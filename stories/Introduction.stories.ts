@@ -27,6 +27,8 @@ pnpm pack
 # In your application
 pnpm add /path/to/signal/packages/ui/signal-ui-0.1.0.tgz`, true),
       codeExample('Application entry', `import '@signal/ui/styles.css'
+import '@signal/ui/folio.css'
+document.documentElement.dataset.look = 'folio'
 
 // Include this only on pages using the chart.
 import '@signal/ui/trend'`, true),

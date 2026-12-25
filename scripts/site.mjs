@@ -1,3 +1,5 @@
+import { pages } from '../apps/docs/reference.mjs';
+import { buildAlarms } from '../apps/alarms/build.mjs';
 import { mkdir, copyFile, cp, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +16,10 @@ await mkdir('dist/docs', {recursive:true});
 await copyFile('tokens/directions.css', 'dist/docs/themes.css');
 for (const file of ['home.css','interactions.js']) await copyFile('apps/docs/' + file, 'dist/docs/' + file);
 await writeFile('dist/index.html', render('Folio'));
+for (const page of pages) await writeFile(`dist/${page.slug}.html`, render('Folio', {page}));
+await copyFile('docs/accessibility.md','dist/accessibility.md');
+await copyFile('CONTRIBUTING.md','dist/CONTRIBUTING.md');
+await buildAlarms();
 for (const file of ['report.css','enhance.js']) await copyFile('apps/report/' + file, 'dist/report/' + file);
 for (const minute of replayMinutes) await writeFile(`dist/report/${minute}.html`, report(minute));
 await cp('examples/maintenance', 'dist/maintenance', { recursive:true });

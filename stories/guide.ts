@@ -1,33 +1,6 @@
-export const components = {
-  Action: 'Trigger a command or take someone to another page.',
-  Filter: 'Narrow a set of sites and show how many remain.',
-  Status: 'Pair a short state label with a shape and a tone.',
-  Metric: 'Present a measurement, its unit and its timestamp.',
-  Table: 'Compare sites and sort their readings without losing context.',
-  Trend: 'Inspect one series against a threshold, including gaps.',
-  Dialog: 'Inspect details without leaving the current task.',
-  Notice: 'Explain a change in service and what to do next.',
-  'Icon Button': 'Offer a familiar action where space is limited.',
-  'Button Group': 'Keep related commands together.',
-  'Text Input': 'Collect a short value with a persistent label.',
-  'Select': 'Choose one option from a short, known list.',
-  'Checkbox': 'Include or exclude an independent option.',
-  'Radio': 'Choose exactly one of several visible options.',
-  'Switch': 'Apply an on or off preference immediately.',
-  'Search': 'Find records by entering and submitting a query.',
-  'Toast': 'Acknowledge an action without taking focus.',
-  'Badge': 'Attach a compact quantity to a label.',
-  'Progress': 'Show the completion of a bounded task.',
-  'Skeleton': 'Reserve space while real data loads.',
-  'Tabs': 'Switch between related panels in one view.',
-  'Breadcrumbs': 'Retrace the route to a parent view.',
-  'Pagination': 'Move through bounded sets of results.',
-  'Side Navigation': 'Move between sections of an application.',
-  'Drawer': 'Inspect supporting details from the edge of the screen.',
-  'Tooltip': 'Explain an unfamiliar control on hover or focus.',
-  'Popover': 'Reveal nearby information on demand.',
-  'Empty State': 'Explain why a view contains no records.',
-}
+import catalogue from '@signal/ui/catalogue.json'
+
+export const components: Record<string, string> = Object.fromEntries(catalogue.map(entry => [entry.name, entry.description]))
 
 export function page(section: string, title: string, description: string) {
   const main = document.createElement('main')
@@ -75,6 +48,8 @@ export function example(guide: Guide, failed = false) {
         <a href="./?path=/story/${id}" target="_top">${failed ? 'Return to example' : 'Explore failure case'}</a>
       </header>
       <div class="demo"></div>
+      ${document.documentElement.dataset.embed === 'demo'
+        ? `<p class="demo-note"><strong>${failed ? 'Failure case' : 'Keyboard'}</strong> · ${failed ? failure : keyboard}</p>` : ''}
     </section>
     ${failed ? '<p>' + failure + '</p>' : ''}
     <h2>When to use it</h2><p>${guidance}</p>

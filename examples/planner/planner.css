@@ -1,0 +1,14 @@
+body { margin: 0 auto; padding: 0 5vw; max-width: 65rem; background: var(--sg-bg); color: var(--sg-text); font: 1rem/1.6 var(--sg-font); }
+header, header strong { display: flex; align-items: center; gap: .6rem; }
+header { padding: 1rem 0; border-bottom: 1px solid var(--sg-border); justify-content: space-between; }
+header strong { font: 700 1.9rem var(--sg-display); letter-spacing: -.06em; }
+.eyebrow { margin-top: 3rem; text-transform: uppercase; color: var(--sg-brand); font: 600 .8rem var(--sg-mono); letter-spacing: .08em; }
+h1, h2 { font: 400 2rem/1.1 var(--sg-display); letter-spacing: -.045em; margin: .75rem 0; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); }
+p { max-width: 58ch; color: var(--sg-muted); }
+form { margin: 2rem 0; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+section { border-top: 1px solid var(--sg-text); display: grid; align-content: start; gap: var(--sg-space-4); padding-top: .75rem; min-width: 0; }
+fieldset { display: flex; flex-wrap: wrap; gap: 1rem; border: 1px solid var(--sg-border); margin: 0; padding: .5rem; min-width: 0; }
+legend { font-size: .875rem; font-weight: 600; }
+.sg-notice { background: var(--sg-surface); border-color: var(--sg-brand); padding: 1.5rem; }
+.sg-notice strong { font-variant-numeric: tabular-nums; color: var(--sg-text); }

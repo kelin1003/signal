@@ -1,0 +1,13 @@
+{
+  "name": "Signal · Folio",
+  "id": "signal-folio-local",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "main": "code.js",
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "Create library or apply repository tokens", "command": "sync" },
+    { "name": "Review local token differences", "command": "review" }
+  ]
+}

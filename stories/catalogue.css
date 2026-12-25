@@ -48,3 +48,4 @@ html[data-embed="demo"] .guide > :not(.example),
 html[data-embed="demo"] .guide .example > header { display: none; }
 html[data-embed="demo"] .guide { padding: 0; max-inline-size: none; }
 html[data-embed="demo"] .guide .example { margin: 0; border: 0; }
+.guide .demo-note { padding: 1rem 1.25rem; border-top: 1px solid var(--sg-border); font-size: .875rem; color: var(--sg-muted); }

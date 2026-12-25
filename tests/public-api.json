@@ -2,6 +2,8 @@
   "entries": [
     ".",
     "./trend",
+    "./folio.css",
+    "./colors.json",
     "./styles.css",
     "./custom-elements.json",
     "./catalogue.json"
@@ -29,7 +31,17 @@
     "export declare function sortRows<T>(rows: readonly T[], get: (row: T) => string | number | null, direction: SortDirection): T[];",
     "export declare function formatValue(value: number | null, locale?: string): string;",
     "/** Give the title tabindex=\"-1\" for long content. Supply a stable fallback when filtering. */",
-    "export declare function openDialog(dialog: HTMLDialogElement, opener: HTMLElement, fallback?: HTMLElement): void;"
+    "export declare function openDialog(dialog: HTMLDialogElement, opener: HTMLElement, fallback?: HTMLElement): void;",
+    "/**",
+    " * Enhance a horizontal tablist with automatic activation. Give each tab a",
+    " * unique aria-controls target inside root. Dispose before replacing its markup.",
+    " */",
+    "export declare function bindTabs(root: HTMLElement): () => void;",
+    "/**",
+    " * Enhance an existing, adjacent role=tooltip description. Keep interactive",
+    " * content in a popover. The returned function disconnects all listeners.",
+    " */",
+    "export declare function bindTooltip(trigger: HTMLElement): () => void;"
   ],
   "elements": [
     {
@@ -47,6 +59,7 @@
     }
   ],
   "variables": [
+    "--sg-art",
     "--sg-bg",
     "--sg-border",
     "--sg-brand",
@@ -56,6 +69,7 @@
     "--sg-control-height",
     "--sg-danger",
     "--sg-danger-bg",
+    "--sg-display",
     "--sg-elevation",
     "--sg-focus",
     "--sg-font",
@@ -84,16 +98,23 @@
   ],
   "patterns": [
     {
+      "name": "Action",
       "selector": ".sg-button",
       "variants": [
         "primary",
         "quiet"
-      ]
+      ],
+      "story": "components-action--overview",
+      "failure": "components-action--failure"
     },
     {
-      "selector": ".sg-field"
+      "name": "Filter",
+      "selector": ".sg-field",
+      "story": "components-filter--overview",
+      "failure": "components-filter--failure"
     },
     {
+      "name": "Status",
       "selector": ".sg-status",
       "tones": [
         "neutral",
@@ -101,30 +122,45 @@
         "success",
         "info",
         "danger"
-      ]
+      ],
+      "story": "components-status--overview",
+      "failure": "components-status--failure"
     },
     {
+      "name": "Metric",
       "selector": ".sg-metric",
       "helpers": [
         "formatValue"
-      ]
+      ],
+      "story": "components-metric--overview",
+      "failure": "components-metric--failure"
     },
     {
+      "name": "Table",
       "selector": ".sg-table",
       "helpers": [
         "sortRows"
-      ]
+      ],
+      "story": "components-table--overview",
+      "failure": "components-table--failure"
     },
     {
-      "selector": "sg-trend"
+      "name": "Trend",
+      "selector": "sg-trend",
+      "story": "components-trend--overview",
+      "failure": "components-trend--failure"
     },
     {
+      "name": "Dialog",
       "selector": ".sg-dialog",
       "helpers": [
         "openDialog"
-      ]
+      ],
+      "story": "components-dialog--overview",
+      "failure": "components-dialog--failure"
     },
     {
+      "name": "Notice",
       "selector": ".sg-notice",
       "tones": [
         "neutral",
@@ -132,7 +168,138 @@
         "success",
         "info",
         "danger"
-      ]
+      ],
+      "story": "components-notice--overview",
+      "failure": "components-notice--failure"
+    },
+    {
+      "name": "Icon Button",
+      "selector": ".sg-icon-button",
+      "story": "components-icon-button--overview",
+      "failure": "components-icon-button--failure"
+    },
+    {
+      "name": "Button Group",
+      "selector": ".sg-button-group",
+      "story": "components-button-group--overview",
+      "failure": "components-button-group--failure"
+    },
+    {
+      "name": "Text Input",
+      "selector": ".sg-text-input",
+      "story": "components-text-input--overview",
+      "failure": "components-text-input--failure"
+    },
+    {
+      "name": "Select",
+      "selector": ".sg-select",
+      "story": "components-select--overview",
+      "failure": "components-select--failure"
+    },
+    {
+      "name": "Checkbox",
+      "selector": ".sg-checkbox",
+      "story": "components-checkbox--overview",
+      "failure": "components-checkbox--failure"
+    },
+    {
+      "name": "Radio",
+      "selector": ".sg-radio",
+      "story": "components-radio--overview",
+      "failure": "components-radio--failure"
+    },
+    {
+      "name": "Switch",
+      "selector": ".sg-switch",
+      "story": "components-switch--overview",
+      "failure": "components-switch--failure"
+    },
+    {
+      "name": "Search",
+      "selector": ".sg-search",
+      "story": "components-search--overview",
+      "failure": "components-search--failure"
+    },
+    {
+      "name": "Toast",
+      "selector": ".sg-toast",
+      "story": "components-toast--overview",
+      "failure": "components-toast--failure"
+    },
+    {
+      "name": "Badge",
+      "selector": ".sg-badge",
+      "story": "components-badge--overview",
+      "failure": "components-badge--failure"
+    },
+    {
+      "name": "Progress",
+      "selector": ".sg-progress",
+      "story": "components-progress--overview",
+      "failure": "components-progress--failure"
+    },
+    {
+      "name": "Skeleton",
+      "selector": ".sg-skeleton",
+      "story": "components-skeleton--overview",
+      "failure": "components-skeleton--failure"
+    },
+    {
+      "name": "Tabs",
+      "selector": ".sg-tabs",
+      "helpers": [
+        "bindTabs"
+      ],
+      "story": "components-tabs--overview",
+      "failure": "components-tabs--failure"
+    },
+    {
+      "name": "Breadcrumbs",
+      "selector": ".sg-breadcrumbs",
+      "story": "components-breadcrumbs--overview",
+      "failure": "components-breadcrumbs--failure"
+    },
+    {
+      "name": "Pagination",
+      "selector": ".sg-pagination",
+      "story": "components-pagination--overview",
+      "failure": "components-pagination--failure"
+    },
+    {
+      "name": "Side Navigation",
+      "selector": ".sg-side-navigation",
+      "story": "components-side-navigation--overview",
+      "failure": "components-side-navigation--failure"
+    },
+    {
+      "name": "Drawer",
+      "selector": ".sg-drawer",
+      "helpers": [
+        "openDialog"
+      ],
+      "story": "components-drawer--overview",
+      "failure": "components-drawer--failure"
+    },
+    {
+      "name": "Tooltip",
+      "selector": ".sg-tooltip",
+      "helpers": [
+        "bindTooltip"
+      ],
+      "story": "components-tooltip--overview",
+      "failure": "components-tooltip--failure"
+    },
+    {
+      "name": "Popover",
+      "selector": ".sg-popover",
+      "story": "components-popover--overview",
+      "failure": "components-popover--failure"
+    },
+    {
+      "name": "Empty State",
+      "selector": ".sg-empty-state",
+      "story": "components-empty-state--overview",
+      "failure": "components-empty-state--failure"
     }
   ]
 }
