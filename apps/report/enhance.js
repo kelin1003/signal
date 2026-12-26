@@ -1,10 +1,13 @@
-const theme = document.querySelector('#theme');
-theme.hidden = false;
-theme.onclick = () => {
-  const dark = document.documentElement.dataset.theme === 'dark';
-  document.documentElement.dataset.theme = dark ? 'light' : 'dark';
-  theme.textContent = dark ? 'Dark mode' : 'Light mode';
-};
+import { receipt } from '../operations/receipts.js';
+
+function showReceipt() {
+  const time = receipt('A-104', document.querySelector('main nav [aria-current]').textContent);
+  const note = document.querySelector('#receipt');
+  note.hidden = !time;
+  note.textContent = time ? 'Alarm A-104 acknowledged at ' + time + ' UTC in this simulation.' : '';
+}
+window.addEventListener('pageshow', showReceipt);
+showReceipt();
 const print = document.querySelector('#print');
 print.hidden = false;
 print.onclick = () => window.print();

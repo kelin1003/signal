@@ -39,3 +39,13 @@ Extend decision 005 to the console and Storybook. Both opt into the same Folio a
 ## 007 · Public opt-in theme
 
 Consumers install the base stylesheet once and can add `@signal/ui/folio.css` to select the documentation look. `@signal/ui/colors.json` exposes both resolved palettes to documentation and validation tools. The base appearance stays compatible with the shift report. The console's isolated installation must build with no access to the workspace token directory. This replaces copying a theme into its public directory.
+
+## 008 · Signal Operations
+
+Extend 006 and 007 to all hosted examples. The UI stylesheet supplies a native application shell pattern. The product owns destinations, display preferences and the optional North 07 tour. Static reports render navigation and evidence at build time. The hosted planner adds navigation after packaging so consumers can install the starter without any product routes.
+
+The incident minute travels in URLs. Acknowledgements are tab-local simulation receipts, separate from the incident model. The maintenance handover is a fixed shift record. A window draft cannot reschedule work or remove a hold.
+
+## 009 · Documentation as a consumer
+
+The documentation site uses the public Signal shell, navigation, form controls and dialog behavior. Folio owns the editorial grid, artwork, responsive placement and typography of the masthead. Shared CSS compositions cover cards, native disclosures, segmented choices and code blocks. These remain ordinary HTML and do not require additional custom elements. Keep examples readable without clipboard permission or scripts. Test the generated navigation and controls on every page so template changes cannot silently bypass the library.

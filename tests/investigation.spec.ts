@@ -14,7 +14,7 @@ test('home and both hosts expose the same gap and navigable plot', async ({ page
   await accessible(page);
   await page.getByText('Open console').click();
   for (const host of ['console','report']) {
-    if (host === 'report') await page.getByRole('link', { name: /Handover/ }).click();
+    if (host === 'report') await page.getByRole('link', { name: 'Shift report' }).click();
     await expect(page.locator('[data-point]')).toHaveCount(5);
     await expect(page.locator('[data-series]')).toHaveCount(2);
     await expect(page.locator('[data-threshold]')).toHaveCount(1);

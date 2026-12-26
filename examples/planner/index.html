@@ -7,7 +7,7 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <header><strong><span class="folio-mark" aria-hidden="true"></span>Signal</strong>
+  <header><a class="brand" href="../"><span class="folio-mark" aria-hidden="true"></span>Signal</a>
     <label class="sg-switch"><input type="checkbox" role="switch" id="dark">Dark mode</label>
   </header>
   <main>
@@ -20,7 +20,7 @@
         <label class="sg-field">Region
           <select name="region" class="sg-select"><option>North</option><option>South</option><option>East</option><option>West</option></select>
         </label>
-        <label class="sg-field">Start time (UTC)<input required type="time" name="start" value="01:00"></label>
+        <label class="sg-field">Start time (UTC)<input required type="time" name="start" value="01:00"><small>Enter a 24-hour UTC time. The browser picker may show AM/PM locally; the shift note always outputs 24-hour UTC.</small></label>
         <fieldset><legend>Duration</legend>
           <label class="sg-radio"><input type="radio" name="length" value="30" checked>30 minutes</label>
           <label class="sg-radio"><input type="radio" name="length" value="60">60 minutes</label>

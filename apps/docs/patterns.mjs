@@ -1,4 +1,33 @@
+import { code } from './foundations.mjs';
+
 export const patterns = [
+  {
+    slug: 'documentation-interfaces',
+    title: 'Documentation interfaces',
+    summary: 'Help readers find a page, reveal guidance and copy a working example.',
+    body: `<h2>Keep the current page visible</h2>
+      <p>Use <code>sg-app-nav</code> with <code>data-layout="inline"</code> for primary destinations. Mark one link per side navigation with <code>aria-current="page"</code>. On small screens put the same list inside a native disclosure.</p>
+      <p>Use a segmented <code>sg-button-group</code> for related choices such as Light and Dark. Give each button a stable name and expose the active choice with <code>aria-pressed</code>.</p>
+      <h2>Give each card one purpose</h2>
+      <details class="sg-disclosure"><summary>When should the entire card be a link?</summary>
+        <p>Use an anchor for one destination. Use a static container when the card contains other controls.</p></details>
+      ${code('<a class="sg-card" href="./installation.html">Install Signal</a>')}
+      <h2>Make copying optional</h2>
+      <p>Keep code selectable inside <code>sg-code-block</code>. Reveal Copy only when scripting is available. Pass the code element to <code>copyText</code> and announce the result in a status region. If access is denied, the helper tries to select the source for manual copying.</p>
+      <p><a href="./storybook/?path=/story/patterns-documentation--overview">Explore the patterns in Storybook →</a></p>`,
+  },
+  {
+    slug: 'application-shell',
+    title: 'Application shell',
+    summary: 'Keep navigation, display preferences and the current destination predictable as people move between tasks.',
+    body: `<h2>Give every screen a way back</h2>
+      <p>Use a single header with a skip link, a product link, labelled navigation and one current page. Keep task actions in the main content. Keep the order of destinations stable across hosts.</p>
+      <h2>Keyboard and small screens</h2>
+      <p>Tab to the navigation disclosure. Enter or Space toggles it. Escape closes it and restores focus. Without JavaScript, leave the links expanded. Hide navigation in print.</p>
+      <h2>Preserve context</h2>
+      <p>Share the observation minute and display preferences through links. Label fixed records with their own preparation time. Keep receipts separate from telemetry.</p>
+      <p><a href="./console/">Try Signal Operations →</a> · <a href="./storybook/?path=/story/patterns-application-shell--overview">Explore the shell in Storybook →</a></p>`,
+  },
   {
     slug: 'alarm-management',
     title: 'Alarm management',

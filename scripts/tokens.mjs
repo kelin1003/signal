@@ -1,3 +1,4 @@
+import { contrastRatio } from './contrast.mjs';
 import mark from '../tokens/mark.json' with { type: 'json' };
 import folio from '../tokens/folio.json' with { type: 'json' };
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -7,16 +8,8 @@ const destination = 'tokens/dist';
 const pairs = ['text', 'muted', 'focus', 'chart', 'control-border', 'brand'];
 const surfaces = ['bg', 'surface', 'subtle'];
 
-function luminance(hex) {
-  const rgb = hex.slice(1).match(/../g).map(channel => parseInt(channel, 16) / 255);
-  const [r, g, b] = rgb.map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-  return .2126 * r + .7152 * g + .0722 * b;
-}
-
 function checkContrast(colors, foreground, background, minimum = 4.5) {
-  const a = luminance(colors[foreground]);
-  const b = luminance(colors[background]);
-  const ratio = (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
+  const ratio = contrastRatio(colors[foreground], colors[background]);
   if (ratio < minimum) throw Error(`${foreground} on ${background} has contrast ${ratio.toFixed(2)}`);
 }
 

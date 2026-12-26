@@ -23,7 +23,7 @@ test('browse the component reference and switch the live example', async ({page}
 test('documentation navigation and accessibility', async ({page,browserName},info) => {
   const scan = browserName === 'chromium';
   test.setTimeout(90000);
-  for (const slug of ['','components','color','north-07','theming','accessibility','icons','typography','motion','installation','layout','spacing','patterns','figma','governance','component-trend','component-switch','alarm-management']) {
+  for (const slug of ['','components','color','north-07','theming','data-visualization','engineering','design-directions','figma-guide','accessibility-protocol','contributing','content','accessibility','icons','typography','motion','installation','layout','spacing','patterns','figma','governance','component-trend','component-switch','alarm-management','application-shell','documentation-interfaces']) {
     await page.goto(slug ? '/'+slug+'.html' : '/');
     if (slug.startsWith('component-')) await expect(page.frameLocator('iframe').locator('.demo')).toBeVisible();
     await page.evaluate(()=>document.fonts.ready);
@@ -76,4 +76,78 @@ test('Folio tokens, density and focus follow the documented controls', async ({p
   await expect(page.getByRole('dialog').getByRole('heading')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(inspect).toBeFocused();
+});
+
+test('homepage 3-tab interactive showcase exercises table sorting and overlays', async ({page}) => {
+  await page.goto('/');
+  const tableTab = page.getByRole('tab', {name:/Sortable table/});
+  await tableTab.click();
+  await expect(page.locator('#demo-table-body tr').last()).toContainText('Missing');
+  await page.getByRole('button', {name:'Packet loss'}).click();
+  await expect(page.locator('#demo-table-body tr').first()).toContainText('0%');
+  await expect(page.locator('#demo-table-body tr').last()).toContainText('Missing');
+  await page.getByLabel('Filter nodes').fill('North');
+  await expect(page.locator('#demo-count')).toContainText('2 of 5 nodes');
+
+  await page.getByRole('tab', {name:/Overlays/}).click();
+  const opener = page.getByRole('button', {name:'Open confirmation dialog'});
+  await opener.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(opener).toBeFocused();
+});
+
+test('inspector follows the active headers, tooltip and focus', async ({page}) => {
+  await page.goto('/');
+  const output = page.locator('#a11y-log');
+  await page.locator('#tab-trend').press('ArrowRight');
+  await expect(output).toContainText('Sortable table');
+  await page.getByRole('button', {name:'Packet loss'}).click();
+  await expect(output).toContainText('Missing last');
+  await page.getByRole('button', {name:'Region'}).click();
+  await expect(page.locator('#demo-table-body tr').first()).toContainText('Missing');
+  await expect(output).toContainText('ascending');
+  await expect(output).not.toContainText('Missing last');
+  await page.locator('#tab-overlays').click();
+  const tip = page.getByRole('tooltip');
+  for (const width of [320, 768, 1024, 1366]) {
+    await page.setViewportSize({width, height:900});
+    await page.locator('#demo-tip-trigger').focus();
+    await expect(tip).toBeVisible();
+    await expect(output).toContainText('tooltip visible');
+    await expect(tip).toBeInViewport({ratio:0.99});
+    await page.keyboard.press('Escape');
+    await expect(output).toContainText('tooltip hidden');
+    await page.locator('#demo-open-dialog').focus();
+  }
+  await page.keyboard.press('Enter');
+  await expect(output).toContainText('#demo-dialog-title');
+  await page.keyboard.press('Escape');
+  await expect(output).toContainText('#demo-open-dialog');
+});
+
+test('Figma sheets open full height with keyboard zoom and focus return', async ({page}) => {
+  await page.goto('/figma.html');
+  for (const link of await page.locator('.sheet-link').all()) {
+    await link.press('Enter');
+    const dialog = page.getByRole('dialog');
+    const image = dialog.locator('img');
+    await expect(image).toBeVisible();
+    await expect.poll(() => image.evaluate(img => img.clientHeight / img.clientWidth)).toBeGreaterThan(3);
+    await dialog.getByRole('button', {name:'Enlarge'}).click();
+    await expect(dialog.locator('.sheet-scroll')).toHaveClass(/zoomed/);
+    await page.keyboard.press('Escape');
+    await expect(link).toBeFocused();
+  }
+});
+
+test('example context is available on demand', async ({page}) => {
+  for (const path of ['/console/', '/alarms/', '/report/8.html', '/maintenance/', '/planner/']) {
+    await page.goto(path);
+    const button = page.getByRole('button',{name:'Built with Signal'});
+    await button.press('Enter');
+    await expect(page.locator('.about-panel')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.about-panel')).toBeHidden();
+  }
 });

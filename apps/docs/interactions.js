@@ -1,28 +1,12 @@
 import '../ui/trend.js';
-import { openDialog } from '../ui/index.js';
+import { copyText, openDialog } from '../ui/index.js';
+import { syncStudyLinks } from './showcase.js';
 
 const get = selector => document.querySelector(selector);
-const frames = JSON.parse(get('#frames').textContent);
-const select = get('#example select');
-function update() {
-  const site = frames[select.selectedIndex];
-  get('sg-trend').model = site.model;
-  get('.sg-status').textContent = site.status;
-  get('.sg-status').dataset.tone = site.stale ? 'neutral' : site.warning ? 'warning' : 'success';
-  get('figcaption').textContent = site.summary + ' Missing at ' + site.samples
-    .filter(s=>s.value===null).map(s=>new Date(s.atMs).toISOString().slice(11,16)).join(', ') + ' UTC.';
-  get('tbody').innerHTML = site.samples.map(s=>`<tr><th scope="row">${new Date(s.atMs).toISOString().slice(11,16)}</th><td>${s.value===null?'Missing':s.value+' ms'}</td></tr>`).join('');
-}
-if (select) {
-  select.onchange = update;
-  const query = new URLSearchParams(location.search);
-  select.selectedIndex = Math.max(0,frames.findIndex(frame=>frame.time===query.get('time')));
-  update();
-}
-
 const finder = get('#finder');
 const input = get('#finder input');
-get('.search').onclick = () => finder.showModal();
+const search = get('.search');
+search.onclick = () => openDialog(finder, search);
 document.addEventListener('keydown', event => {
   if (event.key==='Escape' && finder.open) {
     event.preventDefault();
@@ -31,12 +15,23 @@ document.addEventListener('keydown', event => {
   }
   if (event.key==='/' && !event.target.closest('input, select, textarea, [contenteditable]') && !get('dialog[open]') && !event.metaKey && !event.ctrlKey && !event.altKey) {
     event.preventDefault();
-    finder.showModal();
+    const opener = document.activeElement === document.body ? search : document.activeElement;
+    openDialog(finder, opener, search);
   }
 });
 input.oninput = () => {
   for(const a of finder.querySelectorAll('a')) a.hidden = !a.textContent.toLowerCase().includes(input.value.trim().toLowerCase());
   get('#finder p').hidden = !!finder.querySelector('a:not([hidden])');
+};
+const searchForm = finder.querySelector('.sg-search');
+searchForm.onsubmit = event => {
+  event.preventDefault();
+  finder.querySelector('a:not([hidden])')?.focus();
+};
+searchForm.onreset = () => {
+  input.value = '';
+  input.oninput();
+  input.focus();
 };
 get('#finder nav').onclick = () => finder.close();
 const spec = get('#spec');
@@ -50,27 +45,15 @@ const samples = [
     <p>Data · Tabular figures</p><strong style="font-variant-numeric:tabular-nums">88 ms &nbsp; 91 ms &nbsp; 47 ms</strong>`,
   () => Array.from({length:8},(_,i)=>`<div class="spec-row"><code>--sg-space-${i+1}</code><i style="width:var(--sg-space-${i+1})"></i><code>${4*(i+1)} px</code></div>`).join(''),
 ];
-function showSample(link) {
+function showSample(link, opener) {
   get('#spec-title').textContent = link.querySelector('strong').textContent;
   get('#spec-body').innerHTML = samples[+link.dataset.sample]();
-  spec.showModal();
+  openDialog(spec, opener);
 }
 for(const a of document.querySelectorAll('[data-sample],aside a[href^="#"]')) {
   const target = document.getElementById(a.hash.slice(1));
-  if(target?.hasAttribute('data-sample')) a.onclick = event => { event.preventDefault(); showSample(target); };
+  if(target?.hasAttribute('data-sample')) a.onclick = event => { event.preventDefault(); showSample(target, a); };
 }
-for(const a of document.querySelectorAll('.switch a')) a.onclick = event => {
-  if(event.metaKey || event.ctrlKey || event.shiftKey) return;
-  event.preventDefault();
-  const url = new URL(a.href);
-  if(select.selectedIndex) url.searchParams.set('time',frames[select.selectedIndex].time);
-  if (modes.length && /\/(fusion|folio)\.html$/.test(url.pathname)) {
-    url.searchParams.set('theme', document.documentElement.dataset.theme);
-  }
-  url.hash = location.hash;
-  location.assign(url);
-};
-
 const frame = get('.preview iframe');
 const stories = get('[data-story]');
 function renderStory() {
@@ -83,9 +66,12 @@ function renderStory() {
   } else {
     frame.src = './storybook/iframe.html?' + new URLSearchParams({id:story, viewMode:'story', embed:'demo', globals});
   }
-  get('[data-open-story]').href = './storybook/?path=/story/' + story + '&globals=' + globals;
+  for (const link of document.querySelectorAll('[data-open-story], [data-storybook]')) {
+    link.href = './storybook/?path=/story/' + story + '&globals=' + globals;
+  }
 }
 if (frame) {
+  if (new URLSearchParams(location.search).get('state') === 'failure') stories.selectedIndex = 1;
   stories.onchange = renderStory;
   let observer;
   frame.onload = () => {
@@ -108,7 +94,6 @@ function applyTheme(theme) {
   if (document.body.classList.contains('docs')) {
     for (const link of document.querySelectorAll('a[href^="./"]:not([download])')) {
       const path = link.getAttribute('href').split(/[?#]/)[0];
-      if (path.startsWith('./report/') || path === './maintenance/') continue;
       const url = new URL(link.href);
       if (url.pathname.endsWith('/storybook/')) {
         url.searchParams.set('globals', 'theme:'+theme);
@@ -119,6 +104,7 @@ function applyTheme(theme) {
       link.setAttribute('href', path + url.search + url.hash);
     }
   }
+  syncStudyLinks();
   renderStory();
   for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === theme));
 }
@@ -150,6 +136,33 @@ if (lift) lift.onclick = () => lift.setAttribute('aria-pressed', String(lift.get
 const inspect = get('[data-inspect]');
 if (inspect) inspect.onclick = () => openDialog(get('.specimen dialog'), inspect);
 
+const copyExamples = {
+  good: {
+    tone: 'warning',
+    html: '<strong>Stale. Last reading 88 ms at 10:05 UTC.</strong> The previous warning remains open. Check the monitoring feed before assessing site health.',
+    why: 'Separates historical latency from current feed health, includes the UTC timestamp and recommends a verifiable check without inventing a cause.',
+  },
+  bad: {
+    tone: 'danger',
+    html: '<strong>Site down! Router overloaded.</strong> Current latency: 0 ms. Restart link immediately.',
+    why: 'Coerces missing data to 0 ms, invents a root cause from a single silent feed and recommends a disruptive action without evidence.',
+  },
+};
+const copyButtons = document.querySelectorAll('[data-copy-example]');
+if (copyButtons.length) {
+  const output = get('[data-copy-output]');
+  const why = get('[data-copy-why]');
+  for (const button of copyButtons) {
+    button.onclick = () => {
+      const sample = copyExamples[button.dataset.copyExample];
+      output.dataset.tone = sample.tone;
+      output.innerHTML = sample.html;
+      why.textContent = sample.why;
+      for (const peer of copyButtons) peer.setAttribute('aria-pressed', String(peer === button));
+    };
+  }
+}
+
 const filter = get('[data-filter]');
 if (filter) filter.oninput = () => {
   const term = filter.value.trim().toLowerCase();
@@ -164,14 +177,44 @@ if (filter) filter.oninput = () => {
   }
   get('[data-count]').textContent = count ? count + (count === 1 ? ' match' : ' matches') : 'No matches. Try another name or clear the search.';
 };
-for (const button of document.querySelectorAll('[data-copy]')) button.onclick = async () => {
-  const source = button.nextElementSibling;
-  try {
-    await navigator.clipboard.writeText(source.textContent);
-    button.textContent = 'Copied';
-  } catch {
-    window.getSelection().selectAllChildren(source);
-    button.textContent = 'Selected';
+for (const button of document.querySelectorAll('[data-copy]')) {
+  const block = button.closest('.sg-code-block');
+  const feedback = block.querySelector('[role="status"]');
+  let reset;
+  button.hidden = false;
+  button.onclick = async () => {
+    clearTimeout(reset);
+    const result = await copyText(block.querySelector('code'));
+    const copied = result === 'copied';
+    button.textContent = copied ? 'Copied' : result === 'selected' ? 'Selected' : 'Copy manually';
+    feedback.textContent = copied ? 'Code copied to clipboard.' : 'Clipboard unavailable. Copy the code manually.';
+    reset = setTimeout(() => {
+      button.textContent = 'Copy';
+      feedback.textContent = '';
+    }, 1800);
+  };
+}
+
+const sheet = get('.sheet-viewer');
+if (sheet) {
+  const scroll = sheet.querySelector('.sheet-scroll');
+  const image = scroll.querySelector('img');
+  const zoom = sheet.querySelector('[data-zoom]');
+  function setZoom(enlarged) {
+    zoom.setAttribute('aria-pressed', String(enlarged));
+    scroll.classList.toggle('zoomed', enlarged);
+    scroll.scrollTo(0, 0);
   }
-  setTimeout(() => { button.textContent = 'Copy'; }, 1800);
-};
+  zoom.onclick = () => setZoom(!scroll.classList.contains('zoomed'));
+  for (const link of document.querySelectorAll('.sheet-link')) {
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector('img').alt;
+      get('#sheet-title').textContent = link.closest('figure').querySelector('figcaption').textContent;
+      openDialog(sheet, link);
+      setZoom(false);
+    };
+  }
+}

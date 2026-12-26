@@ -47,3 +47,15 @@ for (const name of ['fusion','folio']) {
     }
   });
 }
+
+test('carry a stale snapshot from the homepage through direction comparisons', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('combobox').selectOption({index:1});
+  await page.locator('#architecture').getByText(/Design directions/).click();
+  await page.locator('.directions-grid').getByText('Precision').click();
+  await expect(page.locator('figcaption')).toContainText('Stale.');
+  await page.getByRole('link', {name:/Folio/}).click();
+  await expect(page.locator('figcaption')).toContainText('Stale.');
+  await page.locator('.switch-back').click();
+  await expect(page.locator('#example figcaption')).toContainText('Stale.');
+});

@@ -41,7 +41,9 @@
     " * Enhance an existing, adjacent role=tooltip description. Keep interactive",
     " * content in a popover. The returned function disconnects all listeners.",
     " */",
-    "export declare function bindTooltip(trigger: HTMLElement): () => void;"
+    "export declare function bindTooltip(trigger: HTMLElement): () => void;",
+    "/** Copy only the supplied text. Keep the source selectable if clipboard access is denied. */",
+    "export declare function copyText(source: HTMLElement): Promise<'copied' | 'selected' | 'unavailable'>;"
   ],
   "elements": [
     {

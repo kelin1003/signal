@@ -1,10 +1,10 @@
 # Signal
 
-Signal is an independent design system for network operations by Kelin Chauhan. Twenty-eight native patterns and components support a React console, an alarm queue, a static shift report and a standalone maintenance planner. All telemetry is synthetic.
+Signal is an independent design system for network operations by Kelin Chauhan. Twenty-eight native patterns and components support a React console, an alarm queue, a static shift report, a maintenance handover and a standalone window planner. All telemetry is synthetic.
 
-[Documentation](https://kelin1003.github.io/signal/) · [North 07 case study](https://kelin1003.github.io/signal/north-07.html) · [Operations console](https://kelin1003.github.io/signal/console/) · [Storybook](https://kelin1003.github.io/signal/storybook/)
+[Documentation](https://kelin1003.github.io/signal/) · [North 07 case study](https://kelin1003.github.io/signal/north-07.html) · [Live demo](https://kelin1003.github.io/signal/console/?tour=1) · [Storybook](https://kelin1003.github.io/signal/storybook/)
 
-**Try North 07.** Open North 07 in the console and advance from 10:05 to 10:08 UTC. The screen still says 88 ms. Three samples are missing. The chart leaves a gap, the warning stays open and the next action changes to checking the feed. Advance twice more to see why a single fresh observation cannot close the incident.
+**Try Signal Operations.** North 07 is one of eight simulated network sites. Open the overview and advance from 10:05 to 10:08 UTC. The last known latency is still 88 ms. Three samples are missing. The chart leaves a gap, the warning stays open and the next action changes to checking the feed. Acknowledge the warning in Alarms, then check the shift report. Advance twice more in the overview to see why a single fresh observation cannot close the incident.
 
 ## What to inspect
 

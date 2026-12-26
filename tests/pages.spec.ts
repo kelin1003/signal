@@ -14,7 +14,7 @@ test('North 07 investigation under a GitHub Pages project path', async ({ page }
       if (response.status() >= 400 || !response.url().startsWith(root)) failures.push(response.url());
     });
     await page.goto(root);
-    await page.locator('.hero').getByText('Investigate North 07').click();
+    await page.locator('#investigation').getByText(/Read case study/).click();
     await page.getByRole('link', { name: /^10:05 UTC/ }).click();
     await page.getByRole('button', { name: 'North 07' }).click();
     const dialog = page.getByRole('dialog');

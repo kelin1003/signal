@@ -37,3 +37,19 @@ test('Folio follows the Storybook theme in the manager and preview', async ({pag
   await expect.poll(selection).toBe(selectedBackground);
   await page.screenshot({path:info.outputPath('light.png')});
 });
+
+test('documentation patterns keep code readable without enhancement', async ({ page }) => {
+  for (const state of ['overview', 'without-script']) {
+    await page.goto('/storybook/iframe.html?viewMode=story&id=patterns-documentation--' + state);
+    const card = page.locator('#storybook-root .sg-card');
+    const code = card.locator('code');
+    await expect(code).toBeVisible();
+    await expect(card.locator('button')).toBeVisible({ visible: state === 'overview' });
+    await card.locator('summary').press('Space');
+    await expect(code).toBeHidden();
+    await card.locator('summary').press('Enter');
+    await expect(code).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).include('#storybook-root').analyze();
+    expect(violations.map(issue => issue.id)).toEqual([]);
+  }
+});

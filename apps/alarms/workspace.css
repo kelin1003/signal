@@ -11,25 +11,20 @@ body {
 h1, h2, p, figure { margin: 0; }
 h1, h2 { font: 400 clamp(2.4rem, 4vw, 3.5rem)/1.1 var(--display); letter-spacing: -.05em; }
 h2 { font-size: 1.875rem; }
-a { color: var(--sg-brand); text-underline-offset: .2em; font-weight: 550; }
-header { border-block-end: 1px solid var(--sg-border); }
-nav, main {
+main a { color: var(--sg-brand); text-underline-offset: .2em; font-weight: 550; }
+main {
   inline-size: min(92rem, 100%);
   padding-inline: clamp(1rem, 4vw, 4rem);
   margin-inline: auto;
 }
-nav, nav a, .titlebar, .controls, .controls label, .actions, .queue-heading, .links, dialog form {
+.titlebar, .controls, .controls label, .actions, .queue-heading, .links, dialog form {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--sg-space-4);
 }
-nav { min-block-size: 4.5rem; gap: var(--sg-space-6); }
-nav a { color: var(--sg-muted); text-decoration: none; min-block-size: 2.5rem; }
-nav a:hover, nav a[aria-current] { color: var(--sg-brand); text-decoration: underline; }
-.wordmark { font: 700 1.95rem var(--display); letter-spacing: -.065em; color: var(--sg-text); gap: .5rem; }
-#theme, .controls label, #ack, #count { margin-inline-start: auto; }
-.titlebar { justify-content: space-between; margin-block: var(--sg-space-8) var(--sg-space-6); }
+.controls label, #ack, #count { margin-inline-start: auto; }
+.titlebar { justify-content: space-between; margin-block: var(--sg-space-6); }
 .eyebrow { font: 600 .75rem/1.4 var(--label); letter-spacing: .08em; color: var(--sg-brand); text-transform: uppercase; margin-block-end: .5rem; }
 .controls { padding-block: .875rem; border-block: 1px solid var(--sg-border); }
 .controls label { gap: var(--sg-space-2); }
@@ -86,7 +81,6 @@ dialog p { margin-block-start: .5rem; }
   #detail { padding: 1.5rem 0 0; border: 0; border-block-start: 1px solid var(--sg-border); }
 }
 @media (max-width: 42rem) {
-  nav { gap: .5rem 1rem; padding-block: .5rem; }
   .controls { gap: .75rem; }
   .controls label, #notice button { margin-inline-start: 0; }
   #notice button { display: flex; margin-block-start: .5rem; }
@@ -95,11 +89,6 @@ dialog p { margin-block-start: .5rem; }
   .titlebar { margin-block: 1.5rem 1rem; }
   .actions { gap: .5rem; }
   #workspace { padding-block: 1.5rem; }
-}
-@media (max-width: 30rem) {
-  .wordmark { order: -2; }
-  #theme { order: -1; }
-  nav::before { content: ""; width: 100%; }
 }
 summary { cursor: pointer; margin-block-start: .5rem; padding-block: .5rem; color: var(--sg-brand); font-weight: 600; }
 

@@ -1,56 +1,19 @@
 import { StrictMode, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowUpRight, BookOpen, Clock3, FileText, LayoutDashboard, Moon, RotateCcw, Rows3, StepForward, Sun, X } from 'lucide-react'
+import { Clock3, RotateCcw, StepForward, X } from 'lucide-react'
 import { replayMinutes, snapshot, type ReplayMinute, type Site } from '@signal/incident-model'
 import { openDialog } from '@signal/ui'
 import '@signal/ui/trend'
 import '@signal/ui/styles.css'
 import '@signal/ui/folio.css'
 import './console.css'
+import '../../operations/operations.css'
+import '../../operations/operations.js'
 import { Evidence, SiteTitle } from './Evidence'
 import { SiteList } from './SiteList'
 
 const params = new URLSearchParams(location.search)
 const startMinute = replayMinutes.find(value => value === Number(params.get('minute'))) ?? replayMinutes[0]
-
-function Header({ minute }: { minute: ReplayMinute }) {
-  const [dark, setDark] = useState(params.get('theme') === 'dark')
-  const [compact, setCompact] = useState(params.get('density') === 'compact')
-  const [rtl, setRtl] = useState(params.get('dir') === 'rtl')
-
-  useLayoutEffect(() => {
-    const html = document.documentElement
-    html.dataset.theme = dark ? 'dark' : 'light'
-    html.dataset.density = compact ? 'compact' : 'comfortable'
-    html.dir = rtl ? 'rtl' : 'ltr'
-    const query = new URLSearchParams({
-      minute: String(minute), theme: html.dataset.theme, density: html.dataset.density, dir: html.dir,
-    })
-    history.replaceState(null, '', `?${query}${location.hash}`)
-  }, [dark, compact, rtl, minute])
-
-  return (
-    <header className="topbar">
-      <a className="sg-button skip-link" href="#overview">Skip to overview</a>
-      <div className="shell masthead">
-        <a className="brand" href="../"><span className="folio-mark" aria-hidden="true" />Signal</a>
-        <nav aria-label="Signal">
-          <a aria-current="page" href="#overview"><LayoutDashboard />Console</a>
-          <a href={`../report/${minute}.html`}><FileText /><span>Handover<span className="wide-label"> report</span></span></a>
-          <a href="../"><BookOpen />Docs<ArrowUpRight /></a>
-        </nav>
-        <div className="preferences" role="group" aria-label="Display preferences">
-          <button className="sg-button" data-variant="quiet" title="Compact density" aria-pressed={compact}
-            onClick={() => setCompact(!compact)}><Rows3 /></button>
-          <button className="sg-button" data-variant="quiet" title="Right-to-left layout" aria-pressed={rtl}
-            onClick={() => setRtl(!rtl)}>RTL</button>
-          <button className="sg-button" data-variant="quiet" title="Dark theme" aria-pressed={dark}
-            onClick={() => setDark(!dark)}>{dark ? <Sun /> : <Moon />}</button>
-        </div>
-      </div>
-    </header>
-  )
-}
 
 function Replay({ minute, time, change }: {
   minute: ReplayMinute
@@ -80,6 +43,9 @@ function Console() {
   const { sites, time, north } = useMemo(() => snapshot(minute), [minute])
   const site = sites.find(candidate => candidate.id === selected) ?? north
 
+  useLayoutEffect(() => {
+    window.dispatchEvent(new Event('signal:links'))
+  }, [inspection, site])
   function open(site: Site, opener: HTMLElement) {
     select(site.id)
     inspect(opener)
@@ -92,16 +58,21 @@ function Console() {
 
   function replay(next: ReplayMinute) {
     const frame = snapshot(next)
+    window.dispatchEvent(new CustomEvent('signal:minute', {detail: next}))
+    if (next === replayMinutes[0]) select('north-07')
     setMinute(next)
     announce(`${frame.time} UTC. ${frame.north.name}. ${frame.north.summary}`)
   }
 
+  const links = site.id === north.id && <div className="ops-links">
+    <a href={`../alarms/?minute=${minute}`}>View alarm →</a>
+    <a href={`../report/${minute}.html`}>Read report →</a>
+  </div>
   const controls = <Replay minute={minute} time={time} change={replay} />
   const live = <div className="sg-visually-hidden" role="status">{message}</div>
 
   return (
     <>
-      <Header minute={minute} />
       <main className="shell" id="overview" tabIndex={-1}>
         <div className="page-title">
           <div><div className="kicker">Operations / Site health</div><h1>Network overview</h1></div>
@@ -112,6 +83,7 @@ function Console() {
         <aside className="panel investigation" aria-label="Selected site">
           <SiteTitle site={site} onInspect={opener => open(site, opener)} />
           <Evidence site={site} />
+          {links}
         </aside>
       </main>
       <dialog className="sg-dialog inspection" ref={dialog} aria-labelledby="inspection-title"
@@ -125,6 +97,7 @@ function Console() {
           {controls}
           {live}
           <Evidence site={site} detailed />
+          {links}
         </>}
       </dialog>
     </>

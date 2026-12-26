@@ -56,7 +56,7 @@ export function SiteList({ sites, selected, open, results, announce }: Props) {
       <div className="totals" role="group" aria-label="Site status filters">
         {filters.map(item => (
           <button key={item.label} aria-pressed={filter === item} onClick={() => update('', item)}>
-            <item.icon />
+            <span className="total-icon" data-kind={item.label} aria-hidden="true"><item.icon /></span>
             <span>{item.label}</span>
             <strong>{sites.filter(item.matches).length}</strong>
           </button>
@@ -120,7 +120,7 @@ export function SiteList({ sites, selected, open, results, announce }: Props) {
           <p>No sites match these filters.</p>
           <button className="sg-button" onClick={clear}>Clear filters</button>
         </div>}
-        <p className="site-note">
+        <p className="site-note" dir="auto">
           {sites.some(site => site.stale)
             ? 'Stale values show the last known latency. Open warnings remain until fresh readings confirm recovery.'
             : 'Latency is the 95th percentile for each minute. All site data is synthetic.'}

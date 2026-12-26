@@ -1,3 +1,4 @@
+import { shell } from '../operations/shell.mjs';
 import { snapshot, replayMinutes, formatTime, threshold } from '@signal/incident-model';
 import { formatValue } from '@signal/ui';
 
@@ -11,31 +12,31 @@ export function report(minute) {
     return `<tr><th scope="row">${formatTime(atMs)}</th><td>${value === null ? 'Missing' : formatValue(value) + ' ms'}</td><td>${event}</td></tr>`;
   }).join('');
   return `<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-look="folio" data-theme="light">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>North 07 · ${time} UTC · Signal handover</title>
   <link rel="icon" href="../signal.svg">
   <link rel="stylesheet" href="../ui/styles.css">
+  <link rel="stylesheet" href="../ui/folio.css">
   <link rel="stylesheet" href="./report.css">
+  <link rel="stylesheet" href="../operations/operations.css">
+  <script type="module" src="../operations/operations.js"></script>
   <script type="module" src="./enhance.js"></script>
 </head>
 <body>
-<header>
-  <a href="../" class="wordmark"><img width="30" height="30" alt="" src="../signal.svg">Signal</a>
-  <a href="../console/?minute=${minute}">Open console ↗</a>
-  <button class="sg-button" id="theme" hidden>Light mode</button>
+${shell('report', minute)}
+<main id="overview" tabindex="-1">
   <button class="sg-button" id="print" hidden>Print</button>
-</header>
-<main>
   <div class="eyebrow">Shift handover · Synthetic data</div>
   <h1>North 07 <span class="sg-status" data-tone="${tone}">${north.status}</span></h1>
   <p>15 January 2026 · Snapshot at ${time} UTC</p>
+  <p id="receipt" hidden></p>
   <nav aria-label="Snapshot time (UTC)">${replayMinutes.map(m => `<a href="./${m}.html" ${m === minute ? 'aria-current="page"' : ''}>${snapshot(m).time}</a>`).join('')}</nav>
   <div class="layout">
     <section>
       <dl class="sg-metric"><dt>${north.stale ? 'Last known' : 'Latest'} p95 latency</dt>
-        <dd>${north.latency} ms</dd><dd>${north.lastTime} UTC</dd>
+        <dd>${formatValue(north.latency)}${north.latency !== null ? ' ms' : ''}</dd><dd>${north.lastTime} UTC</dd>
       </dl>
       <figure>
         <sg-trend></sg-trend>
@@ -57,6 +58,7 @@ export function report(minute) {
     </section>
   </div>
 </main>
+
 <script type="application/json" id="series">${JSON.stringify(north.model).replaceAll('<','\\u003c')}</script>
 </body></html>`;
 }

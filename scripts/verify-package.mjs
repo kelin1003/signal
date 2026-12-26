@@ -6,7 +6,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symli
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { packageSizes } from './package-sizes.mjs';
 import { replayMinutes } from '@signal/incident-model';
 
 const temporary = mkdtempSync(join(tmpdir(), 'signal-consumers-'));
@@ -60,9 +60,7 @@ async function verifyMetadata(ui) {
 }
 
 function checkSizes(dist) {
-  const gzip = file => gzipSync(readFileSync(join(dist, file))).length;
-  const core = gzip('styles.css') + gzip('index.js');
-  const trend = gzip('trend.js') + gzip('plot.js');
+  const {core, trend} = packageSizes(dist);
   console.log(`Packed files, gzip bytes: controls and styles ${core}, additional trend ${trend}. Font (WOFF2) measured separately: ${readFileSync(join(dist, 'inter-latin-wght-normal.woff2')).length} bytes.`);
   assert.ok(core <= 20 * 1024 && trend <= 30 * 1024, 'UI size budget exceeded');
 }
@@ -71,6 +69,9 @@ try {
   const [{ filename }] = JSON.parse(npm('packages/ui', 'pack', '--json', '--pack-destination', temporary));
   const archive = join(temporary, filename);
   const consoleDir = install('console', archive);
+  const operations = join(temporary, 'apps/operations');
+  cpSync('apps/operations', operations, { recursive:true });
+  link(operations, '@signal/incident-model');
   const host = json('apps/console/package.json');
   for (const name of Object.keys({ ...host.dependencies, ...host.devDependencies })) {
     if (!name.startsWith('@signal/')) link(consoleDir, name, 'apps/console');
@@ -90,6 +91,7 @@ try {
   checkSizes(join(ui, 'dist'));
   cpSync(join(ui, 'dist'), join(reportDir, 'ui'), { recursive: true });
   const source = join(reportDir, 'report');
+  cpSync('apps/operations', join(reportDir, 'operations'), { recursive:true });
   cpSync('apps/report', source, { recursive: true });
   const { report } = await import(pathToFileURL(join(source, 'render.mjs')));
   for (const minute of replayMinutes) {

@@ -1,3 +1,4 @@
+import { shell } from '../operations/shell.mjs';
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { formatTime, replayMinutes, snapshot } from '@signal/incident-model';
 
@@ -25,19 +26,13 @@ export async function buildAlarms() {
   <link rel="stylesheet" href="../ui/styles.css">
   <link rel="stylesheet" href="../ui/folio.css">
   <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="../operations/operations.css">
+  <script type="module" src="../operations/operations.js"></script>
   <script type="module" src="./workspace.js"></script>
 </head>
 <body>
-  <header>
-    <nav aria-label="Signal">
-      <a href="../" class="wordmark"><span class="folio-mark" aria-hidden="true"></span>Signal</a>
-      <a id="console" href="../console/">Console</a>
-      <a href="./" aria-current="page">Alarms</a>
-      <a href="../">Docs</a>
-      <button class="sg-button" id="theme" hidden>Dark mode</button>
-    </nav>
-  </header>
-  <main>
+  ${shell('alarms')}
+  <main id="overview" tabindex="-1">
     <div class="titlebar">
       <div>
         <div class="eyebrow">Operations / Synthetic data</div>
@@ -115,7 +110,7 @@ export async function buildAlarms() {
             </table>
           </details>
           <div class="sg-notice" id="next"><strong>Next check · Simulated</strong><p></p></div>
-          <p class="links"><a id="report">Evidence report ↗</a><a href="#queue">Back to queue ↑</a></p>
+          <p class="links"><a id="report" data-screen="report" href="../report/5.html">Evidence report ↗</a><a href="#queue">Back to queue ↑</a></p>
         </section>
       </div>
     </div>

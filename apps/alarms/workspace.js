@@ -1,3 +1,4 @@
+import { receipt as receiptAt, acknowledge, resetReceipts } from '../operations/receipts.js';
 import { formatValue, openDialog } from '../ui/index.js';
 import '../ui/trend.js';
 
@@ -9,7 +10,7 @@ const filter = byId('filter');
 const search = byId('search');
 const ack = byId('ack');
 const dialog = document.querySelector('dialog');
-const acknowledgements = new Map();
+window.addEventListener('pageshow', event => { if (event.persisted) render(); });
 
 let step = Math.max(0, frames.findIndex(frame => frame.minute === Number(params.get('minute'))));
 let selected = 'A-104';
@@ -37,7 +38,7 @@ const otherAlarms = [
 function alarms() {
   const latency = { ...frames[step], id: 'A-104', title: 'High latency', priority: 'High' };
   return [latency, ...otherAlarms].map(alarm => {
-    const acknowledged = acknowledgements.get(alarm.id) ?? alarm.acknowledged;
+    const acknowledged = receiptAt(alarm.id, frames[step].time) ?? alarm.acknowledged;
     const status = alarm.cleared ? 'Cleared' : acknowledged ? 'Acknowledged' : 'Unacknowledged';
     const receipt = acknowledged
       ? `Acknowledged at ${acknowledged} UTC by ${alarm.acknowledged ? 'the previous shift' : 'you'}.`
@@ -74,7 +75,6 @@ function showDetail(alarm) {
       `<tr><th scope="row">${time}</th><td>${value === null ? 'Missing' : formatValue(value) + ' ms'}</td></tr>`,
     ).join('');
     document.querySelector('figcaption').textContent = `Missing at ${gaps.join(', ')} UTC.`;
-    byId('report').href = `../report/${alarm.minute}.html`;
   }
 }
 
@@ -115,7 +115,7 @@ function render() {
   const mode = simulation.value;
   const unavailable = mode === 'error' || mode === 'loading';
   byId('time').textContent = time + ' UTC';
-  byId('console').href = `../console/?minute=${minute}`;
+  window.dispatchEvent(new CustomEvent('signal:minute', { detail: minute }));
   byId('advance').textContent = frames[step + 1] ? 'Advance to ' + frames[step + 1].time : 'Reset replay';
   byId('advance').disabled = unavailable;
   byId('handover').disabled = unavailable;
@@ -140,7 +140,8 @@ function render() {
 ack.onclick = () => {
   const alarm = alarms().find(item => item.id === selected);
   if (!alarm || alarm.acknowledged || alarm.cleared || simulation.value !== 'normal') return;
-  acknowledgements.set(selected, frames[step].time);
+  acknowledge(selected, frames[step].time);
+  window.dispatchEvent(new Event('signal:links'));
   showQueue();
   byId(filter.value === 'Unacknowledged' ? 'queue' : 'subject').focus();
   announce(`${alarm.site} acknowledged. The alarm remains open. ${byId('count').textContent}.`);
@@ -148,7 +149,13 @@ ack.onclick = () => {
 
 byId('advance').onclick = () => {
   step = (step + 1) % frames.length;
-  if (!step) acknowledgements.clear();
+  if (!step) {
+    resetReceipts();
+    simulation.value = 'normal';
+    filter.value = 'All';
+    search.value = '';
+    selected = 'A-104';
+  }
   render();
   announce(`${frames[step].time} UTC. North 07. ${frames[step].summary}`);
 };
@@ -197,14 +204,8 @@ dialog.onclose = () => {
   byId('download').removeAttribute('href');
 };
 
-function setTheme(dark) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  byId('theme').textContent = dark ? 'Light mode' : 'Dark mode';
-}
-byId('theme').onclick = () => setTheme(document.documentElement.dataset.theme !== 'dark');
-setTheme(params.get('theme') === 'dark');
 simulation.value = params.get('state') || 'normal';
 if (!simulation.value) simulation.value = 'normal';
 render();
 byId('fallback').hidden = true;
-for (const id of ['app', 'theme', 'handover']) byId(id).hidden = false;
+for (const id of ['app', 'handover']) byId(id).hidden = false;

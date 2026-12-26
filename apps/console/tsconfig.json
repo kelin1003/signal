@@ -1,7 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "jsx": "react-jsx",
+    "allowJs": true, "jsx": "react-jsx",
     "types": ["vite/client"]
   },
   "include": ["src", "vite.config.ts"]
