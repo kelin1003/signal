@@ -40,7 +40,7 @@ export function bindTooltip(trigger: HTMLElement): OverlayControl {
     stop?.();
     stop = undefined;
     if (tip.matches(':popover-open')) tip.hidePopover();
-    tip.hidden = true;
+    if (!tip.hidden) tip.hidden = true;
     ownerDocument.removeEventListener('keydown', escape, true);
     if (hideCurrent === hide) hideCurrent = undefined;
   }
@@ -67,6 +67,7 @@ export function bindTooltip(trigger: HTMLElement): OverlayControl {
   }
   function deferHide() {
     clearTimeout(timer);
+    if (tip.hidden && !tip.matches(':popover-open')) return;
     timer = setTimeout(() => {
       if (!trigger.matches(':focus, :hover') && !tip.matches(':hover')) hide();
     }, closeDelay);

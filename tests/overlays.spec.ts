@@ -236,6 +236,43 @@ test('Escape goes to a dialog that opened while the pointer showed a tooltip', a
   await expect(page.locator('#open')).toBeFocused();
 });
 
+test('a dismissed tooltip does not emit a delayed hidden mutation after focus moves to a dialog', async ({ page }) => {
+  await mount(page, tooltip() + `<button type="button" id="open">Open</button>
+    <dialog class="sg-dialog" aria-labelledby="title"><h2 id="title" tabindex="-1">Site</h2></dialog>
+    <output id="log"></output>`);
+  await bind(page, 'bindTooltip');
+  await page.evaluate(() => {
+    const tip = document.querySelector<HTMLElement>('#tip')!;
+    const opener = document.querySelector<HTMLElement>('#open')!;
+    const dialog = document.querySelector('dialog')!;
+    const log = document.querySelector<HTMLElement>('#log')!;
+    opener.onclick = () => window.ui.openDialog(dialog, opener);
+    new MutationObserver(() => {
+      log.textContent = tip.hidden ? 'tooltip hidden' : 'tooltip visible';
+    }).observe(tip, { attributes: true, attributeFilter: ['hidden'] });
+    document.addEventListener('focusin', event => {
+      const target = event.target as HTMLElement;
+      if (target.id === 'title' || target.id === 'open') log.textContent = `focus #${target.id}`;
+    });
+  });
+  const trigger = page.locator('[aria-describedby="tip"]');
+  const opener = page.locator('#open');
+  const log = page.locator('#log');
+
+  await trigger.focus();
+  await expect(log).toHaveText('tooltip visible');
+  await page.keyboard.press('Escape');
+  await expect(log).toHaveText('tooltip hidden');
+  // Blurring the trigger after Escape must not schedule a late hide() callback.
+  await opener.focus();
+  await page.keyboard.press('Enter');
+  await expect(log).toHaveText('focus #title');
+  await page.keyboard.press('Escape');
+  await expect(log).toHaveText('focus #open');
+  await page.waitForTimeout(250);
+  await expect(log).toHaveText('focus #open');
+});
+
 test('a dialog returns the focus one time, and only when nothing else received it', async ({ page }) => {
   await mount(page, `<button type="button" id="first">Edit North 07</button><button type="button" id="second">Edit West 12</button>
     <input id="next" aria-label="Note"><dialog class="sg-dialog" aria-labelledby="title"><h2 id="title" tabindex="-1">Site</h2></dialog>`);
