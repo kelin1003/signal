@@ -9,6 +9,13 @@ updates:
       default-days: 7
       semver-major-days: 30
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint 8 does not support TypeScript 7 yet.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Keep @types/node aligned with the lowest supported Node release (engines.node >= 22.18).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       storybook:
         patterns: [storybook, '@storybook/*']
