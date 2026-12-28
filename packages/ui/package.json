@@ -2,13 +2,29 @@
   "name": "@signal/ui",
   "version": "0.1.0",
   "description": "Native controls, styles and accessible trends for operational interfaces",
+  "keywords": [
+    "design-system",
+    "network-operations",
+    "accessibility",
+    "web-components",
+    "css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kelin1003/signal.git",
+    "directory": "packages/ui"
+  },
   "type": "module",
   "files": [
     "dist",
-    "catalogue.json"
+    "catalogue.json",
+    "catalogue.schema.json",
+    "deprecations.json",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "./dist/trend.js",
+    "./dist/topology.js",
     "*.css"
   ],
   "customElements": "dist/custom-elements.json",
@@ -21,14 +37,39 @@
       "types": "./dist/trend.d.ts",
       "default": "./dist/trend.js"
     },
+    "./topology": {
+      "types": "./dist/topology.d.ts",
+      "default": "./dist/topology.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./css/*.css": "./dist/css/*.css",
     "./folio.css": "./dist/folio.css",
     "./colors.json": "./dist/colors.json",
-    "./styles.css": "./dist/styles.css",
+    "./tokens.json": "./dist/tokens.json",
     "./custom-elements.json": "./dist/custom-elements.json",
-    "./catalogue.json": "./catalogue.json"
+    "./vscode.html-custom-data.json": "./dist/vscode.html-custom-data.json",
+    "./vscode.css-custom-data.json": "./dist/vscode.css-custom-data.json",
+    "./catalogue.json": "./catalogue.json",
+    "./catalogue.schema.json": "./catalogue.schema.json",
+    "./deprecations.json": "./deprecations.json"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "restricted"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && node styles.mjs && cem analyze",
+    "build": "node ../../scripts/clean.mjs && tsc -p tsconfig.json && node styles.mjs && node editor.mjs && cem analyze",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   }
 }

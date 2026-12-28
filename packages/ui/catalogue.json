@@ -1,320 +1,3417 @@
 [
   {
     "name": "Action",
+    "aliases": [
+      "Button"
+    ],
+    "category": "Actions",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-button",
-    "markup": "<button class=\"sg-button\" type=\"button\">Reset</button>",
-    "variants": [
-      "primary",
-      "quiet"
-    ],
-    "guidance": "Use a button for an action or an anchor with href for navigation. Preserve the accessible name, including for icon-only buttons. Use native disabled to block actions.",
-    "story": "components-action--overview",
-    "failure": "components-action--failure",
+    "styles": "action",
     "description": "Trigger a command or take someone to another page.",
-    "anatomy": "A native button carries the action label. An optional leading icon reinforces the verb. Pending feedback stays outside the disabled control."
-  },
-  {
-    "name": "Filter",
-    "selector": ".sg-field",
-    "markup": "<label class=\"sg-field\">Search <input class=\"sg-input\" type=\"search\"></label>",
-    "guidance": "Label every input and select. Provide a clear action, result count and zero-results explanation. Keep focus in the input during filtering.",
-    "story": "components-filter--overview",
-    "failure": "components-filter--failure",
-    "description": "Narrow a set of sites and show how many remain.",
-    "anatomy": "Pair a labelled field with a result count, a clear action and a path out of zero results."
-  },
-  {
-    "name": "Status",
-    "selector": ".sg-status",
-    "markup": "<span class=\"sg-status\" data-tone=\"warning\">Warning</span>",
-    "tones": [
-      "neutral",
-      "warning",
-      "success",
-      "info",
-      "danger"
+    "anatomy": "A native button carries the action label. An optional leading icon reinforces the verb. Pending feedback stays outside the disabled control.",
+    "guidance": "Use a button for an action or an anchor with href for navigation. Preserve the accessible name, including for icon-only buttons. Use disabled for an action that is not available. For an action in progress, use aria-busy with aria-disabled, so that the button keeps the focus.",
+    "useWhen": [
+      "The operator acknowledges an alarm, exports a report or starts a replay.",
+      "A link must have the weight of an action. Put the class on an anchor with href."
     ],
-    "guidance": "Always supply explicit text. Use the neutral tone for unknown states. Keep announcements separate from repeated labels.",
-    "story": "components-status--overview",
-    "failure": "components-status--failure",
-    "description": "Pair a short state label with a shape and a tone.",
-    "anatomy": "A shape precedes a short state label. The tone controls both the shape and its surface."
-  },
-  {
-    "name": "Metric",
-    "selector": ".sg-metric",
-    "markup": "<dl class=\"sg-metric\"><dt>Last known latency</dt><dd>88 ms</dd><dd>10:05 UTC</dd></dl>",
-    "helpers": [
-      "formatValue"
+    "avoidWhen": [
+      {
+        "situation": "The control opens a list of commands.",
+        "instead": "Use Menu."
+      },
+      {
+        "situation": "The control changes a setting immediately, on or off.",
+        "instead": "Use Switch."
+      },
+      {
+        "situation": "Space is limited and each operator knows the icon.",
+        "instead": "Use Icon Button."
+      }
     ],
-    "guidance": "Supply a label, unit and timestamp. Preserve zero and distinguish missing from stale. Never append a unit to a missing value.",
-    "story": "components-metric--overview",
-    "failure": "components-metric--failure",
-    "description": "Present a measurement, its unit and its timestamp.",
-    "anatomy": "A definition term names the measurement. The first value includes the unit. The second records when it was measured."
-  },
-  {
-    "name": "Table",
-    "selector": ".sg-table",
-    "markup": "<table class=\"sg-table\"><caption>Latency</caption><thead><tr><th scope=\"col\" aria-sort=\"ascending\"><button type=\"button\">Time</button></th></tr></thead><tbody><tr><td>10:05 UTC</td></tr></tbody></table>",
-    "helpers": [
-      "sortRows"
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the button. A disabled button is not in the order."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Starts the action. An anchor opens its destination."
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Starts the action. It does nothing on an anchor."
+      }
     ],
-    "guidance": "Bind sorting to header buttons. Use aria-sort only on the sorted header. Sort raw values, keep missing values last and preserve focus.",
-    "story": "components-table--overview",
-    "failure": "components-table--failure",
-    "description": "Compare sites and sort their readings without losing context.",
-    "anatomy": "A caption names the dataset. Column headers hold sort controls. A row header identifies each record."
-  },
-  {
-    "name": "Trend",
-    "selector": "sg-trend",
-    "markup": "<sg-trend></sg-trend>",
-    "register": "@signal/ui/trend",
-    "property": "model",
-    "guidance": "Assign the TrendModel property after registration. Provide a visible caption and accessible HTML readings table outside this element. Supply ordered unique samples with explicit nulls for gaps. Use a replacement model for updates.",
-    "story": "components-trend--overview",
-    "failure": "components-trend--failure",
-    "description": "Inspect one series against a threshold, including gaps.",
-    "anatomy": "A legend identifies the series and threshold. The plot breaks at missing samples. Reading controls, a caption and a table provide the same evidence without pointer input."
-  },
-  {
-    "name": "Dialog",
-    "selector": ".sg-dialog",
-    "markup": "<dialog class=\"sg-dialog\" aria-labelledby=\"title\"><h2 id=\"title\" tabindex=\"-1\">Details</h2><form method=\"dialog\"><button class=\"sg-button\">Close</button></form></dialog>",
-    "helpers": [
-      "openDialog"
+    "attributes": [
+      {
+        "name": "data-variant",
+        "values": [
+          "primary",
+          "quiet",
+          "danger"
+        ],
+        "default": "A bordered button",
+        "description": "The emphasis of the action. Use one primary action in a group. Use danger for an action that removes data or stops a service."
+      },
+      {
+        "name": "data-size",
+        "values": [
+          "small"
+        ],
+        "default": "The control height of the density",
+        "description": "A smaller target for a dense toolbar or a table row."
+      },
+      {
+        "name": "aria-busy",
+        "values": [
+          "true"
+        ],
+        "description": "Shows that the action is in progress. Also set aria-disabled=\"true\" and ignore more clicks. The attribute disabled would remove the focus from the button."
+      },
+      {
+        "name": "aria-disabled",
+        "values": [
+          "true"
+        ],
+        "description": "Looks like a disabled button, but stays in the keyboard order. Your code must ignore the click."
+      },
+      {
+        "name": "disabled",
+        "description": "Stops the action and removes the button from the keyboard order. Give the reason in visible text near the button."
+      }
     ],
-    "guidance": "Supply a unique heading ID, accessible name and close button. Use openDialog with the opener and an optional focusable fallback if the opener disappears.",
-    "story": "components-dialog--overview",
-    "failure": "components-dialog--failure",
-    "description": "Inspect details without leaving the current task.",
-    "anatomy": "A trigger opens a named modal. A focusable heading introduces the content. A visible close action ends the interaction."
-  },
-  {
-    "name": "Notice",
-    "selector": ".sg-notice",
-    "markup": "<p class=\"sg-notice\" data-tone=\"warning\">Feed unavailable. Check the connection.</p>",
-    "tones": [
-      "neutral",
-      "warning",
-      "success",
-      "info",
-      "danger"
-    ],
-    "guidance": "Explain what changed and what the reader can do. Announce meaningful transitions once using one application-level live region.",
-    "story": "components-notice--overview",
-    "failure": "components-notice--failure",
-    "description": "Explain a change in service and what to do next.",
-    "anatomy": "A leading edge marks the tone. A concise summary describes the change and supporting copy explains what to do next."
+    "parts": [],
+    "markup": "<button class=\"sg-button\" type=\"button\">Reset</button>",
+    "react": "Button",
+    "story": "components-action--overview",
+    "failure": "components-action--failure"
   },
   {
     "name": "Icon Button",
+    "category": "Actions",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-icon-button",
-    "markup": "<button class=\"sg-button sg-icon-button\" type=\"button\" aria-label=\"Refresh readings\">\n  <svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n    <path d=\"M20 11a8 8 0 1 0-2 7M20 4v7h-7\"/>\n  </svg>\n</button>",
-    "guidance": "Give the button a specific accessible name and hide its decorative icon. Keep less familiar actions visibly labelled.",
-    "story": "components-icon-button--overview",
-    "failure": "components-icon-button--failure",
+    "styles": "action",
     "description": "Offer a familiar action where space is limited.",
-    "anatomy": "A square button surrounds a single decorative icon. An accessible label supplies the action verb."
+    "anatomy": "A square button surrounds a single decorative icon. An accessible label supplies the action verb.",
+    "guidance": "Give the button a specific accessible name and hide its decorative icon. Keep less familiar actions visibly labelled.",
+    "useWhen": [
+      "A toolbar above a chart or a table has a frequent action, such as refresh or close.",
+      "The same action occurs in many rows and the text would hide the data."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The icon has no meaning that each operator knows, such as acknowledge or suppress.",
+        "instead": "Use Action with visible text."
+      },
+      {
+        "situation": "The icon only shows a state.",
+        "instead": "Use Status."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the button. A disabled button is not in the order."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Starts the action."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-label",
+        "description": "The accessible name. It is necessary because an icon has no text. Start with a verb."
+      },
+      {
+        "name": "data-variant",
+        "values": [
+          "primary",
+          "quiet",
+          "danger"
+        ],
+        "default": "A bordered button",
+        "description": "The emphasis of the action. Use one primary action in a group. Use danger for an action that removes data or stops a service."
+      },
+      {
+        "name": "data-size",
+        "values": [
+          "small"
+        ],
+        "default": "The control height of the density",
+        "description": "A smaller target for a dense toolbar or a table row."
+      },
+      {
+        "name": "aria-busy",
+        "values": [
+          "true"
+        ],
+        "description": "Shows that the action is in progress. Also set aria-disabled=\"true\" and ignore more clicks. The attribute disabled would remove the focus from the button."
+      },
+      {
+        "name": "aria-disabled",
+        "values": [
+          "true"
+        ],
+        "description": "Looks like a disabled button, but stays in the keyboard order. Your code must ignore the click."
+      },
+      {
+        "name": "disabled",
+        "description": "Stops the action and removes the button from the keyboard order. Give the reason in visible text near the button."
+      }
+    ],
+    "parts": [],
+    "markup": "<button class=\"sg-button sg-icon-button\" type=\"button\" aria-label=\"Refresh readings\">\n  <svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n    <path d=\"M20 11a8 8 0 1 0-2 7M20 4v7h-7\"/>\n  </svg>\n</button>",
+    "react": "IconButton",
+    "story": "components-icon-button--overview",
+    "failure": "components-icon-button--failure"
   },
   {
     "name": "Button Group",
+    "aliases": [
+      "Segmented Control",
+      "Toggle Group"
+    ],
+    "category": "Actions",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-button-group",
-    "markup": "<div class=\"sg-button-group\" role=\"group\" aria-label=\"Chart overlays\">\n  <button class=\"sg-button\" type=\"button\" aria-pressed=\"true\">Threshold</button>\n  <button class=\"sg-button\" type=\"button\" aria-pressed=\"false\">Events</button>\n</div>",
-    "guidance": "Name the group and keep labels stable when toggling aria-pressed. Use radio buttons when only one value is permitted.",
-    "story": "components-button-group--overview",
-    "failure": "components-button-group--failure",
+    "styles": "action",
     "description": "Keep related commands together.",
-    "anatomy": "A named group contains related buttons. Each toggle exposes its own pressed state."
+    "anatomy": "A named group contains related buttons. Each toggle exposes its own pressed state.",
+    "guidance": "Name the group and keep labels stable when toggling aria-pressed. Use radio buttons when only one value is permitted.",
+    "useWhen": [
+      "The operator turns layers of a chart on and off, such as the threshold and the events.",
+      "Two or three views of the same data share a toolbar. Use the segmented layout."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The choice is a value in a form that the operator submits.",
+        "instead": "Use Radio."
+      },
+      {
+        "situation": "Each choice shows a different panel of content.",
+        "instead": "Use Tabs."
+      },
+      {
+        "situation": "There are more than four choices, or the labels are long.",
+        "instead": "Use Select."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the next button. Each button is a stop."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Starts the action, or changes aria-pressed of a toggle button."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "data-layout",
+        "values": [
+          "segmented"
+        ],
+        "default": "Separate buttons",
+        "description": "Joins the buttons of a choice between views."
+      },
+      {
+        "name": "aria-label",
+        "description": "The accessible name. It is necessary because the group has no visible heading."
+      },
+      {
+        "name": "aria-pressed",
+        "on": "Each toggle button",
+        "values": [
+          "true",
+          "false"
+        ],
+        "description": "The state of a toggle button. Your code changes it. Keep the label the same in both states."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-button-group .sg-button[aria-pressed=\"true\"]",
+        "description": "A selected toggle. It has a fill and an underline, so the state does not depend on color."
+      }
+    ],
+    "markup": "<div class=\"sg-button-group\" role=\"group\" aria-label=\"Chart overlays\">\n  <button class=\"sg-button\" type=\"button\" aria-pressed=\"true\">Threshold</button>\n  <button class=\"sg-button\" type=\"button\" aria-pressed=\"false\">Events</button>\n</div>",
+    "script": "for (const button of document.querySelectorAll('.sg-button-group button')) {\n  button.addEventListener('click', () => {\n    button.ariaPressed = String(button.ariaPressed !== 'true');\n  });\n}",
+    "react": "ButtonGroup",
+    "story": "components-button-group--overview",
+    "failure": "components-button-group--failure"
   },
   {
     "name": "Text Input",
+    "aliases": [
+      "Text Field"
+    ],
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-text-input",
-    "markup": "<label class=\"sg-field\">Report name\n  <input class=\"sg-input sg-text-input\" name=\"report\" required aria-describedby=\"report-help\" maxlength=\"40\">\n  <small id=\"report-help\">Use up to 40 characters.</small>\n</label>",
-    "guidance": "Use a visible label. Associate instructions and errors with aria-describedby. Mark an invalid field only after validation.",
-    "story": "components-text-input--overview",
-    "failure": "components-text-input--failure",
+    "styles": "field",
     "description": "Collect a short value with a persistent label.",
-    "anatomy": "A visible label precedes a single-line input. Connect instructions or validation text through a unique description ID."
+    "anatomy": "A visible label precedes a single-line input. Connect instructions or validation text through a unique description ID.",
+    "guidance": "Use a visible label. Put the help next to the label and not in it, because a screen reader would read the help as a part of the name. Associate instructions and errors with aria-describedby. Mark an invalid field only after validation.",
+    "useWhen": [
+      "The operator types a short free value, such as a report name or a ticket number.",
+      "The value has a format that you can check, such as an address. Use the correct type and inputmode."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The value is one of a known list.",
+        "instead": "Use Select for a short list or Combobox for a long list."
+      },
+      {
+        "situation": "The operator writes more than one line, such as a handover note.",
+        "instead": "Use Textarea."
+      },
+      {
+        "situation": "The text only narrows the records on the screen.",
+        "instead": "Use Filter."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the field."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Submits the form that contains the field."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-invalid",
+        "values": [
+          "true"
+        ],
+        "description": "Marks a value that the operator must correct. Set it after validation, and give the reason in the help text."
+      },
+      {
+        "name": "aria-describedby",
+        "description": "The id of the help or error text. A screen reader reads the text after the label."
+      },
+      {
+        "name": "required",
+        "description": "The form does not submit without a value. Also say it in the label or the help text."
+      },
+      {
+        "name": "disabled",
+        "description": "The field takes no value and no focus. Use readonly for a value that the operator must copy."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-input",
+        "description": "The control. Each text field, select and text area has this class."
+      },
+      {
+        "selector": ".sg-field small",
+        "description": "Help text. It becomes the error text when the field is invalid."
+      }
+    ],
+    "markup": "<div class=\"sg-field\">\n  <label for=\"report\">Report name</label>\n  <input class=\"sg-input sg-text-input\" id=\"report\" name=\"report\" required aria-describedby=\"report-help\" maxlength=\"40\">\n  <small id=\"report-help\">Use up to 40 characters.</small>\n</div>",
+    "react": "TextField",
+    "story": "components-text-input--overview",
+    "failure": "components-text-input--failure"
+  },
+  {
+    "name": "Text Area",
+    "aliases": [
+      "Textarea",
+      "Comment Field"
+    ],
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.2.0",
+    "selector": ".sg-text-area",
+    "styles": "field",
+    "description": "Collect a note of more than one line.",
+    "anatomy": "A visible label precedes a control that the operator can make taller. Help text gives the limit and the reader of the note.",
+    "guidance": "Use a visible label and say who reads the text. Keep the text when a request fails, because an operator cannot write a shift note again.",
+    "useWhen": [
+      "An operator writes a handover note, a reason for an acknowledgement or a comment on an incident."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The value is a name, an address or a number",
+        "instead": "Text Input"
+      },
+      {
+        "situation": "The reasons are known before",
+        "instead": "Radio or Select"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves to the field and to the next control. Tab does not write a tab character."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Starts a new line. It does not submit the form."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-invalid",
+        "on": "The control",
+        "values": [
+          "true"
+        ],
+        "description": "Marks a value that the operator must correct. Add the reason in the help text."
+      }
+    ],
+    "parts": [],
+    "markup": "<div class=\"sg-field\">\n  <label for=\"note\">Handover note</label>\n  <textarea class=\"sg-input sg-text-area\" id=\"note\" name=\"note\" rows=\"4\" maxlength=\"500\" aria-describedby=\"note-help\"></textarea>\n  <small id=\"note-help\">The next shift reads this note. Use up to 500 characters.</small>\n</div>",
+    "react": "TextArea",
+    "story": "components-text-area--overview",
+    "failure": "components-text-area--failure"
   },
   {
     "name": "Select",
+    "aliases": [
+      "Dropdown"
+    ],
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-select",
-    "markup": "<label class=\"sg-field\">Region\n  <select class=\"sg-input sg-select\" name=\"region\" required>\n    <option value=\"\">Choose region</option>\n    <option>North</option><option>West</option>\n  </select>\n</label>",
-    "guidance": "Keep native options and a visible label. Provide an empty option when there is no safe default.",
-    "story": "components-select--overview",
-    "failure": "components-select--failure",
+    "styles": "field",
     "description": "Choose one option from a short, known list.",
-    "anatomy": "A visible label describes a native select. Each option has a meaningful label and a stable value."
+    "anatomy": "A visible label describes a native select. Each option has a meaningful label and a stable value.",
+    "guidance": "Keep native options and a visible label. Provide an empty option when there is no safe default. To change its color, set background-color, because the arrow is a background image.",
+    "useWhen": [
+      "The operator selects one region, severity or time zone from a list of about 4 to 15 options.",
+      "The form must also work without scripts or on a phone."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The list is long, or the operator knows the name of the site.",
+        "instead": "Use Combobox."
+      },
+      {
+        "situation": "There are two or three options and space is available.",
+        "instead": "Use Radio."
+      },
+      {
+        "situation": "The options are commands.",
+        "instead": "Use Menu."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the field."
+      },
+      {
+        "keys": [
+          "Space",
+          "ArrowDown"
+        ],
+        "action": "Opens the list or selects the next option. The browser and the system decide which."
+      },
+      {
+        "keys": [
+          "A character key"
+        ],
+        "action": "Selects the next option that starts with the character."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the open list and keeps the value."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-invalid",
+        "values": [
+          "true"
+        ],
+        "description": "Marks a value that the operator must correct. Set it after validation, and give the reason in the help text."
+      },
+      {
+        "name": "aria-describedby",
+        "description": "The id of the help or error text."
+      },
+      {
+        "name": "required",
+        "description": "The form does not submit while the empty option is selected."
+      },
+      {
+        "name": "disabled",
+        "description": "The field takes no value and no focus. Give the reason in visible text."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-field small",
+        "description": "Help or error text after the control."
+      }
+    ],
+    "markup": "<label class=\"sg-field\">Region\n  <select class=\"sg-input sg-select\" name=\"region\" required>\n    <option value=\"\">Choose region</option>\n    <option>North</option><option>West</option>\n  </select>\n</label>",
+    "react": "SelectField",
+    "story": "components-select--overview",
+    "failure": "components-select--failure"
+  },
+  {
+    "name": "Combobox",
+    "aliases": [
+      "Autocomplete",
+      "Typeahead",
+      "Searchable select"
+    ],
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.2.0",
+    "selector": ".sg-combobox",
+    "styles": "combobox",
+    "needs": [
+      "content",
+      "field"
+    ],
+    "description": "Find and select one option in a long list.",
+    "anatomy": "A label names a text field. The field opens a list of options. A status element announces the list and shows an error. A hidden input carries the value to a form.",
+    "guidance": "Call bindCombobox with the options. Also load the field styles. Text is a value only when the operator selects an option or types its complete label. Other text stays in the field with an error, and a form cannot submit it. Use the detail to distinguish options with similar labels. For a search on a server, supply onQuery and pass its signal to the request, so that an older answer cannot replace a newer one. Report a failed search with status error, and add a button for a new attempt.",
+    "useWhen": [
+      "The operator selects one item from more than about 15, for example a site or a device.",
+      "The options come from a search on a server."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The list is short and known.",
+        "instead": "Select"
+      },
+      {
+        "situation": "The operator can enter any text.",
+        "instead": "Text Input"
+      },
+      {
+        "situation": "The text searches the content of the page.",
+        "instead": "Search"
+      },
+      {
+        "situation": "The options are commands.",
+        "instead": "Menu"
+      },
+      {
+        "situation": "The page must work without script.",
+        "instead": "Select"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Text"
+        ],
+        "action": "Opens the list and shows the options that contain each word."
+      },
+      {
+        "keys": [
+          "ArrowDown",
+          "ArrowUp"
+        ],
+        "action": "Opens the list, or moves to the next or previous option."
+      },
+      {
+        "keys": [
+          "Alt+ArrowDown"
+        ],
+        "action": "Opens the list and does not move to an option."
+      },
+      {
+        "keys": [
+          "Alt+ArrowUp"
+        ],
+        "action": "Closes the list."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves the cursor to the start or the end of the text."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Selects the active option. The form is not submitted while the list is open."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the list. A second press clears the field."
+      },
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Closes the list, does not select the active option, and continues."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-controls",
+        "on": "The text field",
+        "description": "The ID of the list."
+      },
+      {
+        "name": "aria-invalid",
+        "on": "The text field",
+        "values": [
+          "true"
+        ],
+        "description": "The helper sets it for text that is not a value. You can also set it for an error that your form finds, and the helper keeps it."
+      },
+      {
+        "name": "aria-describedby",
+        "on": "The text field",
+        "description": "The id of your help or error text. The helper adds the id of its own error."
+      },
+      {
+        "name": "disabled",
+        "on": "The text field",
+        "description": "Blocks the field and its list."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-listbox",
+        "description": "The list of options. The helper writes its content."
+      },
+      {
+        "selector": ".sg-listbox mark",
+        "description": "The part of an option that matches the text."
+      },
+      {
+        "selector": ".sg-combobox [role=\"status\"]",
+        "description": "The announcements for a screen reader, and the visible error."
+      }
+    ],
+    "markup": "<div class=\"sg-combobox sg-field\">\n  <label for=\"site\">Site</label>\n  <input class=\"sg-input\" id=\"site\" role=\"combobox\" aria-controls=\"site-list\" aria-expanded=\"false\" aria-autocomplete=\"list\" autocomplete=\"off\">\n  <ul class=\"sg-listbox\" id=\"site-list\" role=\"listbox\" aria-label=\"Sites\" popover=\"manual\"></ul>\n  <input type=\"hidden\" name=\"site\">\n  <span class=\"sg-visually-hidden\" role=\"status\"></span>\n</div>",
+    "script": "import { bindCombobox } from '@signal/ui';\n\nconst sites = bindCombobox(document.querySelector('.sg-combobox'), {\n  options: [\n    { value: 'north-07', label: 'North 07', detail: 'Oslo · 192.0.2.25' },\n    { value: 'west-12', label: 'West 12', detail: 'Málaga · 192.0.2.61' },\n  ],\n  onChange: site => console.log(site?.value ?? 'No site'),\n});\n// Call sites.update({ options }) when the list changes.",
+    "helpers": [
+      "bindCombobox"
+    ],
+    "react": "Combobox",
+    "knownProblems": [
+      "The list shows at most 100 options. A last row gives the total and asks for more text.",
+      "Without script the field has no list and submits no value.",
+      "The field supports one selection only."
+    ],
+    "story": "components-combobox--overview",
+    "failure": "components-combobox--failure"
   },
   {
     "name": "Checkbox",
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-checkbox",
-    "markup": "<label class=\"sg-checkbox\"><input type=\"checkbox\" name=\"history\"> Include incident history</label>",
-    "guidance": "Use native checked and disabled states. Wrap related choices in a fieldset with a legend.",
-    "story": "components-checkbox--overview",
-    "failure": "components-checkbox--failure",
+    "styles": "choice",
     "description": "Include or exclude an independent option.",
-    "anatomy": "The checkbox and its label form one target. A checked state changes independently of adjacent choices."
+    "anatomy": "The checkbox and its label form one target. A checked state changes independently of adjacent choices. Help or an error is below the label.",
+    "guidance": "Use native checked and disabled states. Put related choices in a fieldset with the class sg-choice and a legend. For help or an error, put the label and a small element in a div with the class sg-choice, and give the input the id of the small element in aria-describedby.",
+    "useWhen": [
+      "The operator adds an optional part to an export, such as the incident history.",
+      "The operator selects several independent items before one action."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The change applies immediately, without a submit action.",
+        "instead": "Use Switch."
+      },
+      {
+        "situation": "Only one of the options is possible.",
+        "instead": "Use Radio."
+      },
+      {
+        "situation": "The operator selects rows of a table.",
+        "instead": "Use Table with row selection."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the checkbox."
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Selects or clears the option."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "checked",
+        "on": "The input",
+        "description": "The option is selected when the page loads."
+      },
+      {
+        "name": "disabled",
+        "on": "The input",
+        "description": "The operator cannot change the option. Give the reason in visible text."
+      },
+      {
+        "name": "required",
+        "on": "The input",
+        "description": "The form does not submit while the option is clear. Use it for a statement that the operator must confirm."
+      },
+      {
+        "name": "aria-describedby",
+        "on": "The input",
+        "description": "The id of the help or error text. A screen reader reads the text after the label."
+      },
+      {
+        "name": "aria-invalid",
+        "on": "The input",
+        "values": [
+          "true"
+        ],
+        "description": "Marks an option that the operator must correct. Set it after validation, and give the reason in the small element."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-choice",
+        "description": "A div with one choice and its text, or a fieldset with related choices. It marks the error."
+      },
+      {
+        "selector": ".sg-choice > small",
+        "description": "Help text. It becomes the error text when the control is invalid."
+      }
+    ],
+    "markup": "<label class=\"sg-checkbox\"><input type=\"checkbox\" name=\"history\"> Include incident history</label>",
+    "react": "Checkbox",
+    "story": "components-checkbox--overview",
+    "failure": "components-checkbox--failure"
   },
   {
     "name": "Radio",
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-radio",
-    "markup": "<fieldset>\n  <legend>Report interval</legend>\n  <label class=\"sg-radio\"><input name=\"interval\" type=\"radio\" value=\"hour\" checked> Last hour</label>\n  <label class=\"sg-radio\"><input name=\"interval\" type=\"radio\" value=\"shift\"> Full shift</label>\n</fieldset>",
-    "guidance": "Use the same name for a set, associate each input with its label and name the set with a legend.",
-    "story": "components-radio--overview",
-    "failure": "components-radio--failure",
+    "styles": "choice",
     "description": "Choose exactly one of several visible options.",
-    "anatomy": "A fieldset groups inputs with a shared name. The legend states the question and each label names an answer."
+    "anatomy": "A fieldset groups inputs with a shared name. The legend states the question and each label names an answer. Help or an error is below the options.",
+    "guidance": "Use the same name for a set, associate each input with its label and name the set with a legend. Give the fieldset the class sg-choice and role=radiogroup, because a fieldset without this role does not accept aria-invalid. Put help or an error in a small element after the options.",
+    "useWhen": [
+      "The operator selects one of two to four options, and must see all of them, such as the period of a report.",
+      "The difference between the options needs an explanation."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "There are more than about five options.",
+        "instead": "Use Select or Combobox."
+      },
+      {
+        "situation": "The options are independent.",
+        "instead": "Use Checkbox."
+      },
+      {
+        "situation": "The choice changes the view immediately.",
+        "instead": "Use Button Group with the segmented layout."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the selected option, or to the first option. The group is one stop."
+      },
+      {
+        "keys": [
+          "ArrowDown",
+          "ArrowRight"
+        ],
+        "action": "Moves focus to the next option and selects it."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowLeft"
+        ],
+        "action": "Moves focus to the previous option and selects it."
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Selects the option that has focus."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "role",
+        "on": "The fieldset",
+        "values": [
+          "radiogroup"
+        ],
+        "description": "Announces a set with one answer, and makes aria-invalid correct on the fieldset."
+      },
+      {
+        "name": "name",
+        "on": "Each input",
+        "description": "The same name connects the options. Without it, the operator can select more than one."
+      },
+      {
+        "name": "checked",
+        "on": "The input",
+        "description": "The option is selected when the page loads."
+      },
+      {
+        "name": "disabled",
+        "on": "The input",
+        "description": "The operator cannot change the option. Give the reason in visible text."
+      },
+      {
+        "name": "required",
+        "on": "Each input",
+        "description": "The form does not submit without an answer. Also say it in the legend or the help text."
+      },
+      {
+        "name": "aria-describedby",
+        "on": "The fieldset",
+        "description": "The id of the help or error text. A screen reader reads the text after the legend."
+      },
+      {
+        "name": "aria-invalid",
+        "on": "The fieldset",
+        "values": [
+          "true"
+        ],
+        "description": "Marks a question that the operator must answer. Set it after validation, and give the reason in the small element."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-choice",
+        "description": "The fieldset with the options and their text. It marks the error."
+      },
+      {
+        "selector": ".sg-choice > legend",
+        "description": "The question that the options answer."
+      },
+      {
+        "selector": ".sg-choice > small",
+        "description": "Help text. It becomes the error text when the set is invalid."
+      }
+    ],
+    "markup": "<fieldset class=\"sg-choice\" role=\"radiogroup\">\n  <legend>Report interval</legend>\n  <label class=\"sg-radio\"><input name=\"interval\" type=\"radio\" value=\"hour\" checked> Last hour</label>\n  <label class=\"sg-radio\"><input name=\"interval\" type=\"radio\" value=\"shift\"> Full shift</label>\n</fieldset>",
+    "react": "RadioGroup",
+    "story": "components-radio--overview",
+    "failure": "components-radio--failure"
   },
   {
     "name": "Switch",
+    "aliases": [
+      "Toggle"
+    ],
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-switch",
-    "markup": "<label class=\"sg-switch\"><input type=\"checkbox\" role=\"switch\" name=\"dense\"> Compact readings</label>",
-    "guidance": "Use a checkbox with role=switch and keep its visible name constant. Use a checkbox for changes awaiting form submission.",
-    "story": "components-switch--overview",
-    "failure": "components-switch--failure",
+    "styles": "choice",
     "description": "Apply an on or off preference immediately.",
-    "anatomy": "A labelled checkbox exposes a switch role. The thumb position mirrors the checked state."
+    "anatomy": "A labelled checkbox exposes a switch role. The thumb position mirrors the checked state. Help or an error is below the label.",
+    "guidance": "Use a checkbox with role=switch and keep its visible name constant. Use a checkbox for changes awaiting form submission. When a change is not saved, return the switch to its last state and say so in an error. For help or an error, put the label and a small element in a div with the class sg-choice.",
+    "useWhen": [
+      "A display preference applies immediately, such as compact readings or automatic updates.",
+      "The setting has only two states, on and off, and the label is true for on."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The value waits for a submit action.",
+        "instead": "Use Checkbox."
+      },
+      {
+        "situation": "The two states have different names, such as Light and Dark.",
+        "instead": "Use Button Group with the segmented layout."
+      },
+      {
+        "situation": "The change stops a service or an alarm for other people.",
+        "instead": "Use Action and ask for confirmation in a Dialog."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the switch."
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Changes between on and off."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "role",
+        "on": "The checkbox",
+        "values": [
+          "switch"
+        ],
+        "description": "Announces on and off and not checked and unchecked."
+      },
+      {
+        "name": "checked",
+        "on": "The input",
+        "description": "The option is selected when the page loads."
+      },
+      {
+        "name": "disabled",
+        "on": "The input",
+        "description": "The operator cannot change the setting. Give the reason in visible text."
+      },
+      {
+        "name": "aria-describedby",
+        "on": "The input",
+        "description": "The id of the help or error text. A screen reader reads the text after the label."
+      },
+      {
+        "name": "aria-invalid",
+        "on": "The input",
+        "values": [
+          "true"
+        ],
+        "description": "Marks a setting that was not saved. Give the reason in the small element."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-choice",
+        "description": "A div with the switch and its text. It marks the error."
+      },
+      {
+        "selector": ".sg-choice > small",
+        "description": "Help text. It becomes the error text when the switch is invalid."
+      }
+    ],
+    "markup": "<label class=\"sg-switch\"><input type=\"checkbox\" role=\"switch\" name=\"dense\"> Compact readings</label>",
+    "react": "Switch",
+    "story": "components-switch--overview",
+    "failure": "components-switch--failure"
   },
   {
     "name": "Search",
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-search",
-    "markup": "<form class=\"sg-search\" role=\"search\" aria-label=\"Site directory\">\n  <label class=\"sg-field\">Site name<input class=\"sg-input\" type=\"search\" name=\"q\"></label>\n  <button class=\"sg-button\" type=\"submit\">Search</button>\n  <button class=\"sg-button\" type=\"reset\">Clear</button>\n</form>",
-    "guidance": "Name the search landmark and input. Provide a clear action and announce the number of results after submission.",
-    "story": "components-search--overview",
-    "failure": "components-search--failure",
+    "styles": "field",
+    "needs": [
+      "action"
+    ],
     "description": "Find records by entering and submitting a query.",
-    "anatomy": "A search landmark contains the labelled field and submit action. A result message follows the form."
+    "anatomy": "A search landmark contains the labelled field and submit action. A result message follows the form.",
+    "guidance": "Name the search landmark and input. Provide a clear action and announce the number of results after submission.",
+    "useWhen": [
+      "A query goes to a server and returns a list of sites, alarms or records.",
+      "The operator submits the query, reads the result count and then changes the query."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The records are already on the screen and each character can narrow them.",
+        "instead": "Use Filter."
+      },
+      {
+        "situation": "The operator selects one known site for a form.",
+        "instead": "Use Combobox."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the field, then to Search and Clear."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Submits the query from the field."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Clears the field in some browsers. Do not depend on it. Supply the Clear button."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-label",
+        "description": "The accessible name. It names the landmark. It is necessary when a page has more than one search."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-search .sg-field",
+        "description": "The labelled field. It takes the space that the buttons leave."
+      }
+    ],
+    "markup": "<form class=\"sg-search\" role=\"search\" aria-label=\"Site directory\">\n  <label class=\"sg-field\">Site name<input class=\"sg-input\" type=\"search\" name=\"q\"></label>\n  <button class=\"sg-button\" type=\"submit\">Search</button>\n  <button class=\"sg-button\" type=\"reset\">Clear</button>\n</form>",
+    "react": "SearchField",
+    "story": "components-search--overview",
+    "failure": "components-search--failure"
+  },
+  {
+    "name": "Time Range",
+    "aliases": [
+      "Date Range Picker",
+      "Time Picker"
+    ],
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.2.0",
+    "selector": ".sg-time-range",
+    "styles": "time-range",
+    "needs": [
+      "action",
+      "field"
+    ],
+    "description": "Select the period of the evidence, in UTC.",
+    "anatomy": "A fieldset names the control and the time zone. Preset buttons select a period that ends at the newest evidence. Two fields and an apply button select an exact period. One message explains a problem that the control finds. Help or an error of your form can follow it.",
+    "guidance": "Supply the time of the newest evidence as nowMs, not the clock of the computer. A preset applies immediately and moves with the evidence. Typed values apply with the button or Enter, and only when they are valid. In a form, give each field a name. The form sends the times that the fields show, and a range with a problem blocks the submit action. Write UTC in the legend and next to each time in the results. The control uses the native date and time field, because it supplies the keyboard, the picker of the device and the names of its parts for a screen reader. The browser selects the format of this field from its own language, not from the language of the page.",
+    "useWhen": [
+      "The operator changes the period of a trend, a table or a log.",
+      "The operator needs an exact start and end for an investigation."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The operator needs one moment, such as the start of maintenance.",
+        "instead": "Use one Text Input with type=\"datetime-local\"."
+      },
+      {
+        "situation": "The data source has only some fixed periods.",
+        "instead": "Use a segmented Button Group."
+      },
+      {
+        "situation": "The operator schedules work in local time.",
+        "instead": "Use fields that name the local time zone. This control reads all values as UTC."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves through the presets, the parts of each field and the apply button."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Apply the preset or the typed range when a button has focus."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Applies the typed range when a field has focus."
+      },
+      {
+        "keys": [
+          "Arrow up",
+          "Arrow down"
+        ],
+        "action": "Change one part of the date or time. The browser supplies this behavior."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "data-minutes",
+        "on": "A preset button",
+        "description": "The length of the period in minutes. After you add or remove a button, call update."
+      },
+      {
+        "name": "data-apply",
+        "on": "The apply button",
+        "description": "The button applies the typed range."
+      },
+      {
+        "name": "aria-pressed",
+        "on": "A preset button",
+        "values": [
+          "true",
+          "false"
+        ],
+        "default": "false",
+        "description": "Shows the active preset. In the initial markup, true selects the first range when the settings have no value."
+      },
+      {
+        "name": "name",
+        "on": "Each field",
+        "description": "The name of the time in the form data. The form sends whole minutes in UTC without a time zone, such as 2026-01-15T09:05. Two ranges in one form need different names."
+      },
+      {
+        "name": "value",
+        "on": "Each field",
+        "description": "The first time, such as 2026-01-15T09:05. The helper reads it when the settings have no value and no preset is active."
+      },
+      {
+        "name": "required",
+        "on": "Each field",
+        "description": "The form does not submit without a start and an end. The helper follows a change of this attribute after your script. Call update({}) first when the same script submits the form."
+      },
+      {
+        "name": "aria-describedby",
+        "on": "The fieldset, or each field",
+        "description": "The id of your text: on the fieldset for help, and on the two fields for an error. The helper adds the id of its own message to a field."
+      },
+      {
+        "name": "aria-invalid",
+        "on": "Each field",
+        "values": [
+          "true"
+        ],
+        "description": "The helper sets it for a range that a query cannot use. Set it on the two fields for an error that your form finds, and the helper keeps it. The fieldset cannot have it, because a group is not valid or invalid."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-time-range-problem",
+        "description": "The message with the cause and the correction. Give it role=\"alert\" and keep it in the page when it is empty."
+      },
+      {
+        "selector": ".sg-time-range > small",
+        "description": "Help text. It becomes the error text when your form sets aria-invalid on the fields."
+      }
+    ],
+    "markup": "<fieldset class=\"sg-time-range\">\n  <legend>Time range (UTC)</legend>\n  <div class=\"sg-button-group\" data-layout=\"segmented\">\n    <button type=\"button\" class=\"sg-button\" data-minutes=\"15\">15 min</button>\n    <button type=\"button\" class=\"sg-button\" data-minutes=\"60\" aria-pressed=\"true\">1 hour</button>\n    <button type=\"button\" class=\"sg-button\" data-minutes=\"1440\">24 hours</button>\n  </div>\n  <label class=\"sg-field\">Start <input type=\"datetime-local\" step=\"60\"></label>\n  <label class=\"sg-field\">End <input type=\"datetime-local\" step=\"60\"></label>\n  <button type=\"button\" class=\"sg-button\" data-apply>Apply</button>\n  <p class=\"sg-time-range-problem\" role=\"alert\"></p>\n</fieldset>",
+    "script": "import { bindTimeRange, toUtcInput } from '@signal/ui';\n\nconst range = bindTimeRange(document.querySelector('.sg-time-range'), {\n  nowMs: Date.UTC(2026, 0, 15, 10, 5), // The time of the newest reading.\n  maxMs: 7 * 24 * 60 * 60 * 1000,\n  // A form reset can remove the period.\n  onChange: period => console.log(period ? `${toUtcInput(period.startMs)} to ${toUtcInput(period.endMs)}` : 'No period'),\n});\n// Call range.update({ nowMs }) when new evidence arrives.",
+    "helpers": [
+      "bindTimeRange",
+      "checkTimeRange",
+      "toUtcInput",
+      "fromUtcInput"
+    ],
+    "react": "TimeRangeField",
+    "knownProblems": [
+      "The date format of the fields follows the browser, not the lang attribute of the page. Two operators can see a different order of day and month.",
+      "The picker of the browser marks the local day as today. This day can be different from the day in UTC."
+    ],
+    "story": "components-time-range--overview",
+    "failure": "components-time-range--failure"
+  },
+  {
+    "name": "Filter",
+    "aliases": [
+      "Field"
+    ],
+    "category": "Forms",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-field",
+    "styles": "field",
+    "description": "Narrow a set of sites and show how many remain.",
+    "anatomy": "Pair a labelled field with a result count, a clear action and a path out of zero results.",
+    "guidance": "Label every input and select. Provide a clear action, result count and zero-results explanation. Keep focus in the input during filtering.",
+    "useWhen": [
+      "The operator narrows a list or a table that the page already holds.",
+      "A label and a native control must stay together. This class is the base of each labelled field."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The query goes to a server after a submit action.",
+        "instead": "Use Search."
+      },
+      {
+        "situation": "The operator selects a period.",
+        "instead": "Use Time Range."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the field."
+      },
+      {
+        "keys": [
+          "Any text key"
+        ],
+        "action": "Changes the query. Keep focus in the field while the results change."
+      }
+    ],
+    "attributes": [],
+    "parts": [
+      {
+        "selector": ".sg-field small",
+        "description": "Help or error text after the control."
+      }
+    ],
+    "markup": "<label class=\"sg-field\">Search <input class=\"sg-input\" type=\"search\"></label>",
+    "react": "Field",
+    "story": "components-filter--overview",
+    "failure": "components-filter--failure"
+  },
+  {
+    "name": "Status",
+    "aliases": [
+      "Tag",
+      "Chip"
+    ],
+    "category": "Feedback",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-status",
+    "styles": "status",
+    "description": "Pair a short state label with a shape and a tone.",
+    "anatomy": "A shape precedes a short state label. The tone controls both the shape and its surface.",
+    "guidance": "Always supply explicit text. Use data-state for a network state and data-tone for other labels. Keep announcements separate from repeated labels.",
+    "useWhen": [
+      "A row, a card or a heading shows the health or the evidence state of a site.",
+      "The state is one of the fixed network states. Use data-state and Signal selects the tone and the shape."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The label gives the rank of an alarm, such as major or minor.",
+        "instead": "Use Severity."
+      },
+      {
+        "situation": "The message tells the operator what to do.",
+        "instead": "Use Notice."
+      },
+      {
+        "situation": "The value is a count.",
+        "instead": "Use Badge."
+      }
+    ],
+    "keyboard": [],
+    "attributes": [
+      {
+        "name": "data-state",
+        "values": [
+          "normal",
+          "warning",
+          "critical",
+          "stale",
+          "unknown",
+          "maintenance",
+          "acknowledged",
+          "suppressed",
+          "cleared"
+        ],
+        "description": "The network state. Signal selects the tone, and stale or unknown is never a success."
+      },
+      {
+        "name": "data-tone",
+        "values": [
+          "neutral",
+          "warning",
+          "success",
+          "info",
+          "danger"
+        ],
+        "default": "neutral",
+        "description": "The meaning of the message, when it is not a network state."
+      }
+    ],
+    "parts": [],
+    "markup": "<span class=\"sg-status\" data-state=\"warning\">Warning</span>",
+    "react": "Status",
+    "story": "components-status--overview",
+    "failure": "components-status--failure"
+  },
+  {
+    "name": "Severity",
+    "aliases": [
+      "Priority",
+      "Alarm Level"
+    ],
+    "category": "Feedback",
+    "status": "experimental",
+    "since": "0.2.0",
+    "selector": ".sg-severity",
+    "styles": "severity",
+    "description": "Rank an alarm so that the most urgent one is found first.",
+    "anatomy": "Four bars show the rank and a word names it. Critical is the only solid label, so it is the strongest object on the screen.",
+    "guidance": "Use the six perceived severities of ITU-T X.733. Sort with compareSeverity. Severity is the importance of an alarm. Status is the condition of a site.",
+    "useWhen": [
+      "A list has alarms with different urgency and the operator decides which one is first.",
+      "A log entry needs a rank that stays readable in print and without color."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "You show the condition of a site, such as normal or stale",
+        "instead": "Status"
+      },
+      {
+        "situation": "You count alarms",
+        "instead": "Badge"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [],
+        "action": "The label takes no focus. A screen reader reads the word and ignores the bars."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "data-severity",
+        "values": [
+          "critical",
+          "major",
+          "minor",
+          "warning",
+          "indeterminate",
+          "cleared"
+        ],
+        "default": "indeterminate",
+        "description": "The rank. Without a value the label has no bars and a neutral color, so an unknown rank never looks harmless or urgent."
+      }
+    ],
+    "parts": [],
+    "markup": "<span class=\"sg-severity\" data-severity=\"major\">Major</span>",
+    "script": "import { compareSeverity } from '@signal/ui';\n\nconst alarms = [\n  { site: 'West 03', severity: 'warning' },\n  { site: 'North 07', severity: 'major' },\n];\nalarms.sort((a, b) => compareSeverity(a.severity, b.severity));\nconsole.log(alarms[0].site); // North 07",
+    "helpers": [
+      "compareSeverity"
+    ],
+    "react": "Severity",
+    "story": "components-severity--overview",
+    "failure": "components-severity--failure"
+  },
+  {
+    "name": "Notice",
+    "aliases": [
+      "Alert",
+      "Banner"
+    ],
+    "category": "Feedback",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-notice",
+    "styles": "notice",
+    "description": "Explain a change in service and what to do next.",
+    "anatomy": "A leading edge marks the tone. A concise summary describes the change and supporting copy explains what to do next.",
+    "guidance": "Explain what changed and what the reader can do. Announce meaningful transitions once using one application-level live region. A link in a notice has the color of the notice and an underline. Above a form that was not sent, write one link to each question with an error, give the notice role=\"group\", a name and tabindex=\"-1\", and move the focus to it.",
+    "useWhen": [
+      "A condition continues and changes how the operator must read the page, such as a silent feed.",
+      "A request failed and the page offers a retry.",
+      "The operator sent a form with errors, and the page lists them above the form."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The message only confirms an action that succeeded.",
+        "instead": "Use Toast."
+      },
+      {
+        "situation": "The operator must decide before the work continues.",
+        "instead": "Use Dialog."
+      },
+      {
+        "situation": "A list or a table has no records.",
+        "instead": "Use Empty State."
+      }
+    ],
+    "keyboard": [],
+    "attributes": [
+      {
+        "name": "data-state",
+        "values": [
+          "normal",
+          "warning",
+          "critical",
+          "stale",
+          "unknown",
+          "maintenance",
+          "acknowledged",
+          "suppressed",
+          "cleared"
+        ],
+        "description": "The network state. Signal selects the tone, and stale or unknown is never a success."
+      },
+      {
+        "name": "data-tone",
+        "values": [
+          "neutral",
+          "warning",
+          "success",
+          "info",
+          "danger"
+        ],
+        "default": "neutral",
+        "description": "The meaning of the message, when it is not a network state."
+      },
+      {
+        "name": "role",
+        "values": [
+          "status",
+          "alert"
+        ],
+        "default": "No announcement",
+        "description": "Use alert only for a new problem that needs attention now, and status for other changes. Omit it when the notice is in the page at load."
+      }
+    ],
+    "parts": [],
+    "markup": "<p class=\"sg-notice\" data-state=\"stale\">Feed unavailable. Check the connection.</p>",
+    "react": "Notice",
+    "story": "components-notice--overview",
+    "failure": "components-notice--failure"
   },
   {
     "name": "Toast",
+    "aliases": [
+      "Snackbar"
+    ],
+    "category": "Feedback",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-toast",
-    "markup": "<div class=\"sg-toast\">\n  <span role=\"status\">Report saved.</span>\n  <button type=\"button\" class=\"sg-button\">Dismiss</button>\n</div>",
-    "guidance": "Use a status region mounted before the action. Keep the message until dismissal. Put failures requiring a decision in a persistent notice.",
-    "story": "components-toast--overview",
-    "failure": "components-toast--failure",
+    "styles": "notice",
+    "needs": [
+      "action"
+    ],
     "description": "Acknowledge an action without taking focus.",
-    "anatomy": "A short completion message and a dismiss control share a temporary surface. A status region announces the outcome."
+    "anatomy": "A short completion message and a dismiss control share a temporary surface. A status region announces the outcome. The toast is not visible while the region is empty.",
+    "guidance": "Put the toast in the page before the action, with an empty status region and without the hidden attribute. Write the message to show it. Empty the region to dismiss it. Put failures requiring a decision in a persistent notice.",
+    "useWhen": [
+      "An action succeeded and its result is not visible on the screen, such as a saved report.",
+      "The operator can continue without a reply."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The action failed, or the message contains the next step.",
+        "instead": "Use Notice near the control."
+      },
+      {
+        "situation": "The result is visible in the page.",
+        "instead": "Show the result and no message."
+      },
+      {
+        "situation": "A new alarm arrived.",
+        "instead": "Add it to the list and use Notice. An operator can miss a toast."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to Dismiss in the order of the page. A toast does not take focus."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Dismisses the message. Then move focus to the control that started the action."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "role",
+        "on": "The message",
+        "values": [
+          "status"
+        ],
+        "description": "The value status announces the text without a change of focus. The region stays in the page and is empty before the action."
+      }
+    ],
+    "parts": [],
+    "markup": "<div class=\"sg-toast\">\n  <span role=\"status\">Report saved.</span>\n  <button type=\"button\" class=\"sg-button\">Dismiss</button>\n</div>",
+    "react": "Toast",
+    "knownProblems": [
+      "Signal gives the appearance only. Your code writes and removes the message, and returns focus."
+    ],
+    "story": "components-toast--overview",
+    "failure": "components-toast--failure"
   },
   {
     "name": "Badge",
+    "aliases": [
+      "Counter"
+    ],
+    "category": "Feedback",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-badge",
-    "markup": "<span>Open incidents <span class=\"sg-badge\">3</span></span>",
-    "guidance": "Explain what is counted and preserve zero. Use Status for health or severity.",
-    "story": "components-badge--overview",
-    "failure": "components-badge--failure",
+    "styles": "status",
     "description": "Attach a compact quantity to a label.",
-    "anatomy": "A small text value sits alongside its parent label. The label explains what is counted."
+    "anatomy": "A small text value sits alongside its parent label. The label explains what is counted.",
+    "guidance": "Explain what is counted and preserve zero. Use Status for health or severity.",
+    "useWhen": [
+      "A tab, a link or a heading shows a count, such as open incidents.",
+      "The count is zero and that fact is useful. Show 0."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The label shows health or an alarm state.",
+        "instead": "Use Status."
+      },
+      {
+        "situation": "The number is a measurement with a unit and a time.",
+        "instead": "Use Metric."
+      },
+      {
+        "situation": "The count is not known.",
+        "instead": "Write Unavailable. Do not show 0."
+      }
+    ],
+    "keyboard": [],
+    "attributes": [],
+    "parts": [],
+    "markup": "<span>Open incidents <span class=\"sg-badge\">3</span></span>",
+    "react": "Badge",
+    "story": "components-badge--overview",
+    "failure": "components-badge--failure"
   },
   {
     "name": "Progress",
+    "aliases": [
+      "Progress Bar"
+    ],
+    "category": "Feedback",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-progress",
-    "markup": "<label class=\"sg-progress\">Preparing report · 40%\n  <progress value=\"40\" max=\"100\">40%</progress>\n</label>",
-    "guidance": "Label the progress element. Omit value while the total is unknown. Announce completion separately.",
-    "story": "components-progress--overview",
-    "failure": "components-progress--failure",
+    "styles": "progress",
     "description": "Show the completion of a bounded task.",
-    "anatomy": "A label describes the task. The progress element holds a maximum and an optional current value."
+    "anatomy": "A label describes the task. The progress element holds a maximum and an optional current value.",
+    "guidance": "Label the progress element. Omit value while the total is unknown. Announce completion separately.",
+    "useWhen": [
+      "A task has a known quantity of work, such as an export of 18 sites.",
+      "A task takes more than about ten seconds and the operator waits for it."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The duration is short or not known.",
+        "instead": "Use Spinner."
+      },
+      {
+        "situation": "The content of a region loads for the first time.",
+        "instead": "Use Skeleton."
+      },
+      {
+        "situation": "The value is a measurement, such as link utilization.",
+        "instead": "Use Metric."
+      }
+    ],
+    "keyboard": [],
+    "attributes": [
+      {
+        "name": "value",
+        "on": "The progress element",
+        "description": "The completed quantity. Omit it while the total is not known."
+      },
+      {
+        "name": "max",
+        "on": "The progress element",
+        "default": "1",
+        "description": "The total quantity."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-progress progress",
+        "description": "The native bar. The text in the label gives the same value."
+      }
+    ],
+    "markup": "<label class=\"sg-progress\">Preparing report · 40%\n  <progress value=\"40\" max=\"100\">40%</progress>\n</label>",
+    "react": "Progress",
+    "story": "components-progress--overview",
+    "failure": "components-progress--failure"
+  },
+  {
+    "name": "Spinner",
+    "aliases": [
+      "Loader",
+      "Busy Indicator"
+    ],
+    "category": "Feedback",
+    "status": "experimental",
+    "since": "0.2.0",
+    "selector": ".sg-spinner",
+    "styles": "progress",
+    "description": "Show that a short request is in progress.",
+    "anatomy": "A decorative ring precedes a text that says what is in progress. The ring stands still when the user asks for reduced motion.",
+    "guidance": "Always show the text. Put it in a live region that exists before the request starts. After about ten seconds, replace it with an explanation and an action.",
+    "useWhen": [
+      "A request takes between one and ten seconds and its length is not known."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The completed part is known",
+        "instead": "Progress"
+      },
+      {
+        "situation": "The layout of the result is known",
+        "instead": "Skeleton"
+      },
+      {
+        "situation": "A button starts the request",
+        "instead": "Action with aria-busy, which shows the same ring"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [],
+        "action": "The indicator takes no focus. Focus stays on the control that started the request."
+      }
+    ],
+    "attributes": [],
+    "parts": [],
+    "markup": "<div role=\"status\"><span class=\"sg-spinner\">Reading alarms…</span></div>",
+    "react": "Spinner",
+    "story": "components-spinner--overview",
+    "failure": "components-spinner--failure"
   },
   {
     "name": "Skeleton",
+    "aliases": [
+      "Placeholder"
+    ],
+    "category": "Feedback",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-skeleton",
-    "markup": "<p role=\"status\">Loading site summary…</p>\n<div aria-busy=\"true\">\n  <span class=\"sg-skeleton\" aria-hidden=\"true\"></span>\n  <span class=\"sg-skeleton\" aria-hidden=\"true\"></span>\n</div>",
-    "guidance": "Hide decorative placeholders from assistive technology. Mark the destination busy and provide a separate loading message. Replace stalled loading with an explanation and retry.",
-    "story": "components-skeleton--overview",
-    "failure": "components-skeleton--failure",
+    "styles": "progress",
     "description": "Reserve space while real data loads.",
-    "anatomy": "A loading message sits outside a busy region. Decorative bars approximate the incoming content."
+    "anatomy": "A loading message sits outside a busy region. Decorative bars approximate the incoming content.",
+    "guidance": "Hide decorative placeholders from assistive technology. Mark the destination busy and provide a separate loading message. Replace stalled loading with an explanation and retry.",
+    "useWhen": [
+      "A panel loads for the first time and its layout is known.",
+      "The content usually arrives in less than about ten seconds."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The page already shows data and only refreshes it.",
+        "instead": "Keep the old data with its time and use Spinner."
+      },
+      {
+        "situation": "The request failed or takes too long.",
+        "instead": "Use Notice with a retry action."
+      },
+      {
+        "situation": "The task has a known quantity of work.",
+        "instead": "Use Progress."
+      }
+    ],
+    "keyboard": [],
+    "attributes": [
+      {
+        "name": "aria-hidden",
+        "description": "Hides the decoration from a screen reader. The loading message gives the information."
+      },
+      {
+        "name": "aria-busy",
+        "on": "The region that loads",
+        "values": [
+          "true",
+          "false"
+        ],
+        "description": "Tells a screen reader that the region is not complete. Set it to false when the content arrives."
+      }
+    ],
+    "parts": [],
+    "markup": "<p role=\"status\">Loading site summary…</p>\n<div aria-busy=\"true\">\n  <span class=\"sg-skeleton\" aria-hidden=\"true\"></span>\n  <span class=\"sg-skeleton\" aria-hidden=\"true\"></span>\n</div>",
+    "react": "Skeleton",
+    "story": "components-skeleton--overview",
+    "failure": "components-skeleton--failure"
   },
   {
     "name": "Tabs",
+    "category": "Navigation",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-tabs",
+    "styles": "navigation",
+    "description": "Switch between related panels in one view.",
+    "anatomy": "A labelled tablist contains one selected tab. Each tab controls a distinct named panel.",
+    "guidance": "Use immediately available panels. Give tabs and panels unique paired IDs and associate the tablist with its purpose. Dispose and rebind if the tab set changes.",
+    "useWhen": [
+      "One site has two to five views of equal importance, such as summary, events and configuration.",
+      "The operator needs one view at a time and does not compare them."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The operator must compare the content of two panels.",
+        "instead": "Put the panels side by side, or use Table."
+      },
+      {
+        "situation": "Each item is a page with its own address.",
+        "instead": "Use Side Navigation."
+      },
+      {
+        "situation": "The buttons change the display of one chart.",
+        "instead": "Use Button Group."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the selected tab, then to the panel."
+      },
+      {
+        "keys": [
+          "ArrowRight"
+        ],
+        "action": "Selects the next tab, and continues at the first tab. In a right-to-left page it selects the previous tab."
+      },
+      {
+        "keys": [
+          "ArrowLeft"
+        ],
+        "action": "Selects the previous tab, and continues at the last tab. In a right-to-left page it selects the next tab."
+      },
+      {
+        "keys": [
+          "Home"
+        ],
+        "action": "Selects the first tab."
+      },
+      {
+        "keys": [
+          "End"
+        ],
+        "action": "Selects the last tab."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-label",
+        "on": "The tablist",
+        "description": "The accessible name of the group of tabs."
+      },
+      {
+        "name": "aria-controls",
+        "on": "Each tab",
+        "description": "The id of the panel. bindTabs needs it."
+      },
+      {
+        "name": "aria-selected",
+        "on": "Each tab",
+        "values": [
+          "true",
+          "false"
+        ],
+        "description": "The tab that is open when the page loads. After that, bindTabs changes it."
+      },
+      {
+        "name": "disabled",
+        "on": "A tab",
+        "description": "Removes a tab from the keyboard order. Give the reason in the page."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-tabs [role=\"tablist\"]",
+        "description": "The row of tabs. It continues on a second line when the space is not sufficient."
+      },
+      {
+        "selector": ".sg-tabs [role=\"tab\"]",
+        "description": "A button that shows one panel."
+      },
+      {
+        "selector": ".sg-tabs [role=\"tabpanel\"]",
+        "description": "The content of one tab."
+      }
+    ],
     "markup": "<div class=\"sg-tabs\">\n  <div role=\"tablist\" aria-label=\"Incident\">\n    <button type=\"button\" role=\"tab\" id=\"overview\" aria-controls=\"overview-panel\" aria-selected=\"true\">Summary</button>\n    <button type=\"button\" role=\"tab\" id=\"events\" aria-controls=\"events-panel\" aria-selected=\"false\" tabindex=\"-1\">Events</button>\n  </div>\n  <div role=\"tabpanel\" id=\"overview-panel\" aria-labelledby=\"overview\" tabindex=\"0\">Latency above 80 ms.</div>\n  <div role=\"tabpanel\" id=\"events-panel\" aria-labelledby=\"events\" tabindex=\"0\" hidden>Warning opened at 10:04 UTC.</div>\n</div>",
+    "script": "import { bindTabs } from '@signal/ui';\n\nconst tabs = bindTabs(document.querySelector('.sg-tabs'), {\n  onChange: panel => console.log(panel),\n});\n// Call tabs.select('events-panel') to open a tab, and tabs.dispose() before you replace the tabs.",
     "helpers": [
       "bindTabs"
     ],
-    "guidance": "Use immediately available panels. Give tabs and panels unique paired IDs and associate the tablist with its purpose. Dispose and rebind if the tab set changes.",
+    "react": "Tabs",
+    "knownProblems": [
+      "Without scripts, only the panel without the hidden attribute is available. Do not put necessary evidence only in the other panels."
+    ],
     "story": "components-tabs--overview",
-    "failure": "components-tabs--failure",
-    "description": "Switch between related panels in one view.",
-    "anatomy": "A labelled tablist contains one selected tab. Each tab controls a distinct named panel."
+    "failure": "components-tabs--failure"
   },
   {
     "name": "Breadcrumbs",
+    "category": "Navigation",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-breadcrumbs",
-    "markup": "<nav class=\"sg-breadcrumbs\" aria-label=\"Breadcrumb\">\n  <ol><li><a href=\"./\">Sites</a></li><li aria-current=\"page\">North 07</li></ol>\n</nav>",
-    "guidance": "Use a labelled navigation landmark and an ordered list. Identify the current location with aria-current. Keep parent destinations meaningful.",
-    "story": "components-breadcrumbs--overview",
-    "failure": "components-breadcrumbs--failure",
+    "styles": "navigation",
     "description": "Retrace the route to a parent view.",
-    "anatomy": "A named navigation landmark wraps an ordered list of parent links and the current location."
+    "anatomy": "A named navigation landmark wraps an ordered list of parent links and the current location.",
+    "guidance": "Use a labelled navigation landmark and an ordered list. Identify the current location with aria-current. Keep parent destinations meaningful.",
+    "useWhen": [
+      "A page is two or more levels below the start, such as region, site and device.",
+      "The operator arrives from a link in an alarm and needs the parent view."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The page is at the first level.",
+        "instead": "Use Side Navigation."
+      },
+      {
+        "situation": "The trail shows the steps of a task.",
+        "instead": "Use an ordered list with the current step in text."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to each parent link. The current page is text."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Opens the parent page."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-label",
+        "description": "The accessible name. It names the landmark, for example Breadcrumb."
+      },
+      {
+        "name": "aria-current",
+        "on": "The last item",
+        "values": [
+          "page"
+        ],
+        "description": "Marks the current page."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-breadcrumbs ol",
+        "description": "The ordered list of pages."
+      },
+      {
+        "selector": ".sg-breadcrumbs li",
+        "description": "One level. The line before it is decoration."
+      },
+      {
+        "selector": ".sg-breadcrumbs a",
+        "description": "A link to a parent page."
+      }
+    ],
+    "markup": "<nav class=\"sg-breadcrumbs\" aria-label=\"Breadcrumb\">\n  <ol><li><a href=\"./\">Sites</a></li><li aria-current=\"page\">North 07</li></ol>\n</nav>",
+    "react": "Breadcrumbs",
+    "story": "components-breadcrumbs--overview",
+    "failure": "components-breadcrumbs--failure"
   },
   {
     "name": "Pagination",
+    "category": "Navigation",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-pagination",
-    "markup": "<nav class=\"sg-pagination\" aria-label=\"Site pages\">\n  <button type=\"button\" disabled>Previous</button>\n  <button type=\"button\" aria-current=\"page\" aria-label=\"Page 1\">1</button>\n  <button type=\"button\" aria-label=\"Page 2\">2</button>\n  <button type=\"button\">Next</button>\n</nav>",
-    "guidance": "Name the navigation, identify the current page and announce result changes. Disable unavailable directions at the boundaries.",
-    "story": "components-pagination--overview",
-    "failure": "components-pagination--failure",
+    "styles": "navigation",
     "description": "Move through bounded sets of results.",
-    "anatomy": "A labelled navigation region groups previous, numbered and next controls. One item represents the current page."
+    "anatomy": "A labelled navigation region groups previous, numbered and next controls. One item represents the current page.",
+    "guidance": "Name the navigation, identify the current page and announce result changes. Disable unavailable directions at the boundaries.",
+    "useWhen": [
+      "A server returns records in pages, and the operator needs to return to a specific page.",
+      "The total number of records is known."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The page holds all records and only the display is slow.",
+        "instead": "Use Table with virtual rows."
+      },
+      {
+        "situation": "New entries arrive continuously.",
+        "instead": "Use Event Log."
+      },
+      {
+        "situation": "The operator searches for one record.",
+        "instead": "Use Search or Filter first."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to each available page or direction."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Opens the page. Space also works on a button."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-label",
+        "description": "The accessible name. It names the landmark, for example Site pages."
+      },
+      {
+        "name": "aria-current",
+        "on": "The current page",
+        "values": [
+          "page"
+        ],
+        "description": "Marks the current page."
+      },
+      {
+        "name": "aria-label",
+        "on": "Each page",
+        "description": "The name of a page button, because a number alone has no meaning."
+      },
+      {
+        "name": "disabled",
+        "on": "Previous or Next",
+        "description": "A direction that is not available."
+      }
+    ],
+    "parts": [],
+    "markup": "<nav class=\"sg-pagination\" aria-label=\"Site pages\">\n  <button type=\"button\" disabled>Previous</button>\n  <button type=\"button\" aria-current=\"page\" aria-label=\"Page 1\">1</button>\n  <button type=\"button\" aria-label=\"Page 2\">2</button>\n  <button type=\"button\">Next</button>\n</nav>",
+    "react": "Pagination",
+    "story": "components-pagination--overview",
+    "failure": "components-pagination--failure"
   },
   {
     "name": "Side Navigation",
+    "aliases": [
+      "Sidebar"
+    ],
+    "category": "Navigation",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-side-navigation",
-    "markup": "<nav class=\"sg-side-navigation\" aria-label=\"Operations\">\n  <ul><li><a href=\"./sites\" aria-current=\"page\">Sites</a></li>\n    <li><a href=\"./reports\">Reports</a></li></ul>\n</nav>",
-    "guidance": "Use a labelled nav and ordinary destination links. Mark the active destination with aria-current. Avoid menu roles for site navigation.",
-    "story": "components-side-navigation--overview",
-    "failure": "components-side-navigation--failure",
+    "styles": "navigation",
     "description": "Move between sections of an application.",
-    "anatomy": "A labelled navigation region groups destination links. The current page has a text and edge treatment."
+    "anatomy": "A labelled navigation region groups destination links. The current page has a text and edge treatment.",
+    "guidance": "Use a labelled nav and ordinary destination links. Mark the active destination with aria-current. Avoid menu roles for site navigation.",
+    "useWhen": [
+      "An application has more than about five destinations, or they have groups.",
+      "The operator moves between sections many times in a shift."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "There are up to about five destinations and the header has space.",
+        "instead": "Use App Shell with inline navigation."
+      },
+      {
+        "situation": "The items are views of one object.",
+        "instead": "Use Tabs."
+      },
+      {
+        "situation": "The items are commands.",
+        "instead": "Use Menu."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to each link."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Opens the destination."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "data-density",
+        "values": [
+          "compact"
+        ],
+        "default": "Comfortable rows",
+        "description": "Smaller rows for a long list of destinations."
+      },
+      {
+        "name": "aria-label",
+        "description": "The accessible name. It names the landmark. It is necessary when a page has more than one navigation."
+      },
+      {
+        "name": "aria-current",
+        "on": "The link of the current page",
+        "values": [
+          "page"
+        ],
+        "description": "Marks the current page. The item gets a line and a heavier font."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-side-navigation a",
+        "description": "A destination. The complete row is the target."
+      }
+    ],
+    "markup": "<nav class=\"sg-side-navigation\" aria-label=\"Operations\">\n  <ul><li><a href=\"./sites\" aria-current=\"page\">Sites</a></li>\n    <li><a href=\"./reports\">Reports</a></li></ul>\n</nav>",
+    "react": "SideNavigation",
+    "story": "components-side-navigation--overview",
+    "failure": "components-side-navigation--failure"
   },
   {
-    "name": "Drawer",
-    "selector": ".sg-drawer",
-    "markup": "<dialog class=\"sg-dialog sg-drawer\" aria-labelledby=\"drawer-title\">\n  <h2 id=\"drawer-title\" tabindex=\"-1\">Site history</h2>\n  <p>Warning opened at 10:04 UTC.</p>\n  <form method=\"dialog\"><button class=\"sg-button\">Close</button></form>\n</dialog>",
+    "name": "Application Shell",
+    "aliases": [
+      "Header",
+      "Masthead",
+      "Top Navigation"
+    ],
+    "category": "Navigation",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-app-shell",
+    "styles": "shell",
+    "needs": [
+      "action"
+    ],
+    "description": "Give a product one header with its destinations and a skip link.",
+    "anatomy": "A skip link comes first. A bar has the product name and its tools. The navigation has the destinations and marks the current one.",
+    "guidance": "Render the navigation in HTML. It stays open without a script. Show the button only when a script can open and close the navigation. The product owns the destinations.",
+    "useWhen": [
+      "A product has more than one screen and operators move between them during an incident."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "A screen has sections of its own",
+        "instead": "Tabs or Side Navigation"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "The first press shows the skip link. Then focus follows the visual order."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Follows a link, or opens the navigation on a narrow screen."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the open navigation on a narrow screen. The host supplies this behavior."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "data-layout",
+        "on": ".sg-app-nav",
+        "values": [
+          "inline"
+        ],
+        "default": "A row below the bar",
+        "description": "Puts the destinations in the same row as search and preferences."
+      },
+      {
+        "name": "aria-current",
+        "on": "The link of the current screen",
+        "values": [
+          "page"
+        ],
+        "description": "Marks the current destination for the eye and for a screen reader."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-app-skip",
+        "description": "The link to the main content. It is visible while it has focus."
+      },
+      {
+        "selector": ".sg-app-bar",
+        "description": "The product name and the tools."
+      },
+      {
+        "selector": ".sg-app-toggle",
+        "description": "The button that opens the navigation below 48 rem. Keep it hidden until a script handles it."
+      },
+      {
+        "selector": ".sg-app-nav",
+        "description": "The destinations."
+      }
+    ],
+    "markup": "<header class=\"sg-app-shell\">\n  <a class=\"sg-button sg-app-skip\" href=\"#content\">Skip to content</a>\n  <div class=\"sg-app-bar\"><strong>Network Operations</strong></div>\n  <button class=\"sg-button sg-app-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"sections\" hidden>Navigation</button>\n  <nav class=\"sg-app-nav\" id=\"sections\" aria-label=\"Operations\">\n    <a href=\"#content\" aria-current=\"page\">Overview</a>\n    <a href=\"#content\">Alarms</a>\n    <a href=\"#content\">Shift report</a>\n  </nav>\n</header>",
+    "story": "components-application-shell--overview",
+    "failure": "components-application-shell--failure"
+  },
+  {
+    "name": "Dialog",
+    "aliases": [
+      "Modal"
+    ],
+    "category": "Overlays",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-dialog",
+    "styles": "dialog",
+    "needs": [
+      "action"
+    ],
+    "description": "Inspect details without leaving the current task.",
+    "anatomy": "A trigger opens a named modal. A focusable heading introduces the content. A visible close action ends the interaction.",
+    "guidance": "Supply a unique heading ID, accessible name and close button. Use openDialog with the opener and an optional focusable fallback if the opener disappears.",
+    "useWhen": [
+      "The operator must decide before the work continues, such as a confirmation for a suppressed alarm.",
+      "A short inspection must keep the position in the list behind it."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The operator compares the details with the page.",
+        "instead": "Use Drawer for a short check, or put the details in the page."
+      },
+      {
+        "situation": "The text is a short explanation of a control.",
+        "instead": "Use Popover or Tooltip."
+      },
+      {
+        "situation": "The message only gives information.",
+        "instead": "Use Notice or Toast."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the next control in the dialog. Focus does not go to the page behind it."
+      },
+      {
+        "keys": [
+          "Shift",
+          "Tab"
+        ],
+        "action": "Moves focus to the previous control."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the dialog. openDialog returns focus to the opener, or to the fallback when the opener is not available."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-labelledby",
+        "description": "The id of the heading. It gives the accessible name."
+      },
+      {
+        "name": "tabindex",
+        "on": "The heading",
+        "values": [
+          "-1"
+        ],
+        "description": "The value -1 lets openDialog move focus to the heading, so that a long dialog starts at the top."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-dialog-actions",
+        "description": "The form with the buttons, at the end of the dialog. It stays in view while long content scrolls."
+      },
+      {
+        "selector": ".sg-dialog::backdrop",
+        "description": "The layer that covers the page."
+      }
+    ],
+    "markup": "<button type=\"button\" class=\"sg-button\" aria-haspopup=\"dialog\">Inspect North 07</button>\n<dialog class=\"sg-dialog\" aria-labelledby=\"site-title\">\n  <h2 id=\"site-title\" tabindex=\"-1\">North 07</h2>\n  <p>Last reading 88 ms at 10:05 UTC.</p>\n  <form method=\"dialog\" class=\"sg-dialog-actions\"><button class=\"sg-button\">Close</button></form>\n</dialog>",
+    "script": "import { openDialog } from '@signal/ui';\n\nconst opener = document.querySelector('[aria-haspopup=\"dialog\"]');\nconst dialog = document.querySelector('.sg-dialog');\nopener.addEventListener('click', () => openDialog(dialog, opener));",
     "helpers": [
       "openDialog"
     ],
-    "guidance": "Use a named modal dialog with an explicit close button. Keep background controls inert until dismissal and restore focus to the opener.",
-    "story": "components-drawer--overview",
-    "failure": "components-drawer--failure",
+    "react": "Dialog",
+    "story": "components-dialog--overview",
+    "failure": "components-dialog--failure"
+  },
+  {
+    "name": "Drawer",
+    "aliases": [
+      "Sheet",
+      "Side Panel"
+    ],
+    "category": "Overlays",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-drawer",
+    "styles": "dialog",
+    "needs": [
+      "action"
+    ],
     "description": "Inspect supporting details from the edge of the screen.",
-    "anatomy": "A named modal aligns to the trailing edge. A heading, contextual details and a close control make up the panel."
+    "anatomy": "A named modal aligns to the trailing edge. A heading, contextual details and a close control make up the panel.",
+    "guidance": "Use a named modal dialog with an explicit close button. Keep background controls inert until dismissal and restore focus to the opener.",
+    "useWhen": [
+      "The operator inspects one record and then returns to the same position in a list or a map.",
+      "The details are longer than a dialog can show well."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The operator needs the page and the details at the same time.",
+        "instead": "Put the details in the page. A drawer is modal and blocks the page."
+      },
+      {
+        "situation": "The panel asks for a short decision.",
+        "instead": "Use Dialog."
+      },
+      {
+        "situation": "The content is a page with its own address.",
+        "instead": "Use a link."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the next control in the dialog. Focus does not go to the page behind it."
+      },
+      {
+        "keys": [
+          "Shift",
+          "Tab"
+        ],
+        "action": "Moves focus to the previous control."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the dialog. openDialog returns focus to the opener, or to the fallback when the opener is not available."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-labelledby",
+        "description": "The id of the heading. It gives the accessible name."
+      },
+      {
+        "name": "tabindex",
+        "on": "The heading",
+        "values": [
+          "-1"
+        ],
+        "description": "The value -1 lets openDialog move focus to the heading, so that a long dialog starts at the top."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-dialog-actions",
+        "description": "The form with the buttons, at the end of the dialog. It stays in view while long content scrolls."
+      },
+      {
+        "selector": ".sg-dialog.sg-drawer",
+        "description": "The panel at the end edge. On a small screen it takes the full width."
+      },
+      {
+        "selector": ".sg-dialog::backdrop",
+        "description": "The layer that covers the page."
+      }
+    ],
+    "markup": "<button type=\"button\" class=\"sg-button\" aria-haspopup=\"dialog\">Show history</button>\n<dialog class=\"sg-dialog sg-drawer\" aria-labelledby=\"drawer-title\">\n  <h2 id=\"drawer-title\" tabindex=\"-1\">Site history</h2>\n  <p>Warning opened at 10:04 UTC.</p>\n  <form method=\"dialog\" class=\"sg-dialog-actions\"><button class=\"sg-button\">Close</button></form>\n</dialog>",
+    "script": "import { openDialog } from '@signal/ui';\n\nconst opener = document.querySelector('[aria-haspopup=\"dialog\"]');\nconst drawer = document.querySelector('.sg-drawer');\nopener.addEventListener('click', () => openDialog(drawer, opener));",
+    "helpers": [
+      "openDialog"
+    ],
+    "react": "Drawer",
+    "story": "components-drawer--overview",
+    "failure": "components-drawer--failure"
   },
   {
     "name": "Tooltip",
+    "aliases": [
+      "Hint"
+    ],
+    "category": "Overlays",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-tooltip",
+    "styles": "overlay",
+    "needs": [
+      "action"
+    ],
+    "description": "Explain an unfamiliar control on hover or focus.",
+    "anatomy": "A focusable trigger references an adjacent description by ID. The description contains plain text and opens above the page.",
+    "guidance": "Place a brief noninteractive description next to its trigger. Link it with aria-describedby and use a unique ID. Keep essential instructions visible, because a touch press does not open the tooltip. A press on the trigger closes the tooltip, so it does not cover a menu that opens.",
+    "useWhen": [
+      "A control needs a short explanation that an experienced operator can ignore.",
+      "An icon button needs more context than its accessible name gives."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The text contains a link, a button or a list.",
+        "instead": "Popover"
+      },
+      {
+        "situation": "The operator must read the text before the action.",
+        "instead": "Visible text next to the control"
+      },
+      {
+        "situation": "The control is disabled, so it cannot receive the focus.",
+        "instead": "Visible text that gives the reason"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves the focus to the trigger and opens the tooltip without a delay."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the tooltip. The focus stays, and a dialog around the trigger stays open. When the focus is in a different dialog or menu, the key also closes that one."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-describedby",
+        "on": "The trigger",
+        "description": "The ID of the tooltip that follows the trigger."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-tooltip-anchor",
+        "description": "The container that keeps the trigger and the description together."
+      }
+    ],
     "markup": "<span class=\"sg-tooltip-anchor\">\n  <button type=\"button\" class=\"sg-button\" aria-describedby=\"export-help\">Export</button>\n  <span class=\"sg-tooltip\" role=\"tooltip\" id=\"export-help\" hidden>Includes all visible sites.</span>\n</span>",
+    "script": "import { bindTooltip } from '@signal/ui';\n\nconst tooltip = bindTooltip(document.querySelector('[aria-describedby=\"export-help\"]'));\n// Call tooltip.dispose() before you remove the button.",
     "helpers": [
       "bindTooltip"
     ],
-    "guidance": "Place a brief noninteractive description next to its trigger. Link it with aria-describedby and use a unique ID. Keep essential instructions visible.",
+    "react": "Tooltip",
+    "knownProblems": [
+      "A person who uses touch only cannot open the tooltip.",
+      "Without script the tooltip stays hidden. A screen reader can still read the description."
+    ],
     "story": "components-tooltip--overview",
-    "failure": "components-tooltip--failure",
-    "description": "Explain an unfamiliar control on hover or focus.",
-    "anatomy": "A focusable trigger references an adjacent description by ID. The description contains plain text."
+    "failure": "components-tooltip--failure"
   },
   {
     "name": "Popover",
+    "category": "Overlays",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-popover",
-    "markup": "<button class=\"sg-button\" type=\"button\" popovertarget=\"sampling\">Sampling details</button>\n<div class=\"sg-popover\" id=\"sampling\" popover>\n  <p>One reading per minute. Times are shown in UTC.</p>\n  <button class=\"sg-button\" type=\"button\" popovertarget=\"sampling\" popovertargetaction=\"hide\">Close</button>\n</div>",
-    "guidance": "Use an explicit button with popovertarget and a unique popover ID. Keep the page usable while open. A blocking decision belongs in a dialog.",
-    "story": "components-popover--overview",
-    "failure": "components-popover--failure",
+    "styles": "overlay",
+    "needs": [
+      "action"
+    ],
     "description": "Reveal nearby information on demand.",
-    "anatomy": "A button targets a named element by ID. The surface contains contextual information and a close control."
+    "anatomy": "A button targets a named element by ID. The surface contains contextual information and a close control.",
+    "guidance": "Use an explicit button with popovertarget and a unique popover ID. Call bindPopover to place the popover next to its button. Without script the browser opens it in the center. Keep the page usable while open. A blocking decision belongs in a dialog.",
+    "useWhen": [
+      "The operator needs details about one item and wants to continue on the same page.",
+      "The extra content contains a link or a button."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The operator must decide before the work continues.",
+        "instead": "Dialog"
+      },
+      {
+        "situation": "The content is one short sentence about a control.",
+        "instead": "Tooltip"
+      },
+      {
+        "situation": "The content is a list of commands.",
+        "instead": "Menu"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Opens or closes the popover from its button."
+      },
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves from the button into the popover."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the popover and returns the focus to the button."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "popovertarget",
+        "on": "The button",
+        "description": "The ID of the popover."
+      },
+      {
+        "name": "popovertargetaction",
+        "on": "The close button",
+        "values": [
+          "hide"
+        ],
+        "description": "Closes the popover and does not open it."
+      }
+    ],
+    "parts": [],
+    "markup": "<button class=\"sg-button\" type=\"button\" popovertarget=\"sampling\">Sampling details</button>\n<div class=\"sg-popover\" id=\"sampling\" popover>\n  <p>One reading per minute. Times are shown in UTC.</p>\n  <button class=\"sg-button\" type=\"button\" popovertarget=\"sampling\" popovertargetaction=\"hide\">Close</button>\n</div>",
+    "script": "import { bindPopover } from '@signal/ui';\n\nconst popover = bindPopover(document.querySelector('[popovertarget=\"sampling\"]'));\n// Call popover.dispose() before you remove the button.",
+    "helpers": [
+      "bindPopover"
+    ],
+    "react": "Popover",
+    "knownProblems": [
+      "Use one button for each popover. The popover opens next to the button that you bind.",
+      "The popover becomes invisible while its button is outside the visible area, unless the popover contains the focus."
+    ],
+    "story": "components-popover--overview",
+    "failure": "components-popover--failure"
+  },
+  {
+    "name": "Menu",
+    "aliases": [
+      "Dropdown menu",
+      "Action menu",
+      "Overflow menu"
+    ],
+    "category": "Overlays",
+    "status": "experimental",
+    "since": "0.2.0",
+    "selector": ".sg-menu",
+    "styles": "overlay",
+    "needs": [
+      "action"
+    ],
+    "description": "Offer a short list of commands for one item.",
+    "anatomy": "A button opens a surface with commands. A line can separate groups. A destructive command is last and has the danger variant.",
+    "guidance": "Name the button after the item, for example \"Actions for North 07\". Use bindMenu for the roles, the focus and the keyboard. Start each command with a verb. Do not put a menu in a menu: submenus are not supported. Use a dialog when a command needs more choices. When a command removes the row with the button, move the focus to a useful place.",
+    "useWhen": [
+      "A table row or a card has three or more commands.",
+      "Commands are less important than the primary action of the page."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The operator selects a value for a form.",
+        "instead": "Select or Combobox"
+      },
+      {
+        "situation": "There are one or two commands and room for them.",
+        "instead": "Action"
+      },
+      {
+        "situation": "The list contains the pages of the application.",
+        "instead": "Side Navigation"
+      },
+      {
+        "situation": "The surface contains text, fields or other content.",
+        "instead": "Popover"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Enter",
+          "Space",
+          "ArrowDown"
+        ],
+        "action": "On the button, opens the menu and moves to the first command."
+      },
+      {
+        "keys": [
+          "ArrowUp"
+        ],
+        "action": "On the button, opens the menu and moves to the last command."
+      },
+      {
+        "keys": [
+          "ArrowDown",
+          "ArrowUp"
+        ],
+        "action": "In the menu, moves to the next or previous command and continues at the other end."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves to the first or last command."
+      },
+      {
+        "keys": [
+          "A letter"
+        ],
+        "action": "Moves to the next command that starts with the typed text."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "In the menu, runs the command, closes the menu and returns the focus to the button."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the menu and returns the focus to the button. A dialog around it stays open."
+      },
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Closes the menu and continues from the button."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "popovertarget",
+        "on": "The button",
+        "description": "The ID of the menu."
+      },
+      {
+        "name": "data-variant",
+        "on": "A command",
+        "values": [
+          "danger"
+        ],
+        "default": "A usual command",
+        "description": "Marks a command that removes data or stops a service."
+      },
+      {
+        "name": "aria-disabled",
+        "on": "A command",
+        "values": [
+          "true"
+        ],
+        "description": "Blocks the command. It stays reachable, so add the reason in a small element."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-menu [role=\"menuitem\"]",
+        "description": "A native button or link with one command."
+      },
+      {
+        "selector": ".sg-menu hr",
+        "description": "A line between two groups of commands."
+      }
+    ],
+    "markup": "<button class=\"sg-button\" type=\"button\" id=\"site-actions-button\" popovertarget=\"site-actions\" aria-haspopup=\"menu\">Actions for North 07</button>\n<div class=\"sg-menu\" id=\"site-actions\" role=\"menu\" aria-labelledby=\"site-actions-button\" popover>\n  <button type=\"button\" role=\"menuitem\">Acknowledge</button>\n  <button type=\"button\" role=\"menuitem\">Assign</button>\n  <a role=\"menuitem\" href=\"#runbook\">Open runbook</a>\n  <hr>\n  <button type=\"button\" role=\"menuitem\" data-variant=\"danger\">Remove from watch list</button>\n</div>",
+    "script": "import { bindMenu } from '@signal/ui';\n\nconst menu = bindMenu(document.querySelector('#site-actions-button'));\ndocument.querySelector('#site-actions').addEventListener('click', event => {\n  console.log(event.target.textContent);\n});",
+    "helpers": [
+      "bindMenu"
+    ],
+    "react": "Menu",
+    "knownProblems": [
+      "Submenus, checkbox items and radio items are not supported.",
+      "Without script the menu opens in the center, and Tab moves between the commands."
+    ],
+    "story": "components-menu--overview",
+    "failure": "components-menu--failure"
+  },
+  {
+    "name": "Table",
+    "aliases": [
+      "Data Table",
+      "Data Grid"
+    ],
+    "category": "Data display",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-table",
+    "styles": "table",
+    "description": "Compare sites and sort their readings without losing context.",
+    "anatomy": "A named scroll container holds the table. A caption names the dataset. Column headers hold sort controls. A row header identifies each record. A checkbox in each row selects it.",
+    "guidance": "Put each table in .sg-table-scroll with a name and tabindex=\"0\". Set aria-sort on the sorted header only, and the styles draw the direction sign. Sort raw values and keep missing values last. In HTML, write the raw number in data-value of the cell, and omit data-value when the reading is missing. Do not sort the text of a cell. Show the word Missing for a missing value, never 0 or an empty cell. Mark old evidence with data-state=\"stale\" and write the time of the last reading in the cell. For a table that loads, is empty or fails, put one row with one .sg-table-message cell that spans all columns, and set aria-busy=\"true\" on the table while it loads. Repeat the message in a role=\"status\" element outside the table, because a screen reader does not announce a new row. Name each row checkbox with the action and the record, for example Select North 07. Show the number of selected rows in the same status element from onChange, and after a call of refresh. A row that a filter removes keeps its selection, but it is not in the list of selected rows. An action must not change a row that the operator does not see. Use bindVirtualRows above approximately 500 rows. Give its columns fixed widths, and supply all row values to refresh of the selection.",
+    "useWhen": [
+      "The operator compares the same properties of many records.",
+      "The operator sorts, or selects several records for one action."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The entries are events that arrive in time order.",
+        "instead": "Use Event Log."
+      },
+      {
+        "situation": "One value is important, not the comparison.",
+        "instead": "Use Metric."
+      },
+      {
+        "situation": "The operator looks for the shape of a change in time.",
+        "instead": "Use Trend, with a table of the readings."
+      },
+      {
+        "situation": "The operator edits cells as in a spreadsheet.",
+        "instead": "Open the record in a Drawer with form fields. Signal has no grid with arrow keys."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves to the scroll container, then to the header buttons and the controls in the rows."
+      },
+      {
+        "keys": [
+          "Arrow keys",
+          "Page Up",
+          "Page Down",
+          "Home",
+          "End"
+        ],
+        "action": "Scroll the container when it has focus."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Sort by the column when a header button has focus."
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Selects or clears the row, or all rows in the header."
+      },
+      {
+        "keys": [
+          "Shift+Space"
+        ],
+        "action": "Applies the new state to all rows from the last changed row to this one."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "aria-sort",
+        "on": "The header of the sorted column",
+        "values": [
+          "ascending",
+          "descending"
+        ],
+        "description": "Announces the sort direction and draws the sign. Use it on one header only."
+      },
+      {
+        "name": "data-numeric",
+        "on": "A th or td with a number",
+        "description": "Aligns the text at the end and gives all digits one width. Set it on the header and on the cells."
+      },
+      {
+        "name": "data-state",
+        "on": "A tr or td",
+        "values": [
+          "stale"
+        ],
+        "description": "Shows old evidence as muted, without a state color. Add text that says how old it is."
+      },
+      {
+        "name": "data-tone",
+        "on": "A .sg-table-message cell",
+        "values": [
+          "danger"
+        ],
+        "description": "Marks a message about a failed request."
+      },
+      {
+        "name": "data-select",
+        "on": "A row checkbox",
+        "description": "The checkbox selects its row. Set value to the identifier of the row."
+      },
+      {
+        "name": "data-select-all",
+        "on": "The header checkbox",
+        "description": "The checkbox selects all rows and shows a mixed state."
+      },
+      {
+        "name": "aria-busy",
+        "on": "The table",
+        "values": [
+          "true"
+        ],
+        "default": "The table does not load.",
+        "description": "Says that the rows are not complete."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-table-scroll",
+        "description": "The scroll container. Give it role=\"region\", a name and tabindex=\"0\". A shadow at an edge shows that more content exists."
+      },
+      {
+        "selector": ".sg-table-message",
+        "description": "The only cell of a loading, empty or error row. It can contain one action, such as Try again."
+      }
+    ],
+    "markup": "<div class=\"sg-table-scroll\" role=\"region\" aria-label=\"Site readings\" tabindex=\"0\">\n  <table class=\"sg-table\">\n    <caption>Site readings at 10:05 UTC</caption>\n    <thead>\n      <tr>\n        <th scope=\"col\"><input type=\"checkbox\" data-select-all aria-label=\"Select all sites\"></th>\n        <th scope=\"col\">Site</th>\n        <th scope=\"col\" data-numeric aria-sort=\"descending\"><button type=\"button\">Latency (ms)</button></th>\n        <th scope=\"col\">Last reading</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td><input type=\"checkbox\" data-select value=\"north-07\" aria-label=\"Select North 07\"></td>\n        <th scope=\"row\">North 07</th>\n        <td data-numeric data-value=\"88\">88</td>\n        <td>10:05 UTC</td>\n      </tr>\n      <tr data-state=\"stale\">\n        <td><input type=\"checkbox\" data-select value=\"west-12\" aria-label=\"Select West 12\"></td>\n        <th scope=\"row\">West 12</th>\n        <td data-numeric data-value=\"32\">32</td>\n        <td>09:52 UTC, stale</td>\n      </tr>\n      <tr>\n        <td><input type=\"checkbox\" data-select value=\"east-12\" aria-label=\"Select East 12\"></td>\n        <th scope=\"row\">East 12</th>\n        <td data-numeric>Missing</td>\n        <td>No reading</td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n<p role=\"status\">No sites selected</p>",
+    "script": "import { bindTableSelection, sortRows } from '@signal/ui';\n\nconst table = document.querySelector('.sg-table');\nconst status = document.querySelector('.sg-table-scroll + [role=\"status\"]');\nconst selection = bindTableSelection(table, {\n  onChange: ids => { status.textContent = ids.length + ' selected'; },\n});\n\nconst header = table.querySelector('[aria-sort]');\nconst sites = [...table.tBodies[0].rows].map(row => {\n  const { value } = row.cells[2].dataset;\n  return { row, latency: value === undefined ? null : Number(value) }; // A missing reading is null.\n});\nheader.querySelector('button').addEventListener('click', () => {\n  header.ariaSort = header.ariaSort === 'descending' ? 'ascending' : 'descending';\n  table.tBodies[0].append(...sortRows(sites, site => site.latency, header.ariaSort).map(site => site.row));\n  selection.refresh();\n});",
+    "helpers": [
+      "sortRows",
+      "formatValue",
+      "bindTableSelection",
+      "bindVirtualRows",
+      "rowWindow"
+    ],
+    "react": "Table",
+    "knownProblems": [
+      "With bindVirtualRows, the search of the browser finds only the rows that are in the page. Supply a filter field for the data.",
+      "With bindVirtualRows, print and copy contain only the rows that are in the page. Supply an export.",
+      "With bindVirtualRows, all rows must have the same height, so cells do not wrap.",
+      "With bindVirtualRows, a row that arrives above the view moves the visible rows down. Hold updates while the operator reads, or add rows at the end.",
+      "With useRowWindow in React, a control loses the focus when its row leaves the view. In HTML, bindVirtualRows keeps the focus.",
+      "The shadow at a scroll edge does not show over a row with its own background, for example a selected row."
+    ],
+    "story": "components-table--overview",
+    "failure": "components-table--failure"
+  },
+  {
+    "name": "Event Log",
+    "aliases": [
+      "Log Viewer",
+      "Activity Feed"
+    ],
+    "category": "Data display",
+    "status": "experimental",
+    "since": "0.2.0",
+    "selector": ".sg-log",
+    "styles": "log",
+    "needs": [
+      "action",
+      "severity"
+    ],
+    "description": "Follow events as they arrive, and read back without a jump.",
+    "anatomy": "A named group holds a scroll region with role=\"log\", and a list of entries in it. Each entry has a time, an optional severity, an optional source and a message. A button returns to the newest entry.",
+    "guidance": "Append entries in time order. The log does not sort them. It follows new entries while the newest one is in view, and stops when the operator scrolls back. The button then shows the number of new events. Name the time zone in the label, because the entries show UTC without a zone. A screen reader hears at most 5 new entries in 2 seconds. For more, it hears only their number. While the operator reads back, the log is silent. Announce a critical alarm in a separate Notice, not only in the log.",
+    "useWhen": [
+      "The operator watches events that arrive now.",
+      "The operator reads the order of events around an incident."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The operator sorts, filters or selects records.",
+        "instead": "Use Table."
+      },
+      {
+        "situation": "One event needs an immediate reaction.",
+        "instead": "Use Notice with role=\"alert\"."
+      },
+      {
+        "situation": "The operator searches a long history.",
+        "instead": "Use Table with bindVirtualRows and a Filter. The log keeps only the newest entries."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves to the log, then to the button when new events wait."
+      },
+      {
+        "keys": [
+          "Arrow up",
+          "Arrow down",
+          "Page Up",
+          "Page Down",
+          "Home",
+          "End"
+        ],
+        "action": "Scroll the log when it has focus. Home stops the log. End follows new events again."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Show the newest event when the button has focus. Focus then moves to the log."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "data-follow",
+        "on": "The return button",
+        "description": "The button shows the newest event and follows new ones. Signal writes its text and shows it when events wait."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-log-time",
+        "description": "The time of an entry. bindEventLog writes the entries."
+      },
+      {
+        "selector": ".sg-log-source",
+        "description": "The device or service that sent the event."
+      },
+      {
+        "selector": ".sg-log-message",
+        "description": "The text of the event. Long identifiers wrap."
+      },
+      {
+        "selector": ".sg-log-summary",
+        "description": "The hidden status text for a burst. bindEventLog adds it."
+      }
+    ],
+    "markup": "<div class=\"sg-log\" role=\"group\" aria-label=\"Network events\">\n  <div role=\"log\" tabindex=\"0\" aria-label=\"Events, times in UTC\">\n    <ol></ol>\n  </div>\n  <button type=\"button\" class=\"sg-button\" data-follow hidden></button>\n</div>",
+    "script": "import { bindEventLog } from '@signal/ui';\n\nconst log = bindEventLog(document.querySelector('.sg-log'), { limit: 500 });\nlog.append([\n  { id: 'e-1', atMs: Date.UTC(2026, 0, 15, 10, 5), severity: 'major', source: 'north-07', message: 'Latency above 80 ms.' },\n]);",
+    "helpers": [
+      "bindEventLog"
+    ],
+    "react": "EventLog",
+    "knownProblems": [
+      "When the entry that the operator reads leaves because of the limit, the log shows the oldest entry that remains.",
+      "The log does not show that the connection to the source is lost. Show that in a Notice."
+    ],
+    "story": "components-event-log--overview",
+    "failure": "components-event-log--failure"
+  },
+  {
+    "name": "Metric",
+    "aliases": [
+      "Statistic",
+      "KPI"
+    ],
+    "category": "Data display",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-metric",
+    "styles": "metric",
+    "description": "Present a measurement, its unit and its timestamp.",
+    "anatomy": "A definition term names the measurement. The first value includes the unit. The second records when it was measured.",
+    "guidance": "Supply a label, unit and timestamp. Preserve zero and distinguish missing from stale. Never append a unit to a missing value.",
+    "useWhen": [
+      "One value is important, such as the last latency of a site, and the operator needs its unit and time.",
+      "A value is missing. formatValue writes the word and not a zero."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The change over time is important.",
+        "instead": "Use Trend."
+      },
+      {
+        "situation": "The operator compares the value of many sites.",
+        "instead": "Use Table."
+      },
+      {
+        "situation": "The value is a count next to a label.",
+        "instead": "Use Badge."
+      }
+    ],
+    "keyboard": [],
+    "attributes": [
+      {
+        "name": "data-state",
+        "values": [
+          "stale",
+          "unknown"
+        ],
+        "description": "Makes an old or absent value look less certain. Also say it in the last line, for example \"Last reading 10:05 UTC\"."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-metric dt",
+        "description": "The name of the measurement."
+      },
+      {
+        "selector": ".sg-metric dt + dd",
+        "description": "The value with its unit. Write Missing without a unit when there is no value."
+      },
+      {
+        "selector": ".sg-metric dd",
+        "description": "The time of the observation, or the source."
+      }
+    ],
+    "markup": "<dl class=\"sg-metric\"><dt>Last known latency</dt><dd>88 ms</dd><dd>10:05 UTC</dd></dl>",
+    "script": "import { formatValue } from '@signal/ui';\n\nconst latency = null;\nconst unit = latency === null ? '' : ' ms';\ndocument.querySelector('.sg-metric dd').textContent = formatValue(latency) + unit; // Missing",
+    "helpers": [
+      "formatValue"
+    ],
+    "react": "Metric",
+    "story": "components-metric--overview",
+    "failure": "components-metric--failure"
+  },
+  {
+    "name": "Trend",
+    "aliases": [
+      "Line Chart",
+      "Time Series"
+    ],
+    "category": "Data display",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": "sg-trend",
+    "styles": "trend",
+    "needs": [
+      "action"
+    ],
+    "description": "Inspect one to four series over time, with gaps and an optional threshold.",
+    "anatomy": "A legend names each series and the threshold. The plot stops the line at missing samples. A native range input covers the plot, and two buttons move to the previous or next reading. A caption and a table outside the element provide the same evidence.",
+    "guidance": "Register the element before you assign the model property. Provide a visible caption and an accessible HTML readings table outside this element. Supply ordered unique samples with explicit nulls for gaps. Assign a new model for each update: the selected time and the focus stay. Listen to sg-trend-error during development.",
+    "useWhen": [
+      "An operator must see when a metric changed, and for how long.",
+      "An operator must compare a metric with its limit.",
+      "Two to four series have the same unit and the same period."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "Only the latest value is important.",
+        "instead": "Use Metric."
+      },
+      {
+        "situation": "The operator must compare exact values of many items.",
+        "instead": "Use Table."
+      },
+      {
+        "situation": "The series have different units.",
+        "instead": "Use one Trend for each unit, with the same interval."
+      },
+      {
+        "situation": "There are more than four series.",
+        "instead": "Use Table to select the items, and show the selected items in Trend."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves to the plot, then to the two buttons."
+      },
+      {
+        "keys": [
+          "ArrowRight",
+          "ArrowUp"
+        ],
+        "action": "Selects the next reading. Time runs left to right on each page."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowDown"
+        ],
+        "action": "Selects the previous reading."
+      },
+      {
+        "keys": [
+          "PageUp",
+          "PageDown"
+        ],
+        "action": "Moves approximately one tenth of the readings. The browser sets the exact distance."
+      },
+      {
+        "keys": [
+          "Home"
+        ],
+        "action": "Selects the first reading."
+      },
+      {
+        "keys": [
+          "End"
+        ],
+        "action": "Selects the latest reading and follows new readings."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a button, selects the previous or next reading."
+      }
+    ],
+    "attributes": [],
+    "parts": [
+      {
+        "selector": ".sg-trend-legend",
+        "description": "The names of the series and the threshold, with the color and dash pattern of each line."
+      },
+      {
+        "selector": ".sg-trend-graph",
+        "description": "The plot. It takes a click or a horizontal drag."
+      },
+      {
+        "selector": ".sg-trend-range",
+        "description": "The native range input that covers the plot. The plot shows its focus ring."
+      },
+      {
+        "selector": ".sg-trend-controls",
+        "description": "The previous and next buttons and the reading."
+      },
+      {
+        "selector": ".sg-trend-reading",
+        "description": "The selected time, time zone and values."
+      }
+    ],
+    "markup": "<sg-trend></sg-trend>",
+    "script": "import '@signal/ui/trend';\n\nconst start = Date.UTC(2026, 0, 15, 10);\nconst values = [32, 36, null, 84, 91, 88];\nconst trend = document.querySelector('sg-trend');\ntrend.model = {\n  label: 'p95 latency',\n  unit: 'ms',\n  threshold: 80,\n  samples: values.map((value, minute) => ({ atMs: start + minute * 60_000, value })),\n};\ntrend.addEventListener('sg-trend-select', event => console.log(event.detail.values));",
+    "register": "@signal/ui/trend",
+    "property": "model",
+    "events": [
+      {
+        "name": "sg-trend-select",
+        "description": "The operator selected a reading. The detail is a TrendSelection. An update from the application does not send it."
+      },
+      {
+        "name": "sg-trend-error",
+        "description": "The model or selectedAt is not valid. The detail is an Error with the cause and the correction. The console shows it too."
+      }
+    ],
+    "react": "Trend",
+    "knownProblems": [
+      "A domain with two numbers cuts readings and a threshold that are outside. The reading text still shows the value.",
+      "The dash patterns of dense, irregular series are difficult to see. Use the reading text or separate charts.",
+      "A focused plot that follows the latest reading changes its value at each update. A screen reader can announce this change."
+    ],
+    "story": "components-trend--overview",
+    "failure": "components-trend--failure"
+  },
+  {
+    "name": "Topology",
+    "aliases": [
+      "Network Map",
+      "Dependency Map"
+    ],
+    "category": "Data display",
+    "status": "experimental",
+    "since": "0.2.0",
+    "selector": "sg-topology",
+    "styles": "topology",
+    "needs": [
+      "action",
+      "status",
+      "table"
+    ],
+    "description": "Show which sites depend on a failed link or node.",
+    "anatomy": "Nodes stand in one row for each tier, with the core at the top. A line connects two nodes. A sign and a color give each state, and a failed link is a broken line with a cross. The text below the map describes the selected node and its links.",
+    "guidance": "Assign the TopologyModel property after registration. Use it for up to about 60 nodes in tiers. Always supply a table or list with the same nodes, states and links outside this element. Replace the model for an update. A change of state never moves a node. Send stale or unknown when the evidence is old or missing, never normal. The map does not mirror on a right-to-left page.",
+    "useWhen": [
+      "An operator must see which sites depend on a failed link or node.",
+      "The network has tiers, such as core, aggregation and access, and up to about 60 nodes.",
+      "The positions on a site plan matter. Give each node a position."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The network has many more than 60 nodes.",
+        "instead": "Show one region in the map and use a Table with a Search for the full network."
+      },
+      {
+        "situation": "The operator compares readings or sorts sites.",
+        "instead": "Use a Table."
+      },
+      {
+        "situation": "The operator moves nodes, edits links, or explores a graph without tiers.",
+        "instead": "Use a graph editor. Signal has none."
+      },
+      {
+        "situation": "The links do not matter for the decision.",
+        "instead": "Use a list with a Status for each site."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves to the map and out of it. The map has one tab stop."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves to the nearest node on that side of the picture, first in the same row. The direction is the same on a right-to-left page."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Moves to the nearest node in the next row."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves to the first or last node."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Selects the node. The text below the map gives its links."
+      }
+    ],
+    "attributes": [],
+    "parts": [
+      {
+        "selector": ".sg-topology-map",
+        "description": "The named group with the picture. It scrolls when the page is narrower than the labels permit."
+      },
+      {
+        "selector": ".sg-topology-node",
+        "description": "A native button for each node. data-state gives the state and aria-current marks the selection."
+      },
+      {
+        "selector": ".sg-topology-link",
+        "description": "The line of a link. Assistive technology does not read it."
+      },
+      {
+        "selector": ".sg-topology-sign",
+        "description": "The sign and the label at the middle of a link. Assistive technology does not read it."
+      },
+      {
+        "selector": ".sg-topology-text",
+        "description": "A polite live region with the hint, the selected node and its links, or the reason for a missing map."
+      }
+    ],
+    "markup": "<figure>\n  <figcaption>Regional network at 10:05 UTC</figcaption>\n  <sg-topology></sg-topology>\n</figure>\n<table class=\"sg-table\">\n  <caption>Nodes and links</caption>\n  <thead><tr><th scope=\"col\">Node</th><th scope=\"col\">State</th><th scope=\"col\">Links</th></tr></thead>\n  <tbody>\n    <tr>\n      <th scope=\"row\"><button class=\"sg-button\" data-size=\"small\" type=\"button\">Quay 21</button></th>\n      <td><span class=\"sg-status\" data-state=\"stale\">Stale</span></td>\n      <td>Agg East: Critical</td>\n    </tr>\n  </tbody>\n</table>",
+    "script": "import '@signal/ui/topology';\n\nconst map = document.querySelector('sg-topology');\nmap.model = {\n  label: 'Regional network',\n  nodes: [\n    { id: 'agg-e', label: 'Agg East', tier: 0, state: 'normal' },\n    { id: 'quay-21', label: 'Quay 21', tier: 1, state: 'stale', detail: 'Last reading 09:58 UTC' },\n  ],\n  links: [{ source: 'agg-e', target: 'quay-21', state: 'critical', label: '1 Gbit/s' }],\n};\nmap.addEventListener('sg-topology-select', event => console.log(event.detail.id));\ndocument.querySelector('.sg-table button').addEventListener('click', () => { map.selected = 'quay-21'; });",
+    "register": "@signal/ui/topology",
+    "property": "model",
+    "events": [
+      {
+        "name": "sg-topology-select",
+        "description": "The operator selected a node. The detail is { id }. A change of the selected property from code sends no event."
+      },
+      {
+        "name": "sg-topology-error",
+        "description": "The model is not valid. The detail is the Error with the cause and the correction. The console shows it too."
+      }
+    ],
+    "react": "Topology",
+    "knownProblems": [
+      "A link that goes over a tier can pass behind a node when no free path is near.",
+      "The operator cannot clear the selection in the map. Set selected to null from a button outside it.",
+      "On a small page the map starts at its left side, so a failed link can be outside the visible part. Name the failure in the caption.",
+      "The labels in the map have at most two lines. The table outside the map gives the full names."
+    ],
+    "story": "components-topology--overview",
+    "failure": "components-topology--failure"
   },
   {
     "name": "Empty State",
+    "aliases": [
+      "Zero State"
+    ],
+    "category": "Data display",
+    "status": "experimental",
+    "since": "0.1.0",
     "selector": ".sg-empty-state",
-    "markup": "<div class=\"sg-empty-state\">\n  <strong>No matching sites</strong>\n  <p>Try another region or remove the site filter.</p>\n  <button class=\"sg-button\" type=\"button\">Clear filters</button>\n</div>",
-    "guidance": "Distinguish an empty result from a failed request. Explain the next useful action without implying that an unknown state is healthy.",
-    "story": "components-empty-state--overview",
-    "failure": "components-empty-state--failure",
+    "styles": "notice",
+    "needs": [
+      "action"
+    ],
     "description": "Explain why a view contains no records.",
-    "anatomy": "A heading identifies the empty result. Supporting text explains why, followed by one recovery action."
+    "anatomy": "A heading identifies the empty result. Supporting text explains why, followed by one recovery action.",
+    "guidance": "Distinguish an empty result from a failed request. Explain the next useful action without implying that an unknown state is healthy.",
+    "useWhen": [
+      "A filter or a search matched no records. Offer to clear it.",
+      "A list is correctly empty, such as no open alarms, and the page knows this from a successful request."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The request failed or the feed is silent.",
+        "instead": "Use Notice with a retry action. An empty list looks like good health."
+      },
+      {
+        "situation": "The records are not loaded yet.",
+        "instead": "Use Skeleton."
+      },
+      {
+        "situation": "One value is missing.",
+        "instead": "Use Metric with the word Missing."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the action."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Starts the action. When the button goes away, move focus to the result."
+      }
+    ],
+    "attributes": [],
+    "parts": [
+      {
+        "selector": ".sg-empty-state > strong",
+        "description": "The fact, such as No matching sites."
+      },
+      {
+        "selector": ".sg-empty-state p",
+        "description": "The reason and the next step."
+      }
+    ],
+    "markup": "<div class=\"sg-empty-state\">\n  <strong>No matching sites</strong>\n  <p>Try another region or remove the site filter.</p>\n  <button class=\"sg-button\" type=\"button\">Clear filters</button>\n</div>",
+    "react": "EmptyState",
+    "story": "components-empty-state--overview",
+    "failure": "components-empty-state--failure"
+  },
+  {
+    "name": "Card",
+    "aliases": [
+      "Tile",
+      "Panel"
+    ],
+    "category": "Content",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-card",
+    "styles": "content",
+    "description": "Group related content in a bordered surface.",
+    "anatomy": "A border and a surface contain the content. The content supplies its own heading.",
+    "guidance": "Use a card for one subject. Make the complete card a link only when it has one destination and no other control.",
+    "useWhen": [
+      "A screen compares subjects of the same kind, such as sites or reports."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The subjects have the same fields and an operator compares values",
+        "instead": "Table"
+      },
+      {
+        "situation": "The text needs the attention of the operator",
+        "instead": "Notice"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves to a card that is a link. A card that is not a link takes no focus."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Follows the link."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "data-inset",
+        "values": [
+          "none"
+        ],
+        "default": "Space on each side",
+        "description": "Removes the inner space, for a table or an image that touches the border."
+      }
+    ],
+    "parts": [],
+    "markup": "<a class=\"sg-card\" href=\"#north-07\"><strong>North 07</strong><br>Warning since 10:04 UTC</a>",
+    "react": "Card",
+    "story": "components-card--overview",
+    "failure": "components-card--failure"
+  },
+  {
+    "name": "Disclosure",
+    "aliases": [
+      "Accordion",
+      "Expander",
+      "Details"
+    ],
+    "category": "Content",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-disclosure",
+    "styles": "content",
+    "description": "Let the operator open more detail in place.",
+    "anatomy": "A native summary names the detail. The browser supplies the button behavior and the state.",
+    "guidance": "Use details and summary. The content opens without a script, and browsers can find text in it. Name the content, not the action.",
+    "useWhen": [
+      "Most operators do not need the detail, and those who do can open it without losing their position."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The detail changes the decision of the operator",
+        "instead": "Visible text or a Notice"
+      },
+      {
+        "situation": "Only one of several views is visible at a time",
+        "instead": "Tabs"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Opens and closes the detail."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "open",
+        "description": "Opens the detail in the first view."
+      }
+    ],
+    "parts": [
+      {
+        "selector": ".sg-disclosure > summary",
+        "description": "The heading that opens and closes the content. Keep the text short."
+      }
+    ],
+    "markup": "<details class=\"sg-disclosure\">\n  <summary>Minute readings</summary>\n  <p>10:03 UTC 84 ms, 10:04 UTC 91 ms, 10:05 UTC 88 ms</p>\n</details>",
+    "react": "Disclosure",
+    "story": "components-disclosure--overview",
+    "failure": "components-disclosure--failure"
+  },
+  {
+    "name": "Code Block",
+    "aliases": [
+      "Snippet",
+      "Terminal Output"
+    ],
+    "category": "Content",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-code-block",
+    "styles": "content",
+    "needs": [
+      "action"
+    ],
+    "description": "Show a command, a configuration or an output that people copy.",
+    "anatomy": "Preformatted text wraps in the surface. An optional button copies it, and a status text gives the result.",
+    "guidance": "Show the copy button only when a script handles it. The text stays readable and selectable. Give the result in words, because the clipboard can refuse.",
+    "useWhen": [
+      "An operator copies a command, an identifier or an extract of a log."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "The lines are events with a time and a severity",
+        "instead": "Event Log"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves to the copy button."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Copies the text and announces the result."
+      }
+    ],
+    "attributes": [],
+    "parts": [
+      {
+        "selector": ".sg-code-block pre",
+        "description": "The code. A long line continues on the next line."
+      }
+    ],
+    "markup": "<div class=\"sg-code-block\">\n  <pre><code>show interface north-07 | include latency</code></pre>\n  <button type=\"button\" class=\"sg-button\" hidden>Copy</button>\n  <span role=\"status\"></span>\n</div>",
+    "script": "import { copyText } from '@signal/ui';\n\nconst block = document.querySelector('.sg-code-block');\nconst button = block.querySelector('button');\nbutton.hidden = false;\nbutton.addEventListener('click', async () => {\n  const result = await copyText(block.querySelector('code'));\n  block.querySelector('[role=\"status\"]').textContent =\n    result === 'copied' ? 'Copied.' : 'The text is selected. Copy it with the keyboard.';\n});",
+    "helpers": [
+      "copyText"
+    ],
+    "react": "CodeBlock",
+    "story": "components-code-block--overview",
+    "failure": "components-code-block--failure"
+  },
+  {
+    "name": "Visually Hidden",
+    "aliases": [
+      "Screen Reader Only",
+      "sr-only"
+    ],
+    "category": "Content",
+    "status": "experimental",
+    "since": "0.1.0",
+    "selector": ".sg-visually-hidden",
+    "styles": "content",
+    "description": "Give text to a screen reader when the layout already shows the meaning.",
+    "anatomy": "The text has no visible size and stays in the accessibility tree.",
+    "guidance": "Prefer visible text. Do not hide a control with this class, because focus must be visible.",
+    "useWhen": [
+      "A table needs a caption and a visible heading already names it.",
+      "A live region announces a result that the screen shows in another way."
+    ],
+    "avoidWhen": [
+      {
+        "situation": "All operators need the text",
+        "instead": "Visible text"
+      },
+      {
+        "situation": "The content is not for anybody now",
+        "instead": "The hidden attribute"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [],
+        "action": "The text takes no focus."
+      }
+    ],
+    "attributes": [],
+    "parts": [],
+    "markup": "<p>7 <span class=\"sg-visually-hidden\">sites are normal</span><span aria-hidden=\"true\">✓</span></p>",
+    "react": "VisuallyHidden",
+    "story": "components-visually-hidden--overview",
+    "failure": "components-visually-hidden--failure"
   }
 ]

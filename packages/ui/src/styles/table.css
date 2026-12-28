@@ -1,0 +1,157 @@
+@layer signal.components {
+  .sg-table {
+    box-sizing: border-box;
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .sg-table :is(th, td) {
+    padding: var(--sg-cell-padding) var(--sg-space-4);
+    text-align: start;
+    border-block-end: 1px solid var(--sg-border);
+  }
+  .sg-table > caption:not(.sg-visually-hidden) { padding-block-end: var(--sg-space-2); text-align: start; }
+  .sg-table th { font-weight: 600; }
+  .sg-table thead th {
+    background: var(--sg-subtle);
+    font-size: .8125rem;
+    color: var(--sg-muted);
+    padding-block: var(--sg-space-2);
+  }
+  .sg-table [data-numeric] {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .sg-table thead button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sg-space-1);
+    min-inline-size: 24px;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    background: none;
+    padding: 0;
+    border: none;
+    min-block-size: 32px;
+    cursor: pointer;
+  }
+  .sg-table thead button:hover { text-decoration: underline; }
+  .sg-table [aria-sort]:is([aria-sort="ascending"], [aria-sort="descending"]) button { color: var(--sg-accent); }
+  /* Each sort button has a sign of the same width, so a sort does not change the column width. */
+  .sg-table thead button::after {
+    content: "\2195";
+    content: "\2195" / "";
+    flex: none;
+    inline-size: 1em;
+    text-align: center;
+  }
+  .sg-table [aria-sort="ascending"] button::after { content: "\2191"; content: "\2191" / ""; }
+  .sg-table [aria-sort="descending"] button::after { content: "\2193"; content: "\2193" / ""; }
+  .sg-table [data-numeric] button { flex-direction: row-reverse; }
+  .sg-table button:focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: var(--sg-focus-offset);
+    scroll-margin-block: var(--sg-space-4);
+  }
+  .sg-table tbody tr:is(:hover, :focus-within) { background: var(--sg-subtle); }
+
+  /* The checkbox is the target, so it has the full 24 px. The margin keeps the row height. */
+  .sg-table :is([data-select], [data-select-all]) {
+    display: block;
+    inline-size: 24px;
+    block-size: 24px;
+    margin: -4px 0;
+    accent-color: var(--sg-accent);
+    cursor: pointer;
+  }
+  .sg-table :is([data-select], [data-select-all]):focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: 0;
+  }
+  .sg-table :is(th, td):has(> [data-select], > [data-select-all]) { inline-size: 24px; }
+  .sg-table tbody tr:has([data-select]:checked) { background: var(--sg-selected); }
+  .sg-table tbody tr:has([data-select]:checked) > :first-child { position: relative; }
+  .sg-table tbody tr:has([data-select]:checked) > :first-child::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-inline-start: 3px solid var(--sg-accent);
+  }
+
+  /* Old evidence is muted and has no state color. The host adds the text with the time. */
+  .sg-table tbody tr[data-state="stale" i], .sg-table [data-state="stale" i] > *, .sg-table td[data-state="stale" i] {
+    color: var(--sg-muted);
+    font-weight: 400;
+  }
+  .sg-table :is(tr[data-state="stale" i] > *, td[data-state="stale" i]) {
+    background-image: repeating-linear-gradient(135deg, var(--sg-subtle) 0 4px, transparent 4px 8px);
+  }
+  .sg-table [data-state="stale" i] .sg-status {
+    --_ink: var(--sg-muted);
+    --_fill: var(--sg-surface);
+  }
+
+  .sg-table .sg-table-message {
+    padding-block: var(--sg-space-6);
+    color: var(--sg-muted);
+    white-space: normal;
+  }
+  .sg-table .sg-table-message[data-tone="danger"] {
+    color: var(--sg-danger);
+    background: var(--sg-danger-bg);
+  }
+  .sg-table tbody tr:has(> .sg-table-message):is(:hover, :focus-within) { background: none; }
+
+  /* The covers move with the content and hide the shadow at an edge that has no more content. */
+  .sg-table-scroll {
+    --_shade: color-mix(in srgb, var(--sg-text) 28%, transparent);
+    box-sizing: border-box;
+    position: relative;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: auto;
+    scroll-padding-block-start: 3rem;
+    background:
+      linear-gradient(var(--sg-surface) 0 0) 0 100% / 100% 16px no-repeat local,
+      linear-gradient(to top, var(--_shade), transparent) 0 100% / 100% 10px no-repeat scroll,
+      linear-gradient(var(--sg-surface) 0 0) 0 0 / 16px 100% no-repeat local,
+      linear-gradient(var(--sg-surface) 0 0) 100% 0 / 16px 100% no-repeat local,
+      linear-gradient(to right, var(--_shade), transparent) 0 0 / 10px 100% no-repeat scroll,
+      linear-gradient(to left, var(--_shade), transparent) 100% 0 / 10px 100% no-repeat scroll,
+      var(--sg-surface);
+  }
+  .sg-table-scroll:focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: -3px;
+  }
+  /* Collapsed borders do not move with a sticky heading. */
+  .sg-table-scroll > .sg-table { border-collapse: separate; border-spacing: 0; }
+  .sg-table-scroll > .sg-table > thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--sg-layer-sticky);
+  }
+
+  /* A row count means that the page contains only some rows. They need one height and a limited view. */
+  .sg-table-scroll:has(> .sg-table[aria-rowcount]) { max-block-size: min(40rem, 80vh); }
+  .sg-table[aria-rowcount] tbody :is(th, td):not(.sg-table-message) { white-space: nowrap; }
+  .sg-table tr[aria-hidden="true"] { visibility: hidden; }
+
+  @media (forced-colors: active) {
+    .sg-table .sg-table-message[data-tone="danger"] { border: 2px solid CanvasText; }
+  }
+  @media print {
+    .sg-table-scroll { overflow: visible; max-block-size: none; background: none; }
+    .sg-table-scroll > .sg-table > thead { position: static; }
+    .sg-table tr { break-inside: avoid; }
+    /* A spacer for 10,000 rows would print many empty pages. */
+    .sg-table tr[aria-hidden="true"] { display: none; }
+  }
+}

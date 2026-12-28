@@ -1,0 +1,101 @@
+@layer signal.components {
+  .sg-status {
+    --_ink: var(--sg-muted);
+    --_fill: var(--sg-subtle);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px var(--sg-space-2);
+    font: var(--sg-type-caption);
+    color: var(--_ink);
+    background: var(--_fill);
+    border-radius: var(--sg-radius);
+    vertical-align: middle;
+    print-color-adjust: exact;
+  }
+  .sg-status[hidden] { display: none; }
+
+  /* Give a network state and Signal selects the tone. Stale, unknown and suppressed stay neutral.
+     The state can come from a feed that writes CRITICAL, so the letter case has no effect. */
+  .sg-status:is([data-tone="warning"], [data-state="warning" i]) {
+    --_ink: var(--sg-warning);
+    --_fill: var(--sg-warning-bg);
+  }
+  .sg-status:is([data-tone="success"], [data-state="normal" i], [data-state="cleared" i]) {
+    --_ink: var(--sg-success);
+    --_fill: var(--sg-success-bg);
+  }
+  .sg-status:is([data-tone="danger"], [data-state="critical" i]) {
+    --_ink: var(--sg-danger);
+    --_fill: var(--sg-danger-bg);
+  }
+  .sg-status:is([data-tone="info"], [data-state="maintenance" i], [data-state="acknowledged" i]) {
+    --_ink: var(--sg-info);
+    --_fill: var(--sg-info-bg);
+  }
+
+  /* Each state has its own shape, so the meaning stays without color. */
+  .sg-status::before {
+    content: "";
+    box-sizing: border-box;
+    inline-size: .62em;
+    block-size: .62em;
+    flex: none;
+    border: 1.5px solid currentColor;
+  }
+  .sg-status:is([data-tone="warning"], [data-state="warning" i])::before {
+    border: 0;
+    background: currentColor;
+    inline-size: .85em;
+    block-size: .78em;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  }
+  .sg-status:is([data-tone="danger"], [data-state="critical" i])::before { transform: rotate(45deg); }
+  .sg-status:is([data-tone="success"], [data-state="normal" i], [data-state="cleared" i])::before {
+    background: currentColor;
+    border-radius: 50%;
+  }
+  .sg-status[data-tone="info"]::before { border-radius: 50%; }
+  .sg-status[data-state="stale" i]::before {
+    inline-size: .8em;
+    block-size: .8em;
+    border-radius: 50%;
+    border-style: dotted;
+  }
+  .sg-status[data-state="maintenance" i]::before {
+    inline-size: .8em;
+    block-size: .8em;
+    border-radius: 50%;
+    background: radial-gradient(circle, currentColor 32%, transparent 38%);
+  }
+  .sg-status[data-state="acknowledged" i]::before {
+    inline-size: .8em;
+    block-size: .45em;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-15%) rotate(-45deg);
+  }
+  .sg-status[data-state="suppressed" i]::before {
+    inline-size: .8em;
+    block-size: 0;
+    border-width: 2px 0 0;
+  }
+
+  .sg-badge {
+    box-sizing: border-box;
+    display: inline-block;
+    min-inline-size: 1.5rem;
+    padding: 2px var(--sg-space-2);
+    border-radius: 1em;
+    text-align: center;
+    color: var(--sg-text);
+    background: var(--sg-subtle);
+    font: var(--sg-type-small);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (forced-colors: active) {
+    .sg-status::before { forced-color-adjust: none; color: CanvasText; }
+    .sg-badge { border: 1px solid CanvasText; }
+  }
+}

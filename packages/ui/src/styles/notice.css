@@ -1,0 +1,85 @@
+@layer signal.components {
+  .sg-notice {
+    --_ink: var(--sg-muted);
+    --_fill: var(--sg-subtle);
+    box-sizing: border-box;
+    padding: var(--sg-space-3) var(--sg-space-4);
+    font: var(--sg-type-body);
+    color: var(--_ink);
+    background: var(--_fill);
+    border-inline-start: 3px solid;
+    border-radius: var(--sg-radius);
+  }
+  .sg-notice > :first-child { margin-block-start: 0; }
+  .sg-notice > :last-child { margin-block-end: 0; }
+  /* The color of a page link is for the background of the page. */
+  .sg-notice a:not([class]) { color: inherit; }
+  .sg-notice:focus-visible, .sg-notice a:not([class]):focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: var(--sg-focus-offset);
+  }
+
+  /* Stale and unknown evidence needs a check, so the notice asks for attention. */
+  .sg-notice:is([data-tone="warning"], [data-state="warning" i], [data-state="stale" i], [data-state="unknown" i]) {
+    --_ink: var(--sg-warning);
+    --_fill: var(--sg-warning-bg);
+  }
+  .sg-notice:is([data-tone="success"], [data-state="normal" i], [data-state="cleared" i]) {
+    --_ink: var(--sg-success);
+    --_fill: var(--sg-success-bg);
+  }
+  .sg-notice:is([data-tone="danger"], [data-state="critical" i]) {
+    --_ink: var(--sg-danger);
+    --_fill: var(--sg-danger-bg);
+  }
+  .sg-notice:is([data-tone="info"], [data-state="maintenance" i], [data-state="acknowledged" i]) {
+    --_ink: var(--sg-info);
+    --_fill: var(--sg-info-bg);
+  }
+
+  .sg-toast {
+    box-sizing: border-box;
+    padding: var(--sg-space-4);
+    max-inline-size: min(28rem, 95vw);
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+    background: var(--sg-surface);
+    border: 1px solid var(--sg-control-border);
+    border-radius: var(--sg-radius);
+    box-shadow: var(--sg-elevation);
+  }
+  .sg-toast:not([hidden]) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sg-space-4);
+    flex-wrap: wrap;
+    border-inline-start: 4px solid var(--sg-accent);
+  }
+  /* An empty toast is not visible, but its live region stays in the page for the next message. */
+  .sg-toast:has(> [role="status"]:empty) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sg-toast > [role="status"]:empty ~ * { display: none; }
+
+  .sg-empty-state {
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--sg-space-2);
+    justify-items: center;
+    text-align: center;
+    padding: var(--sg-space-6);
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+    background: var(--sg-subtle);
+  }
+  .sg-empty-state[hidden] { display: none; }
+  .sg-empty-state > strong { font: var(--sg-type-title); }
+  .sg-empty-state p { color: var(--sg-muted); margin: 0; }
+}

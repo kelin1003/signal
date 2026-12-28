@@ -1,0 +1,73 @@
+@layer signal.components {
+  .sg-checkbox, .sg-radio, .sg-switch {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--sg-space-2);
+    min-block-size: var(--sg-control-height);
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+    cursor: pointer;
+  }
+  :is(.sg-checkbox, .sg-radio, .sg-switch)[hidden] { display: none; }
+  :is(.sg-checkbox, .sg-radio, .sg-switch) input {
+    margin: 0;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex: none;
+    accent-color: var(--sg-accent);
+  }
+  :is(.sg-checkbox, .sg-radio, .sg-switch) :focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: var(--sg-focus-offset);
+  }
+  :is(.sg-checkbox, .sg-radio, .sg-switch):has(:disabled) {
+    color: var(--sg-muted);
+    cursor: not-allowed;
+  }
+  .sg-switch input {
+    appearance: none;
+    inline-size: 2.375rem;
+    block-size: 1.375rem;
+    border-radius: 1rem;
+    border: 1px solid var(--sg-control-border);
+    background: var(--sg-surface);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    cursor: inherit;
+  }
+  .sg-switch input::before {
+    content: "";
+    inline-size: 1rem;
+    block-size: 1rem;
+    border-radius: 50%;
+    background: var(--sg-muted);
+  }
+  .sg-switch input:checked { background: var(--sg-accent); border-color: var(--sg-accent); }
+  .sg-switch input:checked::before { background: var(--sg-on-accent); margin-inline-start: auto; }
+  .sg-switch input:disabled { opacity: .55; }
+
+  /* One choice, or a fieldset with choices, together with its help or its error. */
+  .sg-choice {
+    --_note: var(--sg-muted);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+  }
+  fieldset.sg-choice { padding: var(--sg-space-3); border: 1px solid var(--sg-border); border-radius: var(--sg-radius); }
+  .sg-choice > legend { font: var(--sg-type-label); }
+  .sg-choice > small { display: block; font: var(--sg-type-small); color: var(--_note); }
+  .sg-choice:is([aria-invalid="true"], :has(> label > [aria-invalid="true"])) {
+    --_note: var(--sg-danger);
+    padding-inline-start: var(--sg-space-3);
+    border-inline-start: 3px solid var(--sg-danger);
+  }
+
+  @media (forced-colors: active) {
+    .sg-switch input { appearance: auto; display: inline-block; inline-size: 1.375rem; }
+    .sg-switch input::before { display: none; }
+  }
+}

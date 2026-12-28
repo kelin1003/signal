@@ -1,0 +1,44 @@
+@layer signal.components {
+  .sg-dialog {
+    --_inset: clamp(.75rem, 3vw, 1.5rem);
+    box-sizing: border-box;
+    inline-size: min(42rem, 96vw);
+    max-block-size: 90dvh;
+    padding: var(--_inset);
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+    background: var(--sg-surface);
+    border: 1px solid var(--sg-border);
+    border-radius: calc(2 * var(--sg-radius));
+    box-shadow: var(--sg-elevation);
+    overscroll-behavior: contain;
+  }
+  .sg-dialog::backdrop { background: var(--sg-overlay); }
+  .sg-dialog :is(button, a, [tabindex]):focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: var(--sg-focus-offset);
+    scroll-margin-block: var(--sg-space-4);
+  }
+  /* The commands stay in view while long content scrolls. */
+  .sg-dialog:has(> .sg-dialog-actions) { scroll-padding-block-end: 5rem; }
+  .sg-dialog-actions {
+    position: sticky;
+    inset-block-end: calc(-1 * var(--_inset));
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sg-space-2);
+    margin: var(--sg-space-4) calc(-1 * var(--_inset)) calc(-1 * var(--_inset));
+    padding: var(--sg-space-3) var(--_inset);
+    background: var(--sg-surface);
+    border-block-start: 1px solid var(--sg-border);
+  }
+  .sg-dialog.sg-drawer {
+    margin: 0;
+    margin-inline-start: auto;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    max-inline-size: 100%;
+    inline-size: min(100%, 26rem);
+    border-radius: 0;
+  }
+}

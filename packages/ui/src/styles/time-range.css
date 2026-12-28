@@ -1,0 +1,33 @@
+@layer signal.components {
+  .sg-time-range {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--sg-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+  }
+  .sg-time-range[hidden] { display: none; }
+  .sg-time-range > legend {
+    padding: 0;
+    margin-block-end: var(--sg-space-2);
+    font: var(--sg-type-label);
+  }
+  .sg-time-range > .sg-button-group[data-layout] { flex-wrap: wrap; max-inline-size: 100%; }
+  .sg-time-range > .sg-field { flex: 0 1 14rem; }
+  .sg-time-range > .sg-field input { inline-size: 100%; padding-block: 0; font-variant-numeric: tabular-nums; }
+  .sg-time-range-problem, .sg-time-range > small {
+    flex: 1 0 100%;
+    margin: 0;
+    font: var(--sg-type-small);
+  }
+  .sg-time-range > small { color: var(--sg-muted); }
+  .sg-time-range-problem, .sg-time-range:has([aria-invalid="true"]:not([data-own-error])) > small { color: var(--sg-danger); }
+  /* The empty message stays in the page, because a live region must exist before its text. */
+  .sg-time-range-problem:empty, .sg-time-range-problem:empty + small { margin-block-start: calc(-1 * var(--sg-space-3)); }
+}

@@ -1,0 +1,186 @@
+@layer signal.components {
+  sg-topology {
+    box-sizing: border-box;
+    display: block;
+    min-inline-size: 0;
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+  }
+  sg-topology[hidden], .sg-topology-map[hidden] { display: none; }
+  /* The region scrolls when the labels need more width than the page has. */
+  .sg-topology-map { overflow-x: auto; }
+  .sg-topology-canvas {
+    position: relative;
+    isolation: isolate;
+    min-inline-size: calc(var(--_columns) * 5.75rem);
+    block-size: calc(var(--_rows) * (4.25rem + 2 * var(--sg-cell-padding)));
+  }
+  .sg-topology-canvas > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* A normal link is quiet, so that a failed link is the first thing that an operator sees. */
+  .sg-topology-link {
+    --_line: var(--sg-control-border);
+    fill: none;
+    stroke: var(--_line);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .sg-topology-link[data-state="critical"] { --_line: var(--sg-danger); stroke-width: 3.5; stroke-dasharray: 9 6; }
+  .sg-topology-link[data-state="warning"] { --_line: var(--sg-warning); stroke-width: 3; }
+  .sg-topology-link[data-state="maintenance"] { --_line: var(--sg-info); stroke-width: 2; stroke-dasharray: 12 4 2 4; }
+  .sg-topology-link[data-state="acknowledged"] { --_line: var(--sg-info); stroke-width: 2; stroke-dasharray: 14 4; }
+  .sg-topology-link[data-state="suppressed"] { stroke-dasharray: 3 7; }
+  .sg-topology-link[data-state="stale"] { stroke-dasharray: 6 4; }
+  .sg-topology-link[data-state="unknown"] { stroke-width: 2.5; stroke-dasharray: 0 6; stroke-linecap: round; }
+  .sg-topology-link[data-relation="near"] { stroke-width: 3; }
+  .sg-topology-link[data-relation="near"][data-state="critical"] { stroke-width: 4.5; }
+  .sg-topology-link[data-relation="near"]:is([data-state="normal"], [data-state="cleared"]) { --_line: var(--sg-text); }
+  .sg-topology-link[data-relation="far"] { stroke-width: 1; }
+  .sg-topology-link[data-relation="far"]:is([data-state="critical"], [data-state="warning"], [data-state="unknown"]) { stroke-width: 2; }
+
+  .sg-topology-sign, .sg-topology-node {
+    --_ink: var(--sg-muted);
+    position: absolute;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: var(--sg-type-caption);
+  }
+  .sg-topology-sign {
+    gap: var(--sg-space-1);
+    padding: 1px 5px;
+    color: var(--_ink);
+    background: var(--sg-surface);
+    border-radius: var(--sg-radius);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .sg-topology-sign[data-relation="near"] { color: var(--sg-text); }
+  .sg-topology-sign[data-relation="far"] { font-weight: 400; }
+
+  .sg-topology-node {
+    --_edge: var(--sg-control-border);
+    inline-size: max-content;
+    max-inline-size: calc(100% / var(--_columns) - 8px);
+    min-block-size: 2rem;
+    padding: var(--sg-space-1) var(--sg-space-2);
+    color: var(--sg-text);
+    background: var(--sg-surface);
+    border: 1px solid var(--_edge);
+    border-radius: var(--sg-radius);
+    cursor: pointer;
+    text-align: start;
+  }
+  .sg-topology-node > span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+  }
+  .sg-topology-node:hover { background: var(--sg-subtle); }
+  .sg-topology-node:is([data-state="stale"], [data-state="unknown"], [data-state="suppressed"]) { border-style: dashed; }
+  .sg-topology-node[data-state="warning"] { --_edge: var(--sg-warning); background: var(--sg-warning-bg); }
+  .sg-topology-node[data-state="critical"] { --_edge: var(--sg-danger); background: var(--sg-danger-bg); border-width: 2px; }
+  .sg-topology-node:is([data-state="maintenance"], [data-state="acknowledged"]) { --_edge: var(--sg-info); }
+  .sg-topology-node[data-relation="near"] { box-shadow: 0 0 0 1px var(--_edge); }
+  .sg-topology-node[data-relation="far"] { color: var(--sg-muted); font-weight: 400; }
+  .sg-topology-node[data-relation="far"]:is([data-state="normal"], [data-state="cleared"]) { --_edge: var(--sg-border); }
+  .sg-topology-node[aria-current="true"] {
+    background: var(--sg-selected);
+    border: 2px solid var(--sg-accent);
+    box-shadow: 0 0 0 1px var(--sg-accent);
+  }
+  .sg-topology-node:focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: var(--sg-focus-offset);
+    z-index: 1;
+  }
+
+  /* The signs are the same as in status.css. A failed link has a cross. */
+  :is(.sg-topology-sign, .sg-topology-node)[data-state="warning"] { --_ink: var(--sg-warning); }
+  :is(.sg-topology-sign, .sg-topology-node)[data-state="critical"] { --_ink: var(--sg-danger); }
+  :is(.sg-topology-sign, .sg-topology-node):is([data-state="normal"], [data-state="cleared"]) { --_ink: var(--sg-success); }
+  :is(.sg-topology-sign, .sg-topology-node):is([data-state="maintenance"], [data-state="acknowledged"]) { --_ink: var(--sg-info); }
+  :is(.sg-topology-sign, .sg-topology-node)::before {
+    content: "";
+    box-sizing: border-box;
+    inline-size: .62em;
+    block-size: .62em;
+    flex: none;
+    border: 1.5px solid var(--_ink);
+    print-color-adjust: exact;
+  }
+  :is(.sg-topology-sign, .sg-topology-node)[data-state="warning"]::before {
+    border: 0;
+    background: var(--_ink);
+    inline-size: .85em;
+    block-size: .78em;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  }
+  .sg-topology-node[data-state="critical"]::before { transform: rotate(45deg); }
+  .sg-topology-sign[data-state="critical"]::before {
+    border: 0;
+    background: var(--_ink);
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    clip-path: polygon(18% 0, 50% 32%, 82% 0, 100% 18%, 68% 50%, 100% 82%, 82% 100%, 50% 68%, 18% 100%, 0 82%, 32% 50%, 0 18%);
+  }
+  .sg-topology-node:is([data-state="normal"], [data-state="cleared"])::before { background: var(--_ink); border-radius: 50%; }
+  .sg-topology-sign:is([data-state="normal"], [data-state="cleared"], [data-state="stale"], [data-state="unknown"])::before { display: none; }
+  .sg-topology-sign:is([data-state="normal"], [data-state="cleared"]) { color: var(--sg-muted); }
+  .sg-topology-node[data-state="stale"]::before {
+    inline-size: .8em;
+    block-size: .8em;
+    border-radius: 50%;
+    border-style: dotted;
+  }
+  :is(.sg-topology-sign, .sg-topology-node)[data-state="maintenance"]::before {
+    inline-size: .8em;
+    block-size: .8em;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--_ink) 32%, transparent 38%);
+  }
+  :is(.sg-topology-sign, .sg-topology-node)[data-state="acknowledged"]::before {
+    inline-size: .8em;
+    block-size: .45em;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-15%) rotate(-45deg);
+  }
+  :is(.sg-topology-sign, .sg-topology-node)[data-state="suppressed"]::before {
+    inline-size: .8em;
+    block-size: 0;
+    border-width: 2px 0 0;
+  }
+
+  .sg-topology-text {
+    margin: var(--sg-space-3) 0 0;
+    font: var(--sg-type-small);
+    color: var(--sg-muted);
+    overflow-wrap: anywhere;
+  }
+  .sg-topology-text:focus-visible { outline: var(--sg-focus-ring); outline-offset: var(--sg-focus-offset); }
+
+  @media print {
+    .sg-topology-map { overflow: visible; }
+    .sg-topology-canvas { min-inline-size: 0; }
+    .sg-topology-node { break-inside: avoid; }
+  }
+  @media (forced-colors: active) {
+    .sg-topology-link { stroke: CanvasText; }
+    :is(.sg-topology-sign, .sg-topology-node)::before { forced-color-adjust: none; --_ink: CanvasText; }
+    .sg-topology-node { background: Canvas; color: CanvasText; border-color: CanvasText; }
+    .sg-topology-node[aria-current="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+    .sg-topology-node[aria-current="true"]::before { --_ink: HighlightText; }
+    .sg-topology-node[data-relation="near"] { outline: 1px solid CanvasText; }
+    .sg-topology-node:focus-visible { outline: 3px solid Highlight; }
+  }
+}

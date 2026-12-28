@@ -1,0 +1,22 @@
+@layer signal.components {
+  .sg-metric { margin: 0; font: var(--sg-type-body); color: var(--sg-muted); }
+  .sg-metric dt { font: var(--sg-type-label); }
+  .sg-metric dd { margin: 0; font: var(--sg-type-small); }
+  .sg-metric dt + dd {
+    font: var(--sg-type-metric);
+    color: var(--sg-text);
+    margin-block: var(--sg-space-1);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.035em;
+  }
+  .sg-metric:is([data-state="stale" i], [data-state="unknown" i]) dt + dd { color: var(--sg-muted); }
+  .sg-metric[data-state="stale" i] dt + dd {
+    text-decoration: underline dotted;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .2em;
+  }
+  .sg-metric:is([data-state="stale" i], [data-state="unknown" i]) dd:last-child:not(dt + dd) { color: var(--sg-text); font-weight: 600; }
+
+  /* Negative tracking breaks the joined letters of Arabic scripts. */
+  .sg-metric dt + dd:is(:lang(ar), :lang(fa), :lang(ur)) { letter-spacing: 0; }
+}

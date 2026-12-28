@@ -1,0 +1,71 @@
+@layer signal.components {
+  .sg-log {
+    box-sizing: border-box;
+    position: relative;
+    min-inline-size: 0;
+    font: var(--sg-type-small);
+    color: var(--sg-text);
+  }
+  .sg-log[hidden] { display: none; }
+  .sg-log > [role="log"] {
+    container-type: inline-size;
+    box-sizing: border-box;
+    max-block-size: 24rem;
+    overflow: auto;
+    /* bindEventLog keeps the position in all browsers. Two corrections would add up. */
+    overflow-anchor: none;
+    background: var(--sg-surface);
+    border: 1px solid var(--sg-border);
+    border-radius: var(--sg-radius);
+  }
+  .sg-log > [role="log"]:focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: var(--sg-focus-offset);
+  }
+  .sg-log ol { list-style: none; margin: 0; padding: 0; }
+  .sg-log li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sg-space-1) var(--sg-space-3);
+    padding: calc(var(--sg-cell-padding) / 2) var(--sg-space-3);
+    border-block-end: 1px solid var(--sg-border);
+  }
+  .sg-log li:last-child { border-block-end: 0; }
+  .sg-log-time { color: var(--sg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sg-log-source {
+    flex: 0 1 8rem;
+    min-inline-size: 0;
+    font-family: var(--sg-mono);
+    overflow-wrap: anywhere;
+  }
+  .sg-log-message { flex: 1 1 16rem; min-inline-size: 0; overflow-wrap: anywhere; }
+  /* Each value keeps its column when an entry has no severity or no source. */
+  @container (min-width: 44rem) {
+    .sg-log li { display: grid; grid-template-columns: minmax(max-content, 7.25rem) 7.5rem 8rem minmax(0, 1fr); }
+    .sg-log .sg-severity { justify-self: start; }
+    .sg-log-source { grid-column: 3; }
+    .sg-log-message { grid-column: 4; }
+  }
+  .sg-log > [data-follow] {
+    position: absolute;
+    inset-block-end: var(--sg-space-3);
+    inset-inline: 0;
+    inline-size: fit-content;
+    margin-inline: auto;
+    box-shadow: var(--sg-elevation);
+  }
+  .sg-log-summary {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media print {
+    .sg-log > [role="log"] { max-block-size: none; overflow: visible; }
+    .sg-log > [data-follow] { display: none; }
+  }
+}

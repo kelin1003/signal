@@ -1,0 +1,53 @@
+@layer signal.components {
+  .sg-disclosure > summary {
+    cursor: pointer;
+    padding-block: var(--sg-space-2);
+    font: var(--sg-type-label);
+  }
+  :is(.sg-disclosure > summary, a.sg-card):focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: 3px;
+  }
+  .sg-card, .sg-code-block {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    border: 1px solid var(--sg-border);
+    border-radius: var(--sg-radius);
+    padding: var(--sg-space-5);
+    color: var(--sg-text);
+    background: var(--sg-surface);
+  }
+  a.sg-card {
+    display: block;
+    text-decoration: none;
+  }
+  a.sg-card:hover { border-color: var(--sg-accent); }
+  .sg-card[data-inset="none"] { padding: 0; }
+  .sg-code-block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--sg-space-4);
+    background: var(--sg-subtle);
+  }
+  .sg-code-block pre {
+    /* Code goes from left to right in each language. Without this, its last sign moves to the other end. */
+    direction: ltr;
+    flex: 1 1 16rem;
+    min-width: 0;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sg-code-block :is(pre, code) { font: var(--sg-type-code); }
+  /* A live region must stay in the page before it has text. The margin removes the space that the empty one takes. */
+  .sg-code-block > [role="status"]:empty { margin-inline-start: calc(-1 * var(--sg-space-4)); }
+  .sg-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,62 @@
+/* Navigation is expanded until a host enables its disclosure. */
+@layer signal.components {
+  .sg-app-shell {
+    background: var(--sg-surface);
+    color: var(--sg-text);
+    font: var(--sg-type-label);
+    border-block-end: 1px solid var(--sg-border);
+  }
+  .sg-app-shell [hidden] { display: none; }
+  .sg-app-shell :focus-visible { outline: var(--sg-focus-ring); outline-offset: var(--sg-focus-offset); }
+  .sg-app-skip { position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; }
+  .sg-app-skip:focus { inset-block-start: 1rem; z-index: var(--sg-layer-overlay); }
+  .sg-app-bar, .sg-app-nav {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sg-space-3);
+    max-inline-size: 92rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 4rem);
+  }
+  .sg-app-bar { padding-block: var(--sg-space-3); }
+  .sg-app-nav { gap: var(--sg-space-6); }
+  .sg-app-nav a {
+    display: block;
+    padding-block: .75rem;
+    color: var(--sg-muted);
+    text-decoration: none;
+    border-block-end: 3px solid transparent;
+  }
+  .sg-app-nav a:hover, .sg-app-nav a[aria-current="page"] {
+    color: var(--sg-accent);
+    border-color: currentColor;
+  }
+  .sg-app-toggle { display: none; }
+  @media (max-width: 48rem) {
+    .sg-app-toggle:not([hidden]) { display: flex; margin: 0 1rem .75rem; }
+    .sg-app-toggle:not([hidden])[aria-expanded="false"] + .sg-app-nav { display: none; }
+    .sg-app-nav { display: grid; gap: 0; }
+  }
+
+  /* Inline navigation shares a row with search and display preferences. */
+  .sg-app-nav[data-layout="inline"] {
+    display: flex;
+    flex-direction: row;
+    margin-inline: 0;
+    padding-inline: 0;
+    gap: var(--sg-space-8);
+  }
+  .sg-app-nav[data-layout="inline"] a {
+    padding-block: var(--sg-space-2);
+    color: var(--sg-text);
+    border: 0;
+  }
+  .sg-app-nav[data-layout="inline"] a:is(:hover, [aria-current]) {
+    text-decoration: underline;
+    text-underline-offset: var(--sg-space-1);
+    color: var(--sg-accent);
+  }
+  @media print { .sg-app-shell { display: none; } }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "class",
+    "name": "folio-mark",
+    "replacement": "sg-mark",
+    "since": "0.2.0",
+    "removal": "0.2.0",
+    "note": "The class had no Signal prefix and could match host markup."
+  },
+  {
+    "kind": "variable",
+    "name": "--display",
+    "replacement": "--sg-display",
+    "since": "0.2.0",
+    "removal": "0.2.0",
+    "note": "The variable had no Signal prefix and could change host styles."
+  },
+  {
+    "kind": "variable",
+    "name": "--label",
+    "replacement": "--sg-mono",
+    "since": "0.2.0",
+    "removal": "0.2.0",
+    "note": "The variable had no Signal prefix and could change host styles."
+  },
+  {
+    "kind": "variable",
+    "name": "--art",
+    "replacement": "--sg-art",
+    "since": "0.2.0",
+    "removal": "0.2.0",
+    "note": "The variable had no Signal prefix and could change host styles."
+  }
+]

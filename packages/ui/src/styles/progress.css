@@ -1,0 +1,56 @@
+@layer signal.components {
+  .sg-progress {
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--sg-space-2);
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .sg-progress progress {
+    inline-size: 100%;
+    block-size: 1rem;
+    accent-color: var(--sg-accent);
+  }
+  .sg-skeleton {
+    display: block;
+    inline-size: 100%;
+    block-size: 1em;
+    background: var(--sg-subtle);
+    border-radius: var(--sg-radius);
+  }
+  .sg-skeleton + .sg-skeleton { margin-block-start: .625em; }
+  .sg-skeleton:last-child { inline-size: 65%; }
+
+  /* The label carries the meaning. The ring is decoration and stays still with reduced motion. */
+  .sg-spinner {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sg-space-2);
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+  }
+  .sg-spinner[hidden] { display: none; }
+  .sg-spinner::before, .sg-button[aria-busy="true"]::before {
+    content: "";
+    box-sizing: border-box;
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-block-start-color: currentColor;
+    border-radius: 50%;
+    animation: sg-spin 900ms linear infinite;
+  }
+  @keyframes sg-spin { to { transform: rotate(1turn); } }
+  @media (forced-colors: active) {
+    .sg-spinner::before, .sg-button[aria-busy="true"]::before {
+      forced-color-adjust: none;
+      border-color: transparent;
+      border-block-start-color: CanvasText;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sg-spinner::before, .sg-button[aria-busy="true"]::before { animation: none; }
+  }
+}

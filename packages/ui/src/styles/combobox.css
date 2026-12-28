@@ -1,0 +1,75 @@
+@layer signal.components {
+  .sg-combobox { position: relative; grid-template-columns: minmax(0, 1fr); }
+  .sg-combobox .sg-input { inline-size: 100%; }
+  .sg-combobox [role="status"]:not([data-tone="danger"]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* The same element shows the error, so the announcement and the text cannot differ. */
+  .sg-combobox [role="status"][data-tone="danger"] {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font: var(--sg-type-small);
+    color: var(--sg-danger);
+  }
+
+  .sg-listbox {
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: min(28rem, 100vw - 2rem);
+    max-block-size: 20rem;
+    margin: 0;
+    padding: var(--sg-space-1);
+    overflow: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+    background: var(--sg-surface);
+    border: 1px solid var(--sg-control-border);
+    border-radius: var(--sg-radius);
+    box-shadow: var(--sg-elevation);
+  }
+  .sg-listbox > [role="option"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--sg-space-3);
+    box-sizing: border-box;
+    min-block-size: var(--sg-control-height);
+    padding: var(--sg-space-1) var(--sg-space-3);
+    overflow-wrap: anywhere;
+    border-radius: calc(var(--sg-radius) / 2);
+    cursor: pointer;
+  }
+  .sg-listbox > [role="option"] small { font: var(--sg-type-small); color: var(--sg-muted); }
+  .sg-listbox > [role="option"]:hover:where(:not([aria-disabled="true"])) { background: var(--sg-subtle); }
+  .sg-listbox > [role="option"][aria-selected="true"]::after {
+    content: "\2713";
+    /* The empty alternative text needs Firefox 128. aria-selected already gives the state. */
+    content: "\2713" / "";
+    margin-inline-start: auto;
+  }
+  .sg-listbox > [role="option"][data-active] {
+    background: var(--sg-selected);
+    outline: var(--sg-focus-ring);
+    outline-offset: -3px;
+  }
+  .sg-listbox > [role="option"][aria-disabled="true"] { color: var(--sg-muted); cursor: not-allowed; }
+  .sg-listbox > [data-message] { cursor: default; }
+  .sg-listbox mark { font-weight: 600; color: inherit; background: none; text-decoration: underline; text-underline-offset: .2em; }
+
+  @media (forced-colors: active) {
+    .sg-listbox > [role="option"][data-active] { outline-color: Highlight; }
+    .sg-listbox > [role="option"][aria-disabled="true"] { color: GrayText; }
+  }
+}

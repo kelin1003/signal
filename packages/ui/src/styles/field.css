@@ -1,0 +1,85 @@
+@layer signal.components {
+  .sg-field {
+    box-sizing: border-box;
+    display: grid;
+    align-content: start;
+    gap: var(--sg-space-1);
+    min-inline-size: 0;
+    font: var(--sg-type-label);
+    color: var(--sg-text);
+  }
+  .sg-field[hidden] { display: none; }
+  .sg-input, .sg-field :is(input, select, textarea) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--sg-control-height);
+    padding: var(--sg-space-1) var(--sg-space-3);
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+    background: var(--sg-surface);
+    border: 1px solid var(--sg-control-border);
+    border-radius: var(--sg-radius);
+  }
+  /* WebKit keeps a native select at 22 px, so all fields that open a list have one arrow. It is a pair of gradients, because a
+     strict content security policy blocks an image in a style. One pair is at each side of the content: the larger padding at
+     the end shows its pair, and the padding at the start is too small for the other one. The selector :dir() is not reliable,
+     because a bundler for older browsers replaces it with a list of languages. */
+  :is(.sg-select, .sg-field select):not([multiple], [size]), .sg-input[role="combobox"] {
+    --_arrow: var(--sg-muted);
+    --_distance: calc(var(--sg-space-3) + .5rem);
+    appearance: none;
+    padding-inline-end: calc(var(--sg-space-3) + 1.25rem);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--_arrow) 50%), linear-gradient(-45deg, transparent 50%, var(--_arrow) 50%),
+      linear-gradient(45deg, transparent 50%, var(--_arrow) 50%), linear-gradient(-45deg, transparent 50%, var(--_arrow) 50%);
+    background-origin: content-box;
+    background-position:
+      calc(100% + var(--_distance)) 50%, calc(100% + var(--_distance) + .3125rem) 50%,
+      calc(-1 * var(--_distance) - .3125rem) 50%, calc(-1 * var(--_distance)) 50%;
+    background-size: .3125rem .3125rem;
+    background-repeat: no-repeat;
+  }
+  .sg-field textarea, .sg-text-area {
+    inline-size: 100%;
+    min-block-size: calc(2.5 * var(--sg-control-height));
+    padding-block: var(--sg-space-2);
+    resize: vertical;
+  }
+  .sg-field :is(.sg-text-input, .sg-select) { inline-size: 100%; }
+  :is(.sg-input, .sg-field :is(input, select, textarea)):focus-visible {
+    outline: var(--sg-focus-ring);
+    outline-offset: var(--sg-focus-offset);
+    scroll-margin-block: var(--sg-space-4);
+  }
+  :is(.sg-input, .sg-field :is(input, textarea))::placeholder { color: var(--sg-muted); opacity: 1; }
+  :is(.sg-input, .sg-field :is(input, select, textarea)):disabled {
+    color: var(--sg-muted);
+    background-color: var(--sg-subtle);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+  .sg-input[aria-invalid="true"], .sg-field [aria-invalid="true"] {
+    border-color: var(--sg-danger);
+    box-shadow: inset 0 0 0 1px var(--sg-danger);
+  }
+  .sg-field small { font: var(--sg-type-small); color: var(--sg-muted); }
+  /* A helper sets data-own-error when only its own message is an error. The small element is then still help. */
+  .sg-field [aria-invalid="true"]:not([data-own-error]) ~ small { color: var(--sg-danger); }
+  /* Forced colors remove the box shadow and the danger color. */
+  @media (forced-colors: active) {
+    :is(.sg-select, .sg-field select):not([multiple], [size]), .sg-input[role="combobox"] { --_arrow: FieldText; }
+    .sg-input[aria-invalid="true"], .sg-field [aria-invalid="true"] { border: 3px double; }
+  }
+
+  .sg-search {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--sg-space-2);
+    font: var(--sg-type-body);
+    color: var(--sg-text);
+  }
+  .sg-search .sg-field { flex: 1 1 12rem; }
+}

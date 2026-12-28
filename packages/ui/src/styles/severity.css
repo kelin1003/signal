@@ -1,0 +1,77 @@
+@layer signal.components {
+  /* Four bars show the rank. The rank stays readable without color and in print. */
+  .sg-severity {
+    --_ink: var(--sg-muted);
+    --_fill: var(--sg-subtle);
+    --_on: linear-gradient(currentColor 0 0);
+    --_off: linear-gradient(color-mix(in srgb, currentColor 30%, transparent) 0 0);
+    --_1: var(--_off);
+    --_2: var(--_off);
+    --_3: var(--_off);
+    --_4: var(--_off);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px var(--sg-space-2);
+    font: var(--sg-type-caption);
+    color: var(--_ink);
+    background: var(--_fill);
+    border-radius: var(--sg-radius);
+    white-space: nowrap;
+    vertical-align: middle;
+    print-color-adjust: exact;
+  }
+  .sg-severity[hidden] { display: none; }
+  .sg-severity::before {
+    content: "";
+    flex: none;
+    inline-size: 15px;
+    block-size: 11px;
+    background:
+      var(--_1) 0 100% / 3px 40% no-repeat,
+      var(--_2) 4px 100% / 3px 60% no-repeat,
+      var(--_3) 8px 100% / 3px 80% no-repeat,
+      var(--_4) 12px 100% / 3px 100% no-repeat;
+  }
+  .sg-severity[data-severity="critical" i] {
+    --_ink: var(--sg-on-danger);
+    --_fill: var(--sg-danger);
+    --_1: var(--_on);
+    --_2: var(--_on);
+    --_3: var(--_on);
+    --_4: var(--_on);
+  }
+  .sg-severity[data-severity="major" i] {
+    --_ink: var(--sg-major);
+    --_fill: var(--sg-major-bg);
+    --_1: var(--_on);
+    --_2: var(--_on);
+    --_3: var(--_on);
+  }
+  .sg-severity[data-severity="minor" i] {
+    --_ink: var(--sg-warning);
+    --_fill: var(--sg-warning-bg);
+    --_1: var(--_on);
+    --_2: var(--_on);
+  }
+  .sg-severity[data-severity="warning" i] {
+    --_ink: var(--sg-info);
+    --_fill: var(--sg-info-bg);
+    --_1: var(--_on);
+  }
+  .sg-severity[data-severity="cleared" i] {
+    --_ink: var(--sg-success);
+    --_fill: var(--sg-success-bg);
+  }
+  .sg-severity[data-severity="cleared" i]::before {
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  @media (forced-colors: active) {
+    .sg-severity { border: 1px solid CanvasText; }
+    .sg-severity::before { forced-color-adjust: none; color: CanvasText; }
+  }
+}

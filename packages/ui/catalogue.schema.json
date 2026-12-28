@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signal component catalogue",
+  "description": "One entry for each public component. Documentation, Storybook controls, lint rules, editor data, the Figma library and the API check read this file.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "category", "status", "since", "selector", "styles", "description", "anatomy", "guidance", "useWhen", "avoidWhen", "keyboard", "attributes", "parts", "markup", "story", "failure"],
+    "properties": {
+      "name": { "type": "string", "pattern": "^[A-Z][A-Za-z ]+$" },
+      "aliases": { "type": "array", "items": { "type": "string" }, "description": "Names that other systems use, for search." },
+      "category": { "enum": ["Actions", "Forms", "Feedback", "Navigation", "Overlays", "Data display", "Content"] },
+      "status": { "enum": ["experimental", "stable", "deprecated"], "description": "The maintainer changes this value. CONTRIBUTING.md gives the criteria." },
+      "since": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+      "selector": { "type": "string" },
+      "styles": { "type": "string", "pattern": "^[a-z-]+$", "description": "The file in @signal/ui/css/ with the component styles." },
+      "needs": { "type": "array", "items": { "type": "string" }, "description": "Other files in @signal/ui/css/, for the elements in the markup that belong to another family." },
+      "description": { "type": "string" },
+      "anatomy": { "type": "string" },
+      "guidance": { "type": "string" },
+      "useWhen": { "type": "array", "items": { "type": "string" } },
+      "avoidWhen": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["situation", "instead"],
+          "properties": { "situation": { "type": "string" }, "instead": { "type": "string" } }
+        }
+      },
+      "keyboard": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["keys", "action"],
+          "properties": { "keys": { "type": "array", "items": { "type": "string" } }, "action": { "type": "string" } }
+        }
+      },
+      "attributes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "description"],
+          "properties": {
+            "name": { "type": "string" },
+            "on": { "type": "string", "description": "The element that takes the attribute, when it is not the selector." },
+            "values": { "type": "array", "items": { "type": "string" } },
+            "default": { "type": "string", "description": "The behavior without the attribute." },
+            "description": { "type": "string" }
+          }
+        }
+      },
+      "parts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "description"],
+          "properties": { "selector": { "type": "string" }, "description": { "type": "string" } }
+        }
+      },
+      "markup": { "type": "string" },
+      "script": { "type": "string", "description": "A module that gives the markup its behavior or its data. scripts/verify-page.mjs runs it." },
+      "helpers": { "type": "array", "items": { "type": "string" }, "description": "Functions from @signal/ui." },
+      "register": { "type": "string", "description": "The entry point that registers the custom element." },
+      "property": { "type": "string" },
+      "events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "description"],
+          "properties": { "name": { "type": "string" }, "description": { "type": "string" } }
+        }
+      },
+      "react": { "type": "string", "pattern": "^[A-Z][A-Za-z]+$", "description": "The component in @signal/react." },
+      "knownProblems": { "type": "array", "items": { "type": "string" } },
+      "story": { "type": "string", "pattern": "^components-[a-z-]+--overview$" },
+      "failure": { "type": "string", "pattern": "^components-[a-z-]+--failure$" }
+    }
+  }
+}
