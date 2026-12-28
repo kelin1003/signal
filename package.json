@@ -22,7 +22,7 @@
     "@playwright/test": "1.66.1",
     "@storybook/addon-docs": "11.1.0",
     "@storybook/web-components-vite": "11.1.0",
-    "@types/node": "^22",
+    "@types/node": "^26",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "markdown-it": "^15.2.1",
