@@ -1,0 +1,8 @@
+/* One place in the product, with its own class. */
+.shift-actions .sg-button {
+  border-radius: 999px;
+}
+/* An unlayered rule also wins against the states. Supply each state that you change. */
+.shift-actions .sg-button:hover {
+  background-color: var(--sg-selected);
+}

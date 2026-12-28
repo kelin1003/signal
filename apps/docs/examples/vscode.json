@@ -1,0 +1,4 @@
+{
+  "html.customData": ["./node_modules/@signal/ui/dist/vscode.html-custom-data.json"],
+  "css.customData": ["./node_modules/@signal/ui/dist/vscode.css-custom-data.json"]
+}

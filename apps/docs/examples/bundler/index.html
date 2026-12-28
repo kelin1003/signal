@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-look="folio" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North 07</title>
+</head>
+<body>
+  <main class="sg-card">
+    <h1>North 07</h1>
+    <dl class="sg-metric">
+      <dt>Latency</dt>
+      <dd id="latency"></dd>
+      <dd>10:06 UTC</dd>
+    </dl>
+    <button class="sg-button" type="button" id="open" aria-haspopup="dialog">Show the reason</button>
+    <dialog class="sg-dialog" id="reason" aria-labelledby="reason-title">
+      <h2 id="reason-title" tabindex="-1">No reading at 10:06 UTC</h2>
+      <p>The feed sent no sample. The last reading is 88 ms at 10:05 UTC.</p>
+      <form method="dialog" class="sg-dialog-actions"><button class="sg-button">Close</button></form>
+    </dialog>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

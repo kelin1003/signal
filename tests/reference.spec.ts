@@ -23,7 +23,7 @@ test('browse the component reference and switch the live example', async ({page}
 test('documentation navigation and accessibility', async ({page,browserName},info) => {
   const scan = browserName === 'chromium';
   test.setTimeout(90000);
-  for (const slug of ['','components','color','north-07','theming','data-visualization','engineering','design-directions','figma-guide','accessibility-protocol','contributing','content','accessibility','icons','typography','motion','installation','layout','spacing','patterns','figma','governance','component-trend','component-switch','alarm-management','application-shell','documentation-interfaces']) {
+  for (const slug of ['','components','color','north-07','theming','data-visualization','engineering','figma-guide','accessibility-protocol','contributing','content','accessibility','icons','typography','motion','installation','layout','spacing','patterns','forms','figma','governance','component-trend','component-switch','alarm-management','application-shell','documentation-interfaces','tokens','states','styling','loading-error-permission-states','accessibility-status','migration','localization','platform','adoption','component-text-input','component-severity']) {
     await page.goto(slug ? '/'+slug+'.html' : '/');
     if (slug.startsWith('component-')) await expect(page.frameLocator('iframe').locator('.demo')).toBeVisible();
     await page.evaluate(()=>document.fonts.ready);
@@ -64,13 +64,16 @@ test('standalone planner handles midnight, reset and local export', async ({page
 test('Folio tokens, density and focus follow the documented controls', async ({page}) => {
   await page.goto('/color.html');
   const brand = page.locator('.ink').filter({hasText:'--sg-brand'});
+  await page.getByRole('button',{name:'Light mode'}).click();
   const light = await brand.textContent();
   await page.getByRole('button',{name:'Dark mode'}).click();
   await expect(brand).not.toHaveText(light!);
-  await page.locator('aside').getByText('Theming and density').click();
+  await page.locator('aside').getByRole('link',{name:'Theming and density'}).click();
+  await page.waitForURL('**/theming.html*');
   await page.getByLabel('Density').selectOption('compact');
   await expect(page.locator('.density-proof input')).toHaveCSS('min-height','32px');
-  await page.locator('aside').getByText('Accessibility').click();
+  await page.locator('aside').getByRole('link',{name:'Accessibility',exact:true}).click();
+  await page.waitForURL('**/accessibility.html*');
   const inspect = page.getByRole('button',{name:'Inspect North 07'});
   await inspect.press('Enter');
   await expect(page.getByRole('dialog').getByRole('heading')).toBeFocused();
@@ -128,12 +131,16 @@ test('inspector follows the active headers, tooltip and focus', async ({page}) =
 
 test('Figma sheets open full height with keyboard zoom and focus return', async ({page}) => {
   await page.goto('/figma.html');
-  for (const link of await page.locator('.sheet-link').all()) {
+  const links = page.locator('.sheet-link');
+  await expect(links).toHaveCount(5);
+  for (const link of await links.all()) {
     await link.press('Enter');
     const dialog = page.getByRole('dialog');
     const image = dialog.locator('img');
     await expect(image).toBeVisible();
-    await expect.poll(() => image.evaluate(img => img.clientHeight / img.clientWidth)).toBeGreaterThan(3);
+    await expect(image).toHaveJSProperty('src', await link.evaluate(a => (a as HTMLAnchorElement).href));
+    await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(600);
+    await expect(dialog.locator('[data-zoom]')).toHaveAttribute('aria-pressed', 'false');
     await dialog.getByRole('button', {name:'Enlarge'}).click();
     await expect(dialog.locator('.sheet-scroll')).toHaveClass(/zoomed/);
     await page.keyboard.press('Escape');

@@ -1,6 +1,6 @@
 import '../ui/trend.js';
 import { copyText, openDialog } from '../ui/index.js';
-import { syncStudyLinks } from './showcase.js';
+import './showcase.js';
 
 const get = selector => document.querySelector(selector);
 const finder = get('#finder');
@@ -34,35 +34,18 @@ searchForm.onreset = () => {
   input.focus();
 };
 get('#finder nav').onclick = () => finder.close();
-const spec = get('#spec');
-const props = getComputedStyle(document.documentElement);
-const color = key => props.getPropertyValue('--sg-'+key).trim();
-const samples = [
-  () => ['brand','text','muted','surface','chart','warning','success','danger'].map(key=>
-    `<div class="spec-row"><i style="background:${color(key)}"></i><code>--sg-${key}</code><code>${color(key)}</code></div>`).join(''),
-  () => `<p>Display · ${props.getPropertyValue('--display').split(',')[0]}</p><div class="display">Network health</div>
-    <p>Body · Inter</p>Three readings above the threshold since 10:03 UTC.
-    <p>Data · Tabular figures</p><strong style="font-variant-numeric:tabular-nums">88 ms &nbsp; 91 ms &nbsp; 47 ms</strong>`,
-  () => Array.from({length:8},(_,i)=>`<div class="spec-row"><code>--sg-space-${i+1}</code><i style="width:var(--sg-space-${i+1})"></i><code>${4*(i+1)} px</code></div>`).join(''),
-];
-function showSample(link, opener) {
-  get('#spec-title').textContent = link.querySelector('strong').textContent;
-  get('#spec-body').innerHTML = samples[+link.dataset.sample]();
-  openDialog(spec, opener);
-}
-for(const a of document.querySelectorAll('[data-sample],aside a[href^="#"]')) {
-  const target = document.getElementById(a.hash.slice(1));
-  if(target?.hasAttribute('data-sample')) a.onclick = event => { event.preventDefault(); showSample(target, a); };
-}
 const frame = get('.preview iframe');
 const stories = get('[data-story]');
 function renderStory() {
   if (!frame) return;
   const story = stories.value;
-  const globals = 'theme:' + document.documentElement.dataset.theme;
-  const preview = frame.contentDocument;
-  if (preview?.documentElement.dataset.embed === 'demo' && new URL(frame.src).searchParams.get('id') === story) {
-    preview.documentElement.dataset.theme = document.documentElement.dataset.theme;
+  const display = { theme: document.documentElement.dataset.theme };
+  for (const { dataset, value, selectedIndex } of document.querySelectorAll('[data-global]')) if (selectedIndex) display[dataset.global] = value;
+  const globals = Object.entries(display).map(pair => pair.join(':')).join(';');
+  const preview = frame.contentWindow;
+  if (preview?.signalDisplay && new URL(frame.src).searchParams.get('id') === story) {
+    // A new document would lose the state of the example.
+    preview.signalDisplay(display);
   } else {
     frame.src = './storybook/iframe.html?' + new URLSearchParams({id:story, viewMode:'story', embed:'demo', globals});
   }
@@ -73,6 +56,7 @@ function renderStory() {
 if (frame) {
   if (new URLSearchParams(location.search).get('state') === 'failure') stories.selectedIndex = 1;
   stories.onchange = renderStory;
+  for (const select of document.querySelectorAll('[data-global]')) select.onchange = renderStory;
   let observer;
   frame.onload = () => {
     observer?.disconnect();
@@ -86,37 +70,39 @@ if (frame) {
 }
 
 const modes = document.querySelectorAll('[data-mode]');
+const system = matchMedia('(prefers-color-scheme: dark)');
+const themeOf = ({ search }) => new URLSearchParams(search).get('theme');
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   for (const value of document.querySelectorAll('[data-value-light]')) {
     value.textContent = theme === 'dark' ? value.dataset.valueDark : value.dataset.valueLight;
   }
-  if (document.body.classList.contains('docs')) {
-    for (const link of document.querySelectorAll('a[href^="./"]:not([download])')) {
-      const path = link.getAttribute('href').split(/[?#]/)[0];
-      const url = new URL(link.href);
-      if (url.pathname.endsWith('/storybook/')) {
-        url.searchParams.set('globals', 'theme:'+theme);
-      } else if (url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
-        if (theme === 'dark') url.searchParams.set('theme',theme);
-        else url.searchParams.delete('theme');
-      }
-      link.setAttribute('href', path + url.search + url.hash);
+  for (const link of document.querySelectorAll('a[href^="./"]:not([download])')) {
+    const path = link.getAttribute('href').split(/[?#]/)[0];
+    const url = new URL(link.href);
+    if (url.pathname.endsWith('/storybook/')) {
+      url.searchParams.set('globals', 'theme:'+theme);
+    } else if (url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+      // An application starts in light. A page of this site follows the system until the reader selects a theme.
+      const application = path.includes('/', 2);
+      if (application ? theme === 'dark' : themeOf(location)) url.searchParams.set('theme',theme);
+      else url.searchParams.delete('theme');
     }
+    link.setAttribute('href', path + url.search + url.hash);
   }
-  syncStudyLinks();
   renderStory();
   for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === theme));
 }
-if (modes.length) {
-  applyTheme(document.documentElement.dataset.theme);
-  for (const button of modes) button.onclick = () => {
-    applyTheme(button.dataset.mode);
-    const url = new URL(location.href);
-    url.searchParams.set('theme', button.dataset.mode);
-    history.replaceState(null, '', url);
-  };
-}
+applyTheme(document.documentElement.dataset.theme);
+for (const button of modes) button.onclick = () => {
+  const url = new URL(location.href);
+  url.searchParams.set('theme', button.dataset.mode);
+  history.replaceState(null, '', url);
+  applyTheme(button.dataset.mode);
+};
+system.onchange = () => {
+  if (!themeOf(location)) applyTheme(system.matches ? 'dark' : 'light');
+};
 
 for (const slider of document.querySelectorAll('[data-range]')) {
   slider.oninput = () => {
@@ -126,10 +112,17 @@ for (const slider of document.querySelectorAll('[data-range]')) {
 }
 for (const setting of document.querySelectorAll('[data-setting]')) {
   setting.onchange = () => {
+    const key = setting.dataset.setting;
     const proof = get('.density-proof');
-    if (setting.dataset.setting === 'dir') proof.dir = setting.value;
-    else proof.dataset.density = setting.value;
+    if (key === 'dir') proof.dir = setting.value;
+    else proof.dataset[key] = setting.value;
+    const link = get('[data-console]');
+    const url = new URL(link.href);
+    url.searchParams.set(key, setting.value);
+    link.setAttribute('href', './console/' + url.search);
   };
+  // A browser can keep the selected value after a reload.
+  setting.onchange();
 }
 const lift = get('[data-lift]');
 if (lift) lift.onclick = () => lift.setAttribute('aria-pressed', String(lift.getAttribute('aria-pressed') !== 'true'));
@@ -138,12 +131,12 @@ if (inspect) inspect.onclick = () => openDialog(get('.specimen dialog'), inspect
 
 const copyExamples = {
   good: {
-    tone: 'warning',
+    data: { state: 'stale' },
     html: '<strong>Stale. Last reading 88 ms at 10:05 UTC.</strong> The previous warning remains open. Check the monitoring feed before assessing site health.',
     why: 'Separates historical latency from current feed health, includes the UTC timestamp and recommends a verifiable check without inventing a cause.',
   },
   bad: {
-    tone: 'danger',
+    data: { tone: 'danger' },
     html: '<strong>Site down! Router overloaded.</strong> Current latency: 0 ms. Restart link immediately.',
     why: 'Coerces missing data to 0 ms, invents a root cause from a single silent feed and recommends a disruptive action without evidence.',
   },
@@ -155,7 +148,9 @@ if (copyButtons.length) {
   for (const button of copyButtons) {
     button.onclick = () => {
       const sample = copyExamples[button.dataset.copyExample];
-      output.dataset.tone = sample.tone;
+      delete output.dataset.state;
+      delete output.dataset.tone;
+      Object.assign(output.dataset, sample.data);
       output.innerHTML = sample.html;
       why.textContent = sample.why;
       for (const peer of copyButtons) peer.setAttribute('aria-pressed', String(peer === button));
@@ -170,7 +165,7 @@ if (filter) filter.oninput = () => {
   for (const group of document.querySelectorAll('.category')) {
     const groupMatch = group.querySelector('h2').textContent.toLowerCase().includes(term);
     for (const item of group.querySelectorAll('a')) {
-      item.hidden = !groupMatch && !item.textContent.toLowerCase().includes(term);
+      item.hidden = !groupMatch && !(item.textContent + ' ' + (item.dataset.terms ?? '')).toLowerCase().includes(term);
       if (!item.hidden) count++;
     }
     group.hidden = !group.querySelector('a:not([hidden])');
@@ -192,6 +187,16 @@ for (const button of document.querySelectorAll('[data-copy]')) {
       button.textContent = 'Copy';
       feedback.textContent = '';
     }, 1800);
+  };
+}
+
+const copied = get('[data-copy-status]');
+for (const button of document.querySelectorAll('[data-copy-name]')) {
+  button.hidden = false;
+  button.onclick = async () => {
+    const name = button.previousElementSibling;
+    const result = await copyText(name);
+    copied.textContent = result === 'copied' ? name.textContent + ' copied.' : 'Clipboard unavailable. Copy the name manually.';
   };
 }
 

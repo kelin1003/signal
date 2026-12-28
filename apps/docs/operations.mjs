@@ -13,7 +13,7 @@ function preview() {
     return line + `<circle cx="${x(i)}" cy="${y(value)}" r="4"/>`;
   }).join('');
   return `<div class="site-preview" aria-hidden="true">
-    <div><strong>${north.name}</strong><span class="sg-status" data-tone="warning">${north.status}</span></div>
+    <div><strong>${north.name}</strong><span class="sg-status" data-state="${north.status.toLowerCase()}">${north.status}</span></div>
     <p>p95 latency</p><b>${north.latency} ms</b> · ${time} UTC
     <svg viewBox="0 0 344 112" fill="var(--sg-chart)" stroke="var(--sg-chart)" stroke-width="2">
       <path d="M0 ${y(threshold)}h344" stroke="var(--sg-warning)" stroke-dasharray="5 5" stroke-width="1.5"/>
@@ -25,9 +25,9 @@ function preview() {
 
 const destinations = [
   ['alarms/', 'Alarm workspace', 'Review active alarms and acknowledge a warning without clearing it.',
-    '<b>North 07 · High latency</b><span class="sg-status" data-tone="danger">High</span>'],
+    '<b>North 07 · High latency</b><span class="sg-severity" data-severity="major">Major</span>'],
   ['report/8.html', 'Shift report', 'Compare the last reading with the data available to the next operator.',
-    '<b>10:08 UTC · North 07</b><span class="sg-status" data-tone="neutral">Stale</span>'],
+    '<b>10:08 UTC · North 07</b><span class="sg-status" data-state="stale">Stale</span>'],
   ['maintenance/', 'Maintenance handover', 'Check the schedule and see why work on North 07 is on hold.',
     '<b>Switch upgrade</b><span class="sg-status" data-tone="warning">On hold</span>'],
   ['planner/', 'Window planner', 'Draft a maintenance window and download a local shift note.',
@@ -42,7 +42,7 @@ export function operations(title) {
       <div>
         <div class="eyebrow">Guided investigation · ${tourScreens.length} screens</div>
         <h3>Has the network recovered?</h3>
-        <p>North 07 is a network site reporting high latency. Then its measurements stop. Check the alarm, brief the next shift and see how the warning affects planned maintenance.</p>
+        <p>North 07 reports high latency, then its readings stop. Compare neighboring sites, review the alarm and share the evidence with the next shift before planning maintenance.</p>
         <div class="actions"><a class="sg-button" data-variant="primary" href="./console/?tour=1">Start investigation →</a>
         <a class="secondary" href="./north-07.html">Read case study →</a></div>
       </div>

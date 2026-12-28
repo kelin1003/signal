@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  padding: var(--sg-space-4);
+  font: var(--sg-type-body);
+  color: var(--sg-text);
+  background: var(--sg-bg);
+}
+
+h1 {
+  font: 400 2rem/1.2 var(--sg-display);
+}

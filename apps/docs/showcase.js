@@ -8,10 +8,10 @@ function update() {
   const site = frames[select.selectedIndex];
   trendDemo.querySelector('sg-trend').model = site.model;
   trendDemo.querySelector('.sg-status').textContent = site.status;
-  trendDemo.querySelector('.sg-status').dataset.tone = site.stale ? 'neutral' : site.warning ? 'warning' : 'success';
+  trendDemo.querySelector('.sg-status').dataset.state = site.status.toLowerCase();
   const missing = site.samples.filter(s=>s.value===null).map(s=>new Date(s.atMs).toISOString().slice(11,16));
   trendDemo.querySelector('figcaption').textContent = site.summary + (missing.length ? ' Missing at ' + missing.join(', ') + ' UTC.' : '');
-  trendDemo.querySelector('tbody').innerHTML = site.samples.map(s=>`<tr><th scope="row">${new Date(s.atMs).toISOString().slice(11,16)}</th><td>${s.value===null?'Missing':formatValue(s.value)+' ms'}</td></tr>`).join('');
+  trendDemo.querySelector('tbody').innerHTML = site.samples.map(s=>`<tr><th scope="row">${new Date(s.atMs).toISOString().slice(11,16)}</th><td data-numeric>${s.value===null?'Missing':formatValue(s.value)+' ms'}</td></tr>`).join('');
 }
 if (select) {
   select.onchange = () => {
@@ -19,7 +19,6 @@ if (select) {
     const url = new URL(location.href);
     url.searchParams.set('time', frames[select.selectedIndex].time);
     history.replaceState(null, '', url);
-    syncStudyLinks();
   };
   const query = new URLSearchParams(location.search);
   select.selectedIndex = Math.max(0,frames.findIndex(frame=>frame.time===query.get('time')));
@@ -48,11 +47,11 @@ if (showcase) {
   }).observe(trendNode, { subtree: true, childList: true, characterData: true });
 
   const inventory = [
-    { node: 'Edge 04', region: 'North', loss: 2.4, state: 'Warning', tone: 'warning' },
-    { node: 'Core 01', region: 'West', loss: 0, state: 'Normal', tone: 'success' },
-    { node: 'Relay 09', region: 'South', loss: 0.3, state: 'Normal', tone: 'success' },
-    { node: 'Edge 12', region: 'East', loss: null, state: 'Stale', tone: 'neutral' },
-    { node: 'Core 07', region: 'North', loss: 0.1, state: 'Normal', tone: 'success' },
+    { node: 'Edge 04', region: 'North', loss: 2.4, state: 'Warning' },
+    { node: 'Core 01', region: 'West', loss: 0, state: 'Normal' },
+    { node: 'Relay 09', region: 'South', loss: 0.3, state: 'Normal' },
+    { node: 'Edge 12', region: 'East', loss: null, state: 'Stale' },
+    { node: 'Core 07', region: 'North', loss: 0.1, state: 'Normal' },
   ];
   let sortKey = 'loss';
   let sortDir = 'descending';
@@ -69,8 +68,8 @@ if (showcase) {
     const ordered = sortRows(filtered, row => row[sortKey], sortDir);
     demoCount.textContent = `${ordered.length} of ${inventory.length} nodes`;
     demoBody.innerHTML = ordered.length
-      ? ordered.map(row => `<tr><th scope="row">${row.node}</th><td>${row.region}</td><td>${row.loss === null ? 'Missing' : formatValue(row.loss) + '%'}</td><td><span class="sg-status" data-tone="${row.tone}">${row.state}</span></td></tr>`).join('')
-      : '<tr><td colspan="4">No matching nodes. Clear the filter to restore all five synthetic records.</td></tr>';
+      ? ordered.map(row => `<tr><th scope="row">${row.node}</th><td>${row.region}</td><td data-numeric>${row.loss === null ? 'Missing' : formatValue(row.loss) + '%'}</td><td><span class="sg-status" data-state="${row.state.toLowerCase()}">${row.state}</span></td></tr>`).join('')
+      : '<tr><td colspan="4" class="sg-table-message">No matching nodes. Clear the filter to restore all five synthetic records.</td></tr>';
     for (const button of demoHeaders) {
       const th = button.closest('th');
       if (button.dataset.sort === sortKey) th.setAttribute('aria-sort', sortDir);
@@ -128,18 +127,3 @@ if (showcase) {
     });
   }
 }
-
-export function syncStudyLinks() {
-  const time = new URLSearchParams(location.search).get('time');
-  for (const link of document.querySelectorAll('.switch a, .directions-grid a, a[href*="design-directions.html"]')) {
-    const url = new URL(link.href);
-    if (time) url.searchParams.set('time', time);
-    if (link.closest('.switch') && !link.classList.contains('switch-back')) url.hash = location.hash;
-    if (/\/(fusion|folio)\.html$/.test(url.pathname) || link.classList.contains('switch-back')) {
-      url.searchParams.set('theme', document.documentElement.dataset.theme);
-    }
-    link.setAttribute('href', link.getAttribute('href').split(/[?#]/)[0] + url.search + url.hash);
-  }
-}
-window.addEventListener('hashchange', syncStudyLinks);
-syncStudyLinks();

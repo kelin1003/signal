@@ -1,0 +1,57 @@
+<form class="report-form">
+  <div class="sg-notice" data-tone="danger" role="group" aria-labelledby="summary" tabindex="-1" hidden>
+    <strong id="summary">The report was not sent.</strong>
+    <ul></ul>
+  </div>
+
+  <div class="sg-field">
+    <label for="report">Report name</label>
+    <input class="sg-input sg-text-input" id="report" name="report" required maxlength="40" autocomplete="off"
+      aria-describedby="report-help" data-error="Enter a report name.">
+    <small id="report-help">Use up to 40 characters.</small>
+  </div>
+
+  <div class="sg-combobox sg-field">
+    <label for="site">Site</label>
+    <input class="sg-input" id="site" role="combobox" aria-controls="site-list" aria-expanded="false" aria-autocomplete="list"
+      autocomplete="off" required aria-describedby="site-help" data-error="Select a site from the list.">
+    <ul class="sg-listbox" id="site-list" role="listbox" aria-label="Sites" popover="manual"></ul>
+    <input type="hidden" name="site">
+    <span class="sg-visually-hidden" role="status"></span>
+    <small id="site-help">Type a part of the name, for example North.</small>
+  </div>
+
+  <fieldset class="sg-time-range" id="period">
+    <legend>Period of the evidence (UTC)</legend>
+    <div class="sg-button-group" role="group" aria-label="Recent periods" data-layout="segmented">
+      <button type="button" class="sg-button" data-minutes="60" aria-pressed="true">1 hour</button>
+      <button type="button" class="sg-button" data-minutes="480">8 hours</button>
+    </div>
+    <label class="sg-field">Start <input type="datetime-local" step="60" name="start" required></label>
+    <label class="sg-field">End <input type="datetime-local" step="60" name="end" required></label>
+    <button type="button" class="sg-button" data-apply>Apply</button>
+    <p class="sg-time-range-problem" role="alert"></p>
+  </fieldset>
+
+  <fieldset class="sg-choice" role="radiogroup" id="receiver" aria-describedby="receiver-help"
+    data-error="Select who receives the report.">
+    <legend>Receiver</legend>
+    <label class="sg-radio"><input type="radio" name="receiver" value="shift" required> Next shift</label>
+    <label class="sg-radio"><input type="radio" name="receiver" value="field" required> Field team</label>
+    <small id="receiver-help">Only the receiver can read the report.</small>
+  </fieldset>
+
+  <div class="sg-field">
+    <label for="note">Handover note (optional)</label>
+    <textarea class="sg-input sg-text-area" id="note" name="note" rows="3" maxlength="500"></textarea>
+  </div>
+
+  <div class="sg-choice">
+    <label class="sg-checkbox"><input type="checkbox" id="feed" name="feed" value="checked" required
+      aria-describedby="feed-help" data-error="Confirm that you checked the monitoring feed."> I checked the monitoring feed</label>
+    <small id="feed-help">A silent feed looks like a quiet network.</small>
+  </div>
+
+  <div><button class="sg-button" data-variant="primary" type="submit">Send report</button></div>
+  <p role="status"></p>
+</form>

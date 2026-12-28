@@ -1,22 +1,26 @@
 # Signal
 
-Signal is an independent design system for network operations by Kelin Chauhan. Twenty-eight native patterns and components support a React console, an alarm queue, a static shift report, a maintenance handover and a standalone window planner. All telemetry is synthetic.
+Signal is an experimental design system for network operations interfaces by Kelin Chauhan. It has native HTML with styles, small functions for behavior, typed React components, a chart that shows missing data as a gap, and a small topology map. All telemetry is synthetic.
 
-[Documentation](https://kelin1003.github.io/signal/) · [North 07 case study](https://kelin1003.github.io/signal/north-07.html) · [Live demo](https://kelin1003.github.io/signal/console/?tour=1) · [Storybook](https://kelin1003.github.io/signal/storybook/)
-
-**Try Signal Operations.** North 07 is one of eight simulated network sites. Open the overview and advance from 10:05 to 10:08 UTC. The last known latency is still 88 ms. Three samples are missing. The chart leaves a gap, the warning stays open and the next action changes to checking the feed. Acknowledge the warning in Alarms, then check the shift report. Advance twice more in the overview to see why a single fresh observation cannot close the incident.
-
-## What to inspect
-
-- **Product decisions.** The [incident model](packages/incident-model/src/incident.ts) owns freshness and recovery. The [trend component](packages/ui/src/trend.ts) shows gaps and supports keyboard inspection without knowing a network threshold.
-- **Design handoff.** The [Figma plugin](docs/figma.md) generates editable variants from the catalogue and applies repository tokens in place. A desktop sync test preserved the edited button label and all 241 variable, component set and variant IDs in a single-mode draft.
-- **Adoption.** The [planner](examples/planner/README.md) consumes a packed archive. The [static report](apps/report/render.mjs) still explains the incident with JavaScript disabled. Both are author-built examples. Independent team adoption and manual screen reader evaluation remain open.
+[Documentation](https://kelin1003.github.io/signal/) · [Storybook](https://kelin1003.github.io/signal/storybook/) · [Live demo](https://kelin1003.github.io/signal/console/?tour=1) · [North 07 case study](https://kelin1003.github.io/signal/north-07.html)
 
 ![Signal console showing North 07 and a gap at 10:02](tests/visual.spec.ts-snapshots/current-chromium-darwin.png)
 
-## Run locally
+## Packages
 
-Use Node 24 or Node 22.18+, pnpm 12.18.0 and the zip and unzip commands. From the repository root run
+| Package | Use it for |
+| --- | --- |
+| [`@signal/ui`](packages/ui/README.md) | Styles, tokens, themes, functions for behavior, the chart and the topology map. It has no dependencies. |
+| [`@signal/react`](packages/react/README.md) | Typed components for React 19 with the same markup |
+| [`@signal/tools`](packages/tools/README.md) | Lint rules, editor data and migrations for development |
+
+`@signal/incident-model` is private. It has the freshness and recovery rules of the example applications.
+
+There is no registry release. There is also no license, so use the local archives for evaluation only: [Start in five minutes](https://kelin1003.github.io/signal/installation.html).
+
+## Run the repository
+
+You need Node 22.18 or later, pnpm 12.18.0, and the `zip` and `unzip` commands.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -24,59 +28,41 @@ pnpm build
 pnpm preview
 ```
 
-| Open with the preview running | What to try |
+Open <http://127.0.0.1:4173/>. The same server has the [console](http://127.0.0.1:4173/console/), the [alarm workspace](http://127.0.0.1:4173/alarms/), the [static report](http://127.0.0.1:4173/report/8.html), the [maintenance handover](http://127.0.0.1:4173/maintenance/), the [planner](http://127.0.0.1:4173/planner/) and [Storybook](http://127.0.0.1:4173/storybook/). Set `SIGNAL_PORT` to use a different port.
+
+## Scripts
+
+| Command | Result |
 | --- | --- |
-| [Design system](http://127.0.0.1:4173/) | Browse Folio in light or dark mode, search the catalogue and try North 07 |
-| [Case study](http://127.0.0.1:4173/north-07.html) | Compare the same reading at two different cutoffs and trace the design decisions |
-| [Foundations](http://127.0.0.1:4173/foundations.html) | Try density, direction, contrast, spacing and keyboard focus |
-| [Component references](http://127.0.0.1:4173/components.html) | Filter 28 entries, switch between the working example and failure case and copy native markup |
-| [Workflow guides](http://127.0.0.1:4173/patterns.html) | Follow seven complete operational patterns |
-| [Operations console](http://127.0.0.1:4173/console/) | Sort, filter to warnings, open North 07, advance and reset |
-| [Alarm workspace](http://127.0.0.1:4173/alarms/) | Acknowledge an alarm, replay evidence loss and export the handover |
-| [Window planner](http://127.0.0.1:4173/planner/) | Try the [standalone starter](http://127.0.0.1:4173/signal-starter.zip) built from the packed UI |
-| [Figma plugin](http://127.0.0.1:4173/figma.html) | Import the [development kit](docs/figma.md) into a blank draft and review token differences before applying changes |
-| [Static handover](http://127.0.0.1:4173/report/8.html) | Compare readings with JavaScript disabled |
-| [Trend story](http://127.0.0.1:4173/storybook/?path=/story/components-trend--overview) | Change the cutoff, theme, density or direction, then inspect the failure case |
-| [Maintenance handover](http://127.0.0.1:4173/maintenance/) | Complete a checklist composed from the public recipes |
+| `pnpm dev` | Builds the libraries and starts the console with reload |
+| `pnpm storybook` | Starts Storybook. Run `pnpm build:libs` first. |
+| `pnpm tokens` | Makes the CSS and JSON of the tokens, and checks each theme |
+| `pnpm test` | Runs the unit tests |
+| `pnpm check` | Checks the catalogue, lint rules, types and the recorded public API. It needs a build. |
+| `pnpm e2e` | Runs the browser tests against the build |
+| `pnpm verify` | Runs the build and all checks. Run it before a handoff. |
 
-For rapid changes use `pnpm dev` for the console alone or `pnpm storybook` for the catalogue after building the libraries. Rebuild shared sources with `pnpm build:libs`. The full production build in `dist/` uses relative links and can be served under a subpath.
+Before the first browser test, run `pnpm exec playwright install --only-shell chromium firefox webkit`. The image comparisons use Chromium on macOS.
 
-## Use the package
+## Layout
 
-Run `pnpm pack:ui` to create a local archive in `artifacts/`. Install that archive in an ESM application. See the [consumer guide](packages/ui/README.md) for the HTML evidence and typed chart input.
+| Directory | Content |
+| --- | --- |
+| `packages/` | The packages above. `packages/ui/catalogue.json` describes each component. |
+| `tokens/` | Token sources in the DTCG format. `tokens/themes/` has the themes. |
+| `apps/` | Console, alarm workspace, static report and documentation site |
+| `stories/`, `.storybook/` | Storybook, with a normal and a failure story for each component |
+| `examples/` | A standalone planner, a maintenance handover and two example themes |
+| `figma/` | The [Figma plugin](docs/figma.md), which reads the catalogue and the tokens |
+| `tests/`, `scripts/` | Browser tests, build scripts and checks |
 
-```js
-import '@signal/ui/styles.css'
-import '@signal/ui/folio.css'
-import '@signal/ui/trend'
-document.documentElement.dataset.look = 'folio'
-```
+## Read more
 
-See the [planner source](examples/planner/README.md) for a small application with a package archive and Vite as its only dependencies. The [Figma workflow](docs/figma.md) generates editable variants and bound variables from the same built palette.
+- [Architecture decisions](docs/decisions/architecture.md)
+- [Accessibility checks](docs/accessibility.md): the steps for a complete task with the keyboard and a screen reader
+- [Contribution guide](CONTRIBUTING.md) and [instructions for coding agents](AGENTS.md)
+- [Support](docs/support.md), [releases](docs/releasing.md) and [security reports](SECURITY.md)
 
-The chart is the only registered custom element. Buttons, links, labelled fields, tables and dialogs use browser semantics. Read the [architectural decisions](docs/decisions/architecture.md), [pattern catalogue](packages/ui/catalogue.json) and [incident rules](packages/incident-model/src/incident.ts).
+## Publish the documentation
 
-## Verify a change
-
-```sh
-pnpm exec playwright install --only-shell chromium firefox webkit
-pnpm verify
-```
-
-Verification builds the hosts and local archives, exercises a simulated Figma host, checks API and type contracts, runs unit tests, installs the packed UI into two temporary consumers, rehearses a patch release in isolation and executes browser tests. The browser tests use port 4173. Stop any unrelated server on that port first.
-
-- `pnpm check` checks lint, story and test types, and the public surface after a build. Review contract changes before regenerating the fixture with `pnpm api:update`.
-- `pnpm e2e` tests the built site. Browser journeys run on three engines. The story scans run in Chromium. Pixel comparisons use macOS Chromium references with bundled Inter.
-- `pnpm benchmark` measures the 100-row sort helper and DOM reorder through two animation frames. It writes 30 warm samples to `artifacts/benchmark.json`. This lab fixture excludes React and does not measure real user experience.
-- [Manual accessibility protocol](docs/accessibility.md) lists screen reader and human checks still needed for the WCAG 2.2 AA target.
-- [Contribution and release guide](CONTRIBUTING.md) describes stability, changesets, compatibility and rollback.
-- [Agent instructions](AGENTS.md) and the [maintenance exercise](examples/maintenance/README.md) explain discovery, adoption and self-check limitations.
-
-## Status
-
-This is an independent experimental project. The UI package is distributed for local evaluation as a build artifact. No npm release or open-source license has been issued. The UI archive includes the Inter font license.
-
-
-## GitHub Pages
-
-The workflow verifies pushes and pull requests without deploying. For a reviewed public repository, select **Settings → Pages → GitHub Actions** and restrict the `github-pages` environment to `main`. A manual run of the verification workflow on `main` publishes the freshly verified `dist/` directory, including Storybook and local evaluation downloads. Keep the previous working commit available for rollback. Reverting a change requires a new manual deployment to update Pages.
+A push does not deploy. In the repository settings, select GitHub Actions as the source of Pages and restrict the `github-pages` environment to `main`. Then run the verification workflow on `main` manually. It publishes the `dist/` directory that it verified. To go back, revert the change and run the workflow again.

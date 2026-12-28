@@ -1,0 +1,8 @@
+/* The second selector keeps the theme when a region changes data-theme. */
+@layer signal.themes {
+  [data-look="harbor"], [data-look="harbor"] [data-theme]:not([data-look]) {
+    --sg-accent: light-dark(#0b4a63, #a6dcf2);
+    --sg-on-accent: light-dark(#ffffff, #0d141e);
+    --sg-radius: 3px;
+  }
+}

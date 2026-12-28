@@ -1,22 +1,22 @@
 import { replayMinutes, snapshot } from '@signal/incident-model';
 
-export function showcase({ study, root, title }) {
+export function showcase(title) {
   const trendDemo = `<div class="sg-card demo" id="trend-demo"><div class="row"><h3>North 07</h3><span class="sg-status"></span>
 <label class="sg-field">Snapshot <select class="sg-select">${replayMinutes.map(m=>`<option>${snapshot(m).time} UTC</option>`).join('')}</select></label></div>
 <figure><sg-trend></sg-trend><figcaption aria-live="polite"></figcaption></figure>
-<details class="sg-disclosure"><summary>Minute readings</summary><table class="sg-table"><thead><tr><th scope="col">UTC</th><th scope="col">p95 latency</th></tr></thead><tbody></tbody></table></details></div>`;
+<details class="sg-disclosure"><summary>Minute readings</summary><table class="sg-table"><thead><tr><th scope="col">UTC</th><th scope="col" data-numeric>p95 latency</th></tr></thead><tbody></tbody></table></details></div>`;
   const tableDemo = `<div class="sg-card demo showcase-table">
 <div class="showcase-toolbar">
   <label class="sg-field">Filter nodes<input class="sg-input" type="search" id="demo-search" placeholder="Search region or node"></label>
   <p class="showcase-count" role="status" id="demo-count">5 of 5 nodes</p>
 </div>
-<div class="showcase-scroll" role="region" aria-label="Synthetic node inventory" tabindex="0">
+<div class="sg-table-scroll" role="region" aria-label="Synthetic node inventory" tabindex="0">
   <table class="sg-table" id="demo-table">
     <caption class="sg-visually-hidden">Synthetic edge nodes demonstrating numeric sorting and missing-last ordering</caption>
     <thead><tr>
       <th scope="col"><button type="button" data-sort="node">Node</button></th>
       <th scope="col"><button type="button" data-sort="region">Region</button></th>
-      <th scope="col" aria-sort="descending"><button type="button" data-sort="loss">Packet loss</button></th>
+      <th scope="col" data-numeric aria-sort="descending"><button type="button" data-sort="loss">Packet loss</button></th>
       <th scope="col"><button type="button" data-sort="state">Feed</button></th>
     </tr></thead>
     <tbody id="demo-table-body"></tbody>
@@ -43,9 +43,7 @@ export function showcase({ study, root, title }) {
   <form method="dialog"><button class="sg-button">Close</button></form>
 </dialog>
 </div>`;
-  return study
-    ? `<section id="example">${title(3,'Trend playground')}${trendDemo}<a class="more" href="${root}/storybook/?path=/story/components-trend--overview">Trend API and examples ↗</a></section>`
-    : `<section id="example"><div class="row">${title(2,'Interactive showcase')}<a class="more" href="./storybook/">Open Storybook ↗</a></div>
+  return `<section id="example"><div class="row">${title(2,'Interactive showcase')}<a class="more" href="./storybook/">Open Storybook ↗</a></div>
 <p class="section-lead">Inspect a missing reading, sort measured values or test keyboard focus. The readout below follows the active control.</p>
 <div class="sg-tabs" id="home-showcase">
   <div role="tablist" aria-label="Interactive component examples">

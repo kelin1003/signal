@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-look="folio" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North 07</title>
+  <link rel="stylesheet" href="../ui/styles.css">
+  <link rel="stylesheet" href="../ui/folio.css">
+  <style>
+    body {
+      margin: 0;
+      padding: var(--sg-space-4);
+      font: var(--sg-type-body);
+      color: var(--sg-text);
+      background: var(--sg-bg);
+    }
+    h1 { font: 400 2rem/1.2 var(--sg-display); }
+  </style>
+</head>
+<body>
+  <main class="sg-card">
+    <h1>North 07 <span class="sg-status" data-state="stale">Stale</span></h1>
+    <dl class="sg-metric">
+      <dt>Last known latency</dt>
+      <dd>88 ms</dd>
+      <dd>10:05 UTC</dd>
+    </dl>
+    <p class="sg-notice" data-state="stale">No reading since 10:05 UTC. Check the monitoring feed.</p>
+    <a class="sg-button" data-variant="primary" href="?check">Check the feed</a>
+  </main>
+</body>
+</html>

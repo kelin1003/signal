@@ -1,4 +1,6 @@
-import { code } from './foundations.mjs';
+import { forms } from './forms.mjs';
+import { code } from './html.mjs';
+import { viewStates } from './view-states.mjs';
 
 export const patterns = [
   {
@@ -34,7 +36,7 @@ export const patterns = [
     summary: 'Help a shift decide what needs attention, who has seen it and what evidence would clear it.',
     body: `<h2>Keep three questions separate</h2>
       <ul>
-        <li><strong>How urgent is the alarm?</strong> Give priority a text label and a stable position in the queue.</li>
+        <li><strong>How urgent is the alarm?</strong> Give severity a word and a rank sign, and sort the queue with <code>compareSeverity</code>.</li>
         <li><strong>Who has seen it?</strong> Record the operator and time when they acknowledge it.</li>
         <li><strong>Has the condition ended?</strong> Only clear the alarm when the recovery rule is satisfied.</li>
       </ul>
@@ -105,22 +107,8 @@ export const patterns = [
       <h2>Use density selectively</h2>
       <p>In the <a href="./console/?density=compact">compact console</a>, sort by latency twice, then search for a site that does not exist. Preserve the search text and offer a clear action. Keep target sizes and focus indicators usable even when row padding shrinks.</p>`,
   },
-  {
-    slug: 'loading-error-permission-states',
-    title: 'Loading, error and permission states',
-    summary: 'Explain why a task is unavailable and offer an action that fits the cause.',
-    body: `<h2>Choose a message by cause</h2>
-      <ul>
-        <li><a href="./alarms/?state=loading">Loading</a> means the answer is pending. Avoid showing zero alarms. Mark the updating region busy until results arrive.</li>
-        <li><a href="./alarms/?state=error">Request failed</a> means the queue could not be retrieved. Offer Retry and retain filters for the restored results.</li>
-        <li><a href="./alarms/?state=readonly">Read-only access</a> allows inspection. Keep the acknowledgement unavailable and explain who can perform it.</li>
-        <li><strong>No matches</strong> means a successful query returned no matching records. Offer Clear instead of Retry.</li>
-      </ul>
-      <h2>Keep feedback close to the task</h2>
-      <p>Place a persistent notice beside the affected region. Announce a change once through a status region. If a successful retry removes the button, move focus to the restored queue heading.</p>
-      <h2>Scope the simulation</h2>
-      <p>The workspace lets you switch examples manually. In a connected product, the service must enforce access for each request. A disabled control only communicates that restriction.</p>`,
-  },
+  viewStates,
+  forms,
   {
     slug: 'shift-handovers',
     title: 'Shift handovers',
@@ -129,7 +117,7 @@ export const patterns = [
       <p>Include the snapshot time, time zone and covered records. State whether filters affect the export. In the <a href="./alarms/">alarm workspace</a>, a search narrows the screen while the handover retains every alarm, including recent closures.</p>
       <h2>Write for the next operator</h2>
       <ul>
-        <li>Identify the site and alarm, priority, opening time and acknowledgement.</li>
+        <li>Identify the site and alarm, severity, opening time and acknowledgement.</li>
         <li>Pair the last observation with its own timestamp. Label stale evidence even if it still looks plausible.</li>
         <li>Include the next check and its reason. If an owner or deadline is unknown, leave it explicitly unassigned.</li>
       </ul>

@@ -1,11 +1,9 @@
+import { code, list, table } from './html.mjs';
+import { choices, cards, relay } from './themes.mjs';
+import { example } from './start.mjs';
+import { problems, rejected } from './examples/check-theme.mjs';
+import { states, tokenGuide } from './system.mjs';
 import colors from '@signal/ui/colors.json' with { type: 'json' };
-
-export function code(source) {
-  const escaped = source.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-  return `<div class="sg-code-block"><pre><code>${escaped}</code></pre>
-    <button type="button" class="sg-button" data-copy hidden>Copy</button>
-    <span class="sg-visually-hidden" role="status"></span></div>`;
-}
 
 function slider(label, key, min, max, value, step = 1) {
   return `<label class="range">${label}<input type="range" data-range="${key}" min="${min}" max="${max}" step="${step}" value="${value}"><output>${value} px</output></label>`;
@@ -25,12 +23,16 @@ const icons = Object.entries(paths).map(([label, path]) => `
   <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>${label}</span>`).join('');
 
 export const foundations = [
+  tokenGuide,
+  states,
   {
     slug:'color', title:'Color', summary:'Use color to show what a reading means. Pair every state with a label and a distinct shape.',
     body:`<div class="specimen"><div class="status-row">${['neutral','success','warning','danger','info'].map((tone,i)=>`<span class="sg-status" data-tone="${tone}">${['Unknown','Normal','Warning','Critical','Scheduled'][i]}</span>`).join('')}</div></div>
-    <h2>Folio palette</h2><p>Switch the page theme to see resolved values. Use brand for actions, chart for observations and warning for a threshold. A stale observation uses a neutral label even when the last known value exceeded the threshold.</p>
+    <h2>Color is for state. Interaction is ink.</h2><p>An operator must see an alarm color first. For this reason, buttons, links and selections use <code>accent</code>, which is the text color of the theme. Focus and data series use blue. Use <code>brand</code> and <code>art</code> only for identity, and never for a control or a state. This site uses them for its own links and artwork.</p>
+    <p>Color alone does not separate two states for each operator. With protanopia, the severities major and minor have almost the same color in the light mode. Always write the word, and keep the sign of the component.</p>
+    <h2>Folio palette</h2><p>Switch the page theme to see the values of each mode. The <a href="./tokens.html">token table</a> gives the purpose of each name.</p>
     <div class="palette">${palette}</div>
-    <h2>Check the pair</h2><p>Check normal text at 4.5 to 1 against its actual background. Check focus indicators and meaningful chart strokes at 3 to 1. The build checks these pairs across base and Folio themes.</p>
+    <h2>Check the pair</h2><p>Check normal text at 4.5 to 1 against its actual background. Check focus indicators and meaningful chart strokes at 3 to 1. The token build checks these pairs in each theme and mode, and stops when one fails.</p>
     ${code('.reading { color: var(--sg-text); background: var(--sg-surface); }')}`,
   },
   {
@@ -68,37 +70,62 @@ export const foundations = [
     slug:'icons', title:'Iconography', summary:'Choose simple strokes that read at control size. Keep the meaning of an action available without the icon.',
     body:`<div class="specimen">${slider('Icon size','icon',16,32,24,2)}<div class="icon-proof">${icons}</div></div>
     <h2>Pair shape and meaning</h2><p>The console uses Lucide icons. These inline examples demonstrate a 24-unit grid and rounded strokes. Align icons to text and keep the hit area at the control height even when the drawing is small.</p>
-    ${code('<button type="button" class="sg-button" aria-label="Close details">\n  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">\n    <path d="M5 5l14 14M5 19 19 5" stroke="currentColor"/>\n  </svg>\n</button>')}
+    ${code('<button type="button" class="sg-button sg-icon-button" aria-label="Close details">\n  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">\n    <path d="M5 5l14 14M5 19 19 5"/>\n  </svg>\n</button>')}
     <p>Hide decorative glyphs from assistive technology. Mirror directional navigation in right-to-left layouts. Keep clocks and time-series axes in chronological order.</p>`,
   },
   {
     slug:'accessibility', title:'Accessibility', summary:'Verify that an operator can find a site, inspect a gap and return to work using the keyboard alone.',
     body:`<div class="specimen"><button type="button" class="sg-button" data-inspect>Inspect North 07</button>
-    <dialog class="sg-dialog" aria-labelledby="details"><h2 tabindex="-1" id="details">North 07</h2><p>Last known latency was 88 ms at 10:05 UTC. Current health is unknown.</p><form method="dialog"><button class="sg-button">Close details</button></form></dialog></div>
+    <dialog class="sg-dialog" aria-labelledby="details"><h2 tabindex="-1" id="details">North 07</h2><p>Last known latency was 88 ms at 10:05 UTC. Current health is unknown.</p><form method="dialog" class="sg-dialog-actions"><button class="sg-button">Close details</button></form></dialog></div>
     <h2>Try the focus path</h2><p>Tab to Inspect and press Enter. Focus moves to the heading. Tab to Close, then press Escape. Focus should return to Inspect. If a filter removed the opener, pass a stable results heading as a fallback.</p>
     ${code("import { openDialog } from '@signal/ui'\nopenDialog(dialog, opener, resultsHeading)")}
     <h2>Test a complete task</h2><p>In the <a href="./console/">console</a>, open North 07 and move back three readings to 10:02. Confirm that missing data is spoken as missing. Advance to 10:08 and verify that the last known value is announced as historical. Repeat at 200% zoom and with forced colors.</p>
-    <p>WCAG 2.2 AA is a target. Automated browser checks cover only part of the task. <a href="./accessibility-protocol.html">Manual test protocol →</a></p>`,
+    <p>The target is WCAG 2.2 AA for complete tasks. <a href="./accessibility-protocol.html">Steps for the keyboard and a screen reader →</a></p>`,
   },
   {
-    slug:'theming', title:'Theming and density', summary:'Choose a palette for the product, a mode for the environment and a density for the task.',
-    body:`<div class="specimen"><div class="status-row"><label class="sg-field">Density<select class="sg-select" data-setting="density"><option>comfortable</option><option>compact</option></select></label>
+    slug:'theming', title:'Theming and density', summary:'Select a palette for the product, a mode for the room and a density for the task. Then make your own theme.',
+    body:`<link rel="stylesheet" href="./themes/precision.css"><link rel="stylesheet" href="./themes/relay.css">
+    <div class="specimen"><div class="status-row"><label class="sg-field">Theme<select class="sg-select" data-setting="look">${choices}</select></label>
+    <label class="sg-field">Density<select class="sg-select" data-setting="density"><option>comfortable</option><option>compact</option></select></label>
     <label class="sg-field">Direction<select class="sg-select" data-setting="dir"><option>ltr</option><option>rtl</option></select></label></div>
-    <div class="density-proof" data-density="comfortable"><label class="sg-field">Site<input class="sg-input" value="North 07"></label>
-    <table class="sg-table"><caption>Last reading</caption><thead><tr><th scope="col">Site</th><th scope="col">Latency</th></tr></thead><tbody><tr><th scope="row">North 07</th><td><bdi>88 ms</bdi></td></tr></tbody></table></div></div>
-    <h2>Set independent preferences</h2><p>Use the page theme switch with both density options. Comfortable controls start at 40 px. Compact controls start at 32 px. Reduce padding for frequent scanning while keeping the text size stable.</p>
-    ${code('<html lang="en" data-look="folio" data-theme="dark" data-density="compact" dir="rtl">')}
-    <p>Load the <a href="./installation.html">Folio stylesheet</a> once. Use logical padding and isolate units and timestamps with bdi. Never reverse the order of measurements.</p>
-    <h2>Theme adaptability · Five visual directions</h2>
-    <p>Before settling on Folio, Signal tested five visual directions using the exact same <code>@signal/ui</code> components, tokens and <code>&lt;sg-trend&gt;</code> element — swapping palettes, corner radii, densities and page grids without duplicating component code. Folio combines <strong>Precision</strong>’s reference layout with <strong>Atlas</strong>’s print-editorial treatment.</p>
-    <p>The package supports Base and Folio. All five <a href="./console/">Operations</a> screens opt into Folio, including the printable reports. The other four remain as live local theming studies verified against the same WCAG AA contrast and gap-handling contracts.</p>
-    <div class="actions">
-      <a class="sg-button" data-variant="primary" href="./directions/folio.html#example">Compare all 5 directions live →</a>
-      <a class="secondary" href="./directions/precision.html">A · Precision</a>
-      <a class="secondary" href="./directions/relay.html">B · Relay</a>
-      <a class="secondary" href="./directions/atlas.html">C · Atlas</a>
-      <a class="secondary" href="./directions/fusion.html">D · Fusion</a>
-    </div>`,
+    <div class="density-proof" data-look="folio" data-density="comfortable"><p class="theme-heading">Network overview</p>
+    <label class="sg-field">Site<input class="sg-input" value="North 07"></label>
+    <div class="sg-table-scroll" role="region" aria-label="Last reading" tabindex="0"><table class="sg-table"><caption>Last reading</caption><thead><tr><th scope="col">Site</th><th scope="col">Status</th><th scope="col" data-numeric>Latency</th></tr></thead><tbody>
+      <tr><th scope="row">North 07</th><td><span class="sg-status" data-state="warning">Warning</span></td><td data-numeric><bdi>88 ms</bdi></td></tr>
+      <tr><th scope="row">South 04</th><td><span class="sg-status" data-state="normal">Normal</span></td><td data-numeric><bdi>54 ms</bdi></td></tr></tbody></table></div>
+    <div class="status-row"><button type="button" class="sg-button" data-variant="primary">Acknowledge</button><button type="button" class="sg-button">Inspect</button></div></div>
+    <p><a data-console href="./console/?look=folio">Open the console with these settings →</a></p></div>
+    <h2 id="themes">One product, four themes</h2>
+    <p>Each link opens the same console. The markup, the components and the layout are the same, and only the values of the theme change.</p>
+    <div class="theme-cards">${cards}</div>
+    <p>Base and Folio are in the package. Precision and Relay are examples that a product team could write. They are not in the package. The file of <a href="./themes/precision.css">Precision</a> has the same form as this complete file of Relay:</p>
+    ${code(relay)}
+    <h2 id="attributes">Four independent attributes</h2>
+    ${table('Attributes for the display', ['Attribute', 'Values', 'Result'], [
+      ['<code>data-look</code>', '<code>folio</code>, the name of your theme, or omit it for base', 'The palette, the heading font and the corners. Folio also needs <code>@signal/ui/folio.css</code>.'],
+      ['<code>data-theme</code>', '<code>light</code> <code>dark</code> <code>auto</code>', 'The mode. Auto follows the system.'],
+      ['<code>data-density</code>', '<code>comfortable</code> <code>compact</code>', 'The height of controls and the space in tables. The text size does not change.'],
+      ['<code>data-contrast</code>', '<code>more</code>, or omit it', 'Text of at least 7:1. Without the attribute, Signal follows the contrast setting of the system.'],
+    ])}
+    ${code('<html lang="en" data-look="folio" data-theme="auto" data-density="compact">')}
+    <h2 id="nested">Put a theme in a theme</h2>
+    <p>Each attribute works on each element. A dark map panel in a light page gets the dark colors for all its components. Give the region its own background.</p>
+    <div class="nested-proof"><div data-theme="light"><strong>Light region</strong><span class="sg-status" data-state="critical">Critical</span><button type="button" class="sg-button" data-variant="primary">Open</button>
+      <div data-theme="dark"><strong>Dark region</strong><span class="sg-status" data-state="critical">Critical</span><button type="button" class="sg-button" data-variant="primary">Open</button></div></div></div>
+    ${code('<section data-theme="dark" class="wall-panel">…</section>\n\n.wall-panel {\n  color: var(--sg-text);\n  background: var(--sg-surface);\n}')}
+    <h2 id="make">Make a theme</h2>
+    <p>In the Signal repository, a theme is three data files. No code changes.</p>
+    <ol><li>Copy <code>tokens/themes/folio.json</code>, <code>folio.light.json</code> and <code>folio.dark.json</code>. Change the name, for example to <code>harbor</code>.</li>
+      <li>Change the roles that differ. The first file has the font and the corners. The other two have the colors of each mode.</li>
+      <li>Run <code>pnpm tokens</code>. It writes <code>harbor.css</code>, and <code>data-look="harbor"</code> selects the theme.</li></ol>
+    <p>The build stops when a color breaks a rule, and names the two roles.</p>
+    <p>In a product without the repository, write one CSS file. The file of Relay is complete. A theme can also be small:</p>
+    ${code(example('theme.css'))}
+    <h2 id="check">Check a theme in your tests</h2>
+    <p><code>checkTheme</code> runs the same rules as the build: contrast, the distance between interaction and alarm colors, the distance between two states, and data series for people with a color vision deficiency. It compares the states for normal color vision only, because each state also has a word and a sign.</p>
+    ${code(example('check-theme.mjs'))}
+    <p>The first list has ${problems.length} problems. The second list has ${rejected.length}:</p>
+    ${list(rejected)}`,
   },
   {
     slug:'data-visualization', title:'Data visualization', summary:'Plot only what was observed. Leave gaps for missing samples, pair every line with a non-color cue and back every chart with HTML.',
@@ -130,7 +157,7 @@ export const foundations = [
         <button type="button" class="sg-button" data-copy-example="bad" aria-pressed="false">Avoid · Ambiguous</button>
       </div>
       <div class="copy-proof">
-        <p class="sg-notice" data-tone="warning" data-copy-output><strong>Stale. Last reading 88 ms at 10:05 UTC.</strong> The previous warning remains open. Check the monitoring feed before assessing site health.</p>
+        <p class="sg-notice" data-state="stale" data-copy-output><strong>Stale. Last reading 88 ms at 10:05 UTC.</strong> The previous warning remains open. Check the monitoring feed before assessing site health.</p>
         <p class="copy-why" data-copy-why>Separates historical latency from current feed health, includes the UTC timestamp and recommends a verifiable check without inventing a cause.</p>
       </div>
     </div>
@@ -141,6 +168,6 @@ export const foundations = [
       <li><strong>Match the action to the uncertainty:</strong> Fresh breaches suggest comparing neighboring sites; silent feeds suggest checking the feed; read-only states explain who can act.</li>
       <li><strong>Distinguish zero results from failures:</strong> A filtered search with zero matches offers <em>Clear filters</em>, while a failed request offers <em>Retry</em>.</li>
     </ul>
-    ${code('<aside class="sg-notice" data-tone="warning">\n  <strong>Suggested check · Simulation</strong>\n  <div>Check the monitoring feed. Current site health is unknown.</div>\n</aside>')}`,
+    ${code('<aside class="sg-notice" data-state="stale">\n  <strong>Suggested check · Simulation</strong>\n  <div>Check the monitoring feed. Current site health is unknown.</div>\n</aside>')}`,
   },
 ];
