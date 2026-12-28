@@ -1,4 +1,4 @@
-name: Verify Signal and publish Pages on manual main runs
+name: Verify Signal and publish Pages
 on:
   push:
     branches: [main]
@@ -8,10 +8,10 @@ on:
 permissions:
   contents: read
 
-# A new commit stops the checks of the old one. A manual run can publish, so nothing stops it.
+# A new commit on a pull request cancels the old run. Runs on main finish in order so a deployment is not interrupted.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   static:
@@ -137,14 +137,14 @@ jobs:
       - run: pnpm build
       - run: node scripts/check-site.mjs
       - name: Stage the site
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
 
   deploy:
     name: Publish the site
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     needs: [static, packages, browsers, visual, site]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -154,7 +154,9 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
-    concurrency: github-pages
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     steps:
       - id: pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -77,7 +77,7 @@ The ESLint rule `@signal/no-deprecated` and `signal migrate` read this file from
 
 Each pull request and each push to `main` runs the checks: static checks and unit tests with Node 22 and 24, the package verification, the browser tests in Chromium, Firefox and WebKit on Linux, the screenshot references on macOS, and the site build. A new commit stops the checks of the previous one.
 
-The same workflow can publish the documentation site to GitHub Pages. This happens only when a person starts the workflow by hand on `main`, and only after all checks pass. No workflow publishes a package.
+The same workflow publishes the documentation site to GitHub Pages automatically on pushes to `main` (or manual `workflow_dispatch` runs on `main`) only after all checks pass. If any check fails, the live site stays untouched. No workflow publishes a package.
 
 Dependabot proposes updates each week, in groups, and waits at least seven days after a release. A separate workflow reviews new dependencies in a pull request and audits the locked dependencies each week.
 

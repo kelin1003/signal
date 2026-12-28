@@ -64,5 +64,5 @@ The library:
 
 The documentation site:
 
-1. Revert the change on `main`.
-2. Start the workflow "Verify Signal and publish Pages on manual main runs" by hand on `main`. It publishes after all checks pass.
+1. Revert the change on `main` and push.
+2. The workflow "Verify Signal and publish Pages" runs automatically and publishes after all checks pass (you can also re-run it manually on `main` if needed).

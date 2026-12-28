@@ -65,4 +65,4 @@ Before the first browser test, run `pnpm exec playwright install --only-shell ch
 
 ## Publish the documentation
 
-A push does not deploy. In the repository settings, select GitHub Actions as the source of Pages and restrict the `github-pages` environment to `main`. Then run the verification workflow on `main` manually. It publishes the `dist/` directory that it verified. To go back, revert the change and run the workflow again.
+In the repository settings, select GitHub Actions as the source of Pages and restrict the `github-pages` environment to `main`. Every push to `main` runs the full verification suite and automatically publishes the verified `dist/` directory once all checks pass. If any check fails, the live site remains untouched. You can also trigger a manual run on `main` via `workflow_dispatch`. To roll back, revert the change on `main` and push.
