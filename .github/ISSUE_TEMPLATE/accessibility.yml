@@ -1,0 +1,43 @@
+name: Accessibility problem
+description: A person cannot see, understand or operate something.
+labels: [accessibility]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: Component or page
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What can the person not do?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, and what the assistive technology says or shows
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Assistive technology or setting, browser and operating system, with versions
+      placeholder: NVDA 2025.3, Firefox 140, Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: effect
+    attributes:
+      label: Effect
+      options:
+        - The task is not possible
+        - The task is possible with a different method
+        - The task is possible but slow or unclear
+    validations:
+      required: true
+  - type: input
+    id: criterion
+    attributes:
+      label: WCAG 2.2 success criterion, if you know it

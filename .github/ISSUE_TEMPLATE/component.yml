@@ -1,0 +1,35 @@
+name: Component proposal
+description: A new component, or a new variant of a component.
+labels: [proposal]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: Who does what, and when? Describe the work and not the control.
+    validations:
+      required: true
+  - type: textarea
+    id: limit
+    attributes:
+      label: Limit of the existing components
+      description: Which catalogue entries did you try, and what is missing?
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: Second product or page that needs it
+      description: Without a second use, the component usually stays in the product.
+  - type: textarea
+    id: missing
+    attributes:
+      label: Missing, old and failed data
+      description: What does an operator see when there is no value, when the data is old, or when a request fails?
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Keyboard and screen reader
+      description: Which native element or WAI-ARIA pattern does it use?

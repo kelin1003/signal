@@ -1,0 +1,39 @@
+name: Bug
+description: A component, a token or a tool does not do what the documentation says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic data only. Do not add credentials, customer data or names of internal systems.
+  - type: input
+    id: subject
+    attributes:
+      label: Component or tool
+      placeholder: Table, @signal/ui 0.2.0
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens, and what do you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Smallest example
+      description: The markup or the code, and the steps.
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and framework
+      placeholder: Firefox 140, Windows 11, React 19.3
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Theme, density, direction and language

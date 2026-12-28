@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # A harmful release is often found in its first days. pnpm has a shorter limit of its own.
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    open-pull-requests-limit: 5
+    groups:
+      storybook:
+        patterns: [storybook, '@storybook/*']
+      browser-tests:
+        patterns: ['@playwright/*', '@axe-core/*']
+      lint-and-types:
+        patterns: [eslint, '@eslint/*', typescript, typescript-eslint, globals, '@types/*']
+      other-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/*]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
