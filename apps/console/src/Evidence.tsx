@@ -1,41 +1,28 @@
-import { Expand, Lightbulb } from 'lucide-react'
-import { formatTime, type Site, type Status } from '@signal/incident-model'
-import { formatValue } from '@signal/ui'
+import { Lightbulb } from 'lucide-react'
+import { formatTime, type Site, type Status as SiteState } from '@signal/incident-model'
+import { formatValue, type NetworkState } from '@signal/ui'
+import { Disclosure, Metric, Notice, Status, Table } from '@signal/react'
+import { Trend } from '@signal/react/trend'
 
-const tones = { Warning: 'warning', Stale: 'neutral', Normal: 'success', Unknown: 'neutral' }
+export const states: Record<SiteState, NetworkState> = { Warning: 'warning', Stale: 'stale', Normal: 'normal', Unknown: 'unknown' }
 
-export function SiteStatus({ status }: { status: Status }) {
-  return <span className="sg-status" data-tone={tones[status]}>{status}</span>
-}
-
-export function SiteTitle({ site, onInspect }: { site: Site, onInspect?: (opener: HTMLElement) => void }) {
-  return (
-    <div className="site-title">
-      <h2 id={onInspect ? undefined : 'inspection-title'} tabIndex={onInspect ? undefined : -1}>
-        <bdi>{site.name}</bdi>
-      </h2>
-      <SiteStatus status={site.status} />
-      {onInspect && <button className="sg-button" aria-haspopup="dialog" onClick={event => onInspect(event.currentTarget)}>
-        <Expand />Inspect
-      </button>}
-    </div>
-  )
+export function SiteStatus({ status }: { status: SiteState }) {
+  return <Status state={states[status]}>{status}</Status>
 }
 
 function Readings({ site }: { site: Site }) {
   return (
-    <table className="sg-table readings">
-      <caption className="sg-visually-hidden">{site.name} latency readings</caption>
-      <thead><tr><th scope="col">Time (UTC)</th><th scope="col">p95 latency</th></tr></thead>
+    <Table caption={`${site.name} latency readings`} hideCaption>
+      <thead><tr><th scope="col">Time (UTC)</th><th scope="col" data-numeric>p95 latency</th></tr></thead>
       <tbody>
         {site.samples.map(({ atMs, value }) => (
           <tr key={atMs}>
             <th scope="row">{formatTime(atMs)}</th>
-            <td>{formatValue(value)}{value !== null && ' ms'}</td>
+            <td data-numeric>{formatValue(value)}{value !== null && ' ms'}</td>
           </tr>
         ))}
       </tbody>
-    </table>
+    </Table>
   )
 }
 
@@ -43,25 +30,24 @@ export function Evidence({ site, detailed = false }: { site: Site, detailed?: bo
   const missing = site.samples.filter(sample => sample.value === null)
   return (
     <>
-      <dl className="sg-metric latency">
-        <dt>{site.stale ? 'Last known p95 latency' : 'p95 latency'}</dt>
-        <dd dir="ltr">{formatValue(site.latency)} {site.latency !== null && <span>ms</span>}</dd>
-        <dd><bdi>{site.lastTime} UTC</bdi></dd>
-      </dl>
+      <Metric className="latency" value={site.latency} unit="ms"
+        label={site.stale ? 'Last known p95 latency' : 'p95 latency'}
+        state={site.stale ? 'stale' : site.latency === null ? 'unknown' : undefined}
+        time={<bdi>{site.lastTime} UTC</bdi>} />
       <figure>
-        <sg-trend model={site.model} dir="ltr" />
+        <Trend model={site.model} dir="ltr" />
         <figcaption dir="auto">
           {site.summary}
           {missing.length > 0 && <> Missing at <bdi>{missing.map(({ atMs }) => formatTime(atMs)).join(', ')} UTC</bdi>.</>}
         </figcaption>
       </figure>
-      <div className="sg-notice suggestion" data-tone={site.stale ? 'warning' : 'info'}>
+      <Notice className="suggestion" tone={site.stale ? 'warning' : 'info'}>
         <Lightbulb />
         <div>
           <strong>Suggested check</strong> <span>· Simulated rule</span>
           <p dir="auto">{site.recommendation}</p>
         </div>
-      </div>
+      </Notice>
       {detailed ? <>
         <h3>Warning history</h3>
         <p>
@@ -76,7 +62,7 @@ export function Evidence({ site, detailed = false }: { site: Site, detailed?: bo
         </p>
         <h3>Minute readings</h3>
         <Readings site={site} />
-      </> : <details key={site.id}><summary>Minute readings</summary><Readings site={site} /></details>}
+      </> : <Disclosure key={site.id} label="Minute readings"><Readings site={site} /></Disclosure>}
     </>
   )
 }

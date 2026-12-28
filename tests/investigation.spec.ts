@@ -95,3 +95,17 @@ test('maintenance example composes public patterns and native form controls', as
   await expect(page.getByRole('status')).toContainText('1 of');
   await accessible(page);
 });
+
+test('Escape followed by immediate reactivation keeps the inspection open', async ({ page }) => {
+  await page.goto('/console/');
+  const opener = page.getByRole('button', { name: 'North 07' });
+  const dialog = page.getByRole('dialog');
+  await opener.press('Enter');
+  for (let index = 0; index < 6; index++) {
+    await expect(dialog.getByRole('heading').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(opener).toBeFocused();
+    await page.keyboard.press('Enter');
+  }
+  await expect(dialog).toBeVisible();
+});

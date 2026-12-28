@@ -1,5 +1,5 @@
 import { receipt as receiptAt, acknowledge, resetReceipts } from '../operations/receipts.js';
-import { formatValue, openDialog } from '../ui/index.js';
+import { compareSeverity, formatValue, openDialog } from '../ui/index.js';
 import '../ui/trend.js';
 
 const byId = id => document.getElementById(id);
@@ -17,27 +17,37 @@ let selected = 'A-104';
 
 const otherAlarms = [
   {
-    id: 'A-103', site: 'South 04', title: 'Backup link down', priority: 'Medium', opened: '09:57',
+    id: 'A-103', site: 'South 04', title: 'Backup link down', severity: 'minor', opened: '09:57',
     summary: 'The backup link stopped reporting at 09:57 UTC. The last test of the primary path passed at 09:55 UTC.',
     suggestion: 'Check the primary path before testing the standby connection.',
   },
   {
-    id: 'A-102', site: 'East 12', title: 'Cooling advisory', priority: 'Medium', opened: '09:42',
+    id: 'A-102', site: 'East 12', title: 'Cooling advisory', severity: 'warning', opened: '09:42',
     summary: 'The inlet temperature reached 31 °C at 09:42 UTC. The site advisory limit is 30 °C.',
     suggestion: 'Ask the field team to inspect airflow at the next site visit.',
     acknowledged: '09:45',
   },
   {
-    id: 'A-101', site: 'West 03', title: 'Clock drift', priority: 'Low', opened: '09:31',
+    id: 'A-101', site: 'West 03', title: 'Clock drift', severity: 'warning', opened: '09:31',
     summary: 'The timing offset returned to tolerance at 09:36 UTC after the clock synchronized.',
     suggestion: 'Keep the synchronization event in the shift record.',
     acknowledged: '09:32', cleared: '09:36',
   },
 ];
 
+const title = word => word[0].toUpperCase() + word.slice(1);
+
+function element(tag, attributes = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+
 function alarms() {
-  const latency = { ...frames[step], id: 'A-104', title: 'High latency', priority: 'High' };
-  return [latency, ...otherAlarms].map(alarm => {
+  const latency = { ...frames[step], id: 'A-104', title: 'High latency', severity: 'major' };
+  const queue = [latency, ...otherAlarms].sort((a, b) => compareSeverity(a.severity, b.severity));
+  return queue.map(alarm => {
     const acknowledged = receiptAt(alarm.id, frames[step].time) ?? alarm.acknowledged;
     const status = alarm.cleared ? 'Cleared' : acknowledged ? 'Acknowledged' : 'Unacknowledged';
     const receipt = acknowledged
@@ -58,7 +68,7 @@ function showDetail(alarm) {
   byId('subject').textContent = `${alarm.site} · ${alarm.title}`;
   const state = byId('state');
   state.textContent = alarm.status;
-  state.dataset.tone = alarm.cleared ? 'success' : alarm.acknowledged ? 'info' : 'warning';
+  state.dataset.state = alarm.cleared ? 'cleared' : alarm.acknowledged ? 'acknowledged' : 'warning';
   ack.disabled = Boolean(alarm.cleared || alarm.acknowledged || simulation.value !== 'normal');
   byId('receipt').textContent = alarm.receipt;
   byId('summary').textContent = alarm.summary;
@@ -71,9 +81,10 @@ function showDetail(alarm) {
   if (alarm.model) {
     document.querySelector('sg-trend').model = alarm.model;
     const gaps = alarm.readings.filter(([, value]) => value === null).map(([time]) => time);
-    byId('readings').querySelector('tbody').innerHTML = alarm.readings.map(([time, value]) =>
-      `<tr><th scope="row">${time}</th><td>${value === null ? 'Missing' : formatValue(value) + ' ms'}</td></tr>`,
-    ).join('');
+    byId('readings').querySelector('tbody').replaceChildren(...alarm.readings.map(([time, value]) => element('tr', {},
+      element('th', { scope: 'row' }, time),
+      element('td', { 'data-numeric': '' }, value === null ? 'Missing' : formatValue(value) + ' ms'),
+    )));
     document.querySelector('figcaption').textContent = `Missing at ${gaps.join(', ')} UTC.`;
   }
 }
@@ -89,24 +100,21 @@ function showQueue() {
   if (current) selected = current.id;
   byId('count').textContent = `${matches.length} of ${all.length} alarms`;
   byId('empty').hidden = matches.length > 0;
-  const rows = byId('rows');
-  rows.replaceChildren();
-  for (const alarm of matches) {
-    const row = rows.insertRow();
-    // All values here come from fixed synthetic fixtures. Never interpolate search text.
-    row.innerHTML = `<th scope="row">
-      <button type="button" aria-controls="detail" aria-current="${selected === alarm.id}">
-        <strong>${alarm.site}</strong> ${alarm.title}${alarm.stale ? ' · Stale' : ''}
-      </button>
-    </th>
-    <td><span class="sg-status" data-tone="${alarm.priority === 'High' ? 'danger' : alarm.priority === 'Medium' ? 'warning' : 'neutral'}">${alarm.priority}</span></td>
-    <td>${alarm.opened} UTC</td><td>${alarm.status}</td>`;
-    row.querySelector('button').onclick = () => {
+  byId('rows').replaceChildren(...matches.map(alarm => {
+    const open = element('button', { type: 'button', 'aria-controls': 'detail', 'aria-current': selected === alarm.id },
+      element('strong', {}, alarm.site), ` ${alarm.title}${alarm.stale ? ' · Stale' : ''}`);
+    open.onclick = () => {
       selected = alarm.id;
       showQueue();
       byId('subject').focus();
     };
-  }
+    return element('tr', {},
+      element('th', { scope: 'row' }, open),
+      element('td', {}, element('span', { class: 'sg-severity', 'data-severity': alarm.severity }, title(alarm.severity))),
+      element('td', {}, `${alarm.opened} UTC`),
+      element('td', {}, alarm.status),
+    );
+  }));
   showDetail(current);
 }
 
@@ -189,7 +197,7 @@ byId('handover').onclick = () => {
   const frame = frames[step];
   const entries = alarms().map(alarm => [
     `${alarm.id} · ${alarm.site} · ${alarm.title}`,
-    `${alarm.priority} priority · ${alarm.status} · Opened ${alarm.opened} UTC`,
+    `${title(alarm.severity)} · ${alarm.status} · Opened ${alarm.opened} UTC`,
     alarm.receipt, alarm.summary, 'Next check: ' + alarm.suggestion,
   ].join('\n'));
   const brief = ['Synthetic shift handover · 15 January 2026 · ' + frame.time + ' UTC', ...entries].join('\n\n');

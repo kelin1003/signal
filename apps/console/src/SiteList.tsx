@@ -1,6 +1,7 @@
 import { useRef, useState, type RefObject } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpDown, CheckCircle2, ChevronRight, Network, Search, TimerOff, TriangleAlert, X } from 'lucide-react'
+import { CheckCircle2, ChevronRight, Network, Search, TimerOff, TriangleAlert, X } from 'lucide-react'
 import { formatValue, sortRows, type SortDirection } from '@signal/ui'
+import { Button, EmptyState, Field, IconButton, SelectField, SortHeader, Table, TableScroll } from '@signal/react'
 import type { Site } from '@signal/incident-model'
 import { SiteStatus } from './Evidence'
 
@@ -65,48 +66,41 @@ export function SiteList({ sites, selected, open, results, announce }: Props) {
       <section className="panel sites" aria-labelledby="sites-title">
         <div className="site-toolbar">
           <h2 id="sites-title" ref={results} tabIndex={-1}>Sites <span>{rows.length} of {sites.length}</span></h2>
-          <label className="sg-field site-search">
-            <span className="sg-visually-hidden">Search sites</span>
-            <Search />
-            <input ref={search} className="sg-input" type="search" placeholder="Search sites" value={query}
-              onChange={event => update(event.target.value, filter)} />
-          </label>
-          <label className="sg-field">
-            <span className="sg-visually-hidden">Filter by status</span>
-            <select className="sg-input" value={filter.label} onChange={event => update(query, filters[event.target.selectedIndex])}>
-              {filters.map(item => <option key={item.label}>{item.label}</option>)}
-            </select>
-          </label>
-          {(filter !== filters[0] || query) && <button className="sg-button" title="Clear filters" onClick={clear}><X /></button>}
+          <Field className="site-search" label="Search sites" hideLabel>
+            {control => <>
+              <Search />
+              <input {...control} ref={search} className="sg-input" type="search" placeholder="Search sites" value={query}
+                onChange={event => update(event.target.value, filter)} />
+            </>}
+          </Field>
+          <SelectField label="Filter by status" hideLabel value={filter.label}
+            onChange={event => update(query, filters[event.target.selectedIndex])}>
+            {filters.map(item => <option key={item.label}>{item.label}</option>)}
+          </SelectField>
+          {(filter !== filters[0] || query) && <IconButton label="Clear filters" title="Clear filters" onClick={clear}><X /></IconButton>}
         </div>
-        <div className="table-scroll" role="region" aria-label="Site results" tabIndex={0}>
-          <table className="sg-table site-table">
-            <caption className="sg-visually-hidden">Sites by latest p95 latency. Last reading times in UTC.</caption>
+        <TableScroll label="Site results">
+          <Table className="site-table" caption="Sites by latest p95 latency. Last reading times in UTC." hideCaption>
             <thead>
               <tr>
-                {columns.map(({ key, label }) => {
-                  const current = sort.key === key ? sort.direction : undefined
-                  const Icon = current === 'ascending' ? ArrowUp : current === 'descending' ? ArrowDown : ArrowUpDown
-                  return (
-                    <th key={key} scope="col" aria-sort={current}>
-                      <button onClick={() => setSort({ key, direction: current === 'ascending' ? 'descending' : 'ascending' })}>
-                        {label} <Icon />
-                      </button>
-                    </th>
-                  )
-                })}
+                {columns.map(({ key, label }) => (
+                  <SortHeader key={key} data-numeric={key === 'latency' || undefined}
+                    direction={sort.key === key ? sort.direction : undefined} onSort={direction => setSort({ key, direction })}>
+                    {label}
+                  </SortHeader>
+                ))}
               </tr>
             </thead>
             <tbody>
               {rows.map(site => (
-                <tr key={site.id} data-selected={site.id === selected}>
+                <tr key={site.id} data-selected={site.id === selected} data-state={site.stale ? 'stale' : undefined}>
                   <th scope="row">
                     <button aria-haspopup="dialog" onClick={event => open(site, event.currentTarget)}>
                       <bdi>{site.name}</bdi><ChevronRight />
                     </button>
                   </th>
                   <td><SiteStatus status={site.status} /></td>
-                  <td>
+                  <td data-numeric>
                     {site.stale && <span className="sg-visually-hidden">Last known </span>}
                     <bdi>{formatValue(site.latency)}{site.latency !== null && ' ms'}</bdi>
                   </td>
@@ -114,12 +108,11 @@ export function SiteList({ sites, selected, open, results, announce }: Props) {
                 </tr>
               ))}
             </tbody>
-          </table>
-        </div>
-        {!rows.length && <div className="empty">
-          <p>No sites match these filters.</p>
-          <button className="sg-button" onClick={clear}>Clear filters</button>
-        </div>}
+          </Table>
+        </TableScroll>
+        {!rows.length && <EmptyState title="No matching sites" action={<Button onClick={clear}>Clear filters</Button>}>
+          No sites match these filters.
+        </EmptyState>}
         <p className="site-note" dir="auto">
           {sites.some(site => site.stale)
             ? 'Stale values show the last known latency. Open warnings remain until fresh readings confirm recovery.'

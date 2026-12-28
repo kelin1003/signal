@@ -81,10 +81,10 @@ export async function buildAlarms() {
             </label>
             <button id="clear" class="sg-button" type="reset">Clear</button>
           </form>
-          <div class="table-wrap" role="region" tabindex="0" aria-label="Alarm results">
+          <div class="sg-table-scroll" role="region" tabindex="0" aria-label="Alarm results">
             <table class="sg-table">
-              <caption class="sg-visually-hidden">Alarms in priority order. Open times in UTC.</caption>
-              <thead><tr><th scope="col">Alarm</th><th scope="col">Priority</th><th scope="col">Opened</th><th scope="col">Workflow</th></tr></thead>
+              <caption class="sg-visually-hidden">Alarms, the highest severity first. Open times in UTC.</caption>
+              <thead><tr><th scope="col">Alarm</th><th scope="col">Severity</th><th scope="col">Opened</th><th scope="col">Workflow</th></tr></thead>
               <tbody id="rows"></tbody>
             </table>
           </div>
@@ -105,7 +105,7 @@ export async function buildAlarms() {
             <summary>Minute readings</summary>
             <table class="sg-table">
               <caption class="sg-visually-hidden">North 07 p95 latency</caption>
-              <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Latency</th></tr></thead>
+              <thead><tr><th scope="col">Time (UTC)</th><th scope="col" data-numeric>Latency</th></tr></thead>
               <tbody></tbody>
             </table>
           </details>

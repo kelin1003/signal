@@ -2,7 +2,7 @@ import { replayMinutes, snapshot } from '@signal/incident-model';
 
 // Only static, build-owned data is interpolated here. Query state is applied in the browser.
 const screens = {
-  console: ['Overview', 'React 19 · TypeScript', 'apps/console/src/main.tsx', 'monitoring-dashboards', ['metric','table','trend','dialog']],
+  console: ['Overview', 'React 19 · TypeScript', 'apps/console/src/main.tsx', 'monitoring-dashboards', ['metric','table','trend','dialog','topology','combobox','time-range','event-log']],
   alarms: ['Alarms', 'JavaScript · HTML', 'apps/alarms/workspace.js', 'alarm-management', ['search','status','table','dialog']],
   report: ['Shift report', 'Static HTML · Optional JavaScript', 'apps/report/render.mjs', 'missing-and-stale-data', ['metric','trend','table','notice']],
   maintenance: ['Maintenance handover', 'HTML · JavaScript', 'examples/maintenance/index.html', 'shift-handovers', ['notice','table','checkbox']],
@@ -10,6 +10,9 @@ const screens = {
 };
 
 export const tourScreens = Object.keys(screens);
+// Folio and base are in the package. The others are the files in examples/themes.
+const looks = { folio: 'Folio', base: 'Base', precision: 'Precision', relay: 'Relay' };
+const arrow = '<span class="ops-arrow" aria-hidden="true">→</span>';
 const frames = replayMinutes.map(minute => {
   const { time, north } = snapshot(minute);
   return { minute, time, summary: north.summary, cleared: north.closedAtMs !== null };
@@ -25,10 +28,11 @@ export function shell(screen, minute = replayMinutes[0]) {
     return `<a data-screen="${key}" href="../${href}"${key === screen ? ' aria-current="page"' : ''}>${label}</a>`;
   }).join('');
   const tool = (key, title, label) => `<button hidden class="sg-button" data-variant="quiet" data-setting="${key}" title="${title}" aria-label="${title}" aria-pressed="false">${label}</button>`;
-  return `<header class="sg-app-shell" data-app="${screen}" data-minute="${minute}">
+  return `<link rel="stylesheet" href="../themes/precision.css"><link rel="stylesheet" href="../themes/relay.css">
+  <header class="sg-app-shell" data-app="${screen}" data-minute="${minute}">
     <a class="sg-button sg-app-skip" href="#overview">Skip to content</a>
     <div class="sg-app-bar">
-      <a class="ops-logo" href="../#investigation"><span class="folio-mark" aria-hidden="true"></span>Signal</a>
+      <a class="ops-logo" href="../#investigation"><span class="sg-mark" aria-hidden="true"></span>Signal</a>
       <span class="ops-name">Operations</span>
       <span class="ops-demo">Demo</span>
       <div class="ops-tools">
@@ -45,12 +49,14 @@ export function shell(screen, minute = replayMinutes[0]) {
     <div id="implementation" class="about-panel" popover="auto" role="region" aria-label="Built with Signal">
       <button class="sg-button" popovertarget="implementation" popovertargetaction="hide">Close</button>
       <strong>${name}</strong>
-      <p>${stack} · Folio</p>
+      <p>${stack}</p>
+      <label hidden class="sg-field">Theme<select class="sg-select">${Object.entries(looks).map(([look, label]) => `<option value="${look}">${label}</option>`).join('')}</select></label>
+      <a href="../theming.html#themes">Make a theme ${arrow}</a>
       <p>Components</p>
-      ${components.map(id => `<a href="../component-${id}.html">${id[0].toUpperCase()+id.slice(1)} →</a>`).join('')}
+      ${components.map(id => `<a href="../component-${id}.html">${id[0].toUpperCase()+id.slice(1).replaceAll('-', ' ')} ${arrow}</a>`).join('')}
       <p>Patterns</p>
-      <a href="../application-shell.html">Application shell →</a>
-      <a href="../${pattern}.html">${pattern.replaceAll('-',' ')} →</a>
+      <a href="../application-shell.html">Application shell ${arrow}</a>
+      <a href="../${pattern}.html">${pattern.replaceAll('-',' ')} ${arrow}</a>
       <a href="https://github.com/kelin1003/signal/blob/main/${source}">View implementation ↗</a>
       <p>Synthetic data. Actions affect this demo only.</p>
     </div>
@@ -59,7 +65,7 @@ export function shell(screen, minute = replayMinutes[0]) {
       <div class="ops-guide">
         <span class="ops-step">Tour · ${position + 1} of ${tourScreens.length}</span>
         <div aria-live="polite"><strong></strong><p></p></div>
-        <a class="sg-button" data-next="${next}">${action} <span aria-hidden="true">→</span></a>
+        <a class="sg-button" data-next="${next}">${action} ${arrow}</a>
         <button class="sg-button" data-variant="quiet">End tour</button>
       </div>
     </div>

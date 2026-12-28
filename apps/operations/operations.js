@@ -24,9 +24,13 @@ header.addEventListener('keydown', event => {
   }
 });
 
-const settings = { theme: ['light','dark'], density: ['comfortable','compact'], dir: ['ltr','rtl'] };
+const settings = {
+  look: ['folio','base','precision','relay'],
+  theme: ['light','dark'], density: ['comfortable','compact'], dir: ['ltr','rtl'],
+};
 function preference(key) {
-  return settings[key][Number(query.get(key) === settings[key][1])];
+  const value = query.get(key);
+  return settings[key].includes(value) ? value : settings[key][0];
 }
 for (const button of header.querySelectorAll('[data-setting]')) {
   const key = button.dataset.setting;
@@ -45,6 +49,14 @@ for (const button of header.querySelectorAll('[data-setting]')) {
   };
   apply();
 }
+const look = header.querySelector('.about-panel select');
+look.labels[0].hidden = false;
+root.dataset.look = look.value = preference('look');
+look.onchange = () => {
+  query.set('look', look.value);
+  root.dataset.look = look.value;
+  sync();
+};
 
 const guide = header.querySelector('#journey');
 const next = guide.querySelector('a');
@@ -54,9 +66,9 @@ function guidance(frame) {
   switch (screen) {
     case 'console':
       if (minute === minutes[0]) {
-        return ['Spot the warning', 'North 07 is one of eight simulated sites. Its latency exceeds the limit. Use Advance to 10:08 below to see what happens when the feed stops.'];
+        return ['Spot the warning', 'North 07 is one of eight simulated sites. Its latency exceeds the limit. Open Inspect, then Compare sites to check its neighbors. Advance to 10:08 to follow the gap.'];
       }
-      return [frame.cleared ? 'Confirm recovery' : 'Check the evidence', frame.summary];
+      return [frame.cleared ? 'Confirm recovery' : 'Check the evidence', frame.summary + ' Open Inspect → Compare sites to prepare a handover.'];
     case 'alarms': {
       if (frame.cleared) return ['Review the cleared alarm', 'North 07 recovered after two readings within the limit. Compare the clearance time with the shift report.'];
       const acknowledged = receipt('A-104', frame.time);
@@ -103,6 +115,12 @@ function sync() {
     const app = link.dataset.screen || target.pathname.match(/\/(console|alarms|report|maintenance|planner)\//)?.[1];
     if (link.dataset.screen === 'report') target.pathname = target.pathname.replace(/\d+\.html$/, minute + '.html');
     if (link === next) continue;
+    // An investigation belongs to one replay frame. Never attach it to a later report.
+    if (screen === 'alarms' && link.dataset.screen === 'report') {
+      const evidence = query.get('evidence');
+      if (evidence?.startsWith(minute + ',')) target.searchParams.set('evidence', evidence);
+      else target.searchParams.delete('evidence');
+    }
     if (app && app !== 'report') target.searchParams.set('minute', minute);
     for (const key of Object.keys(settings)) {
       if (app || key === 'theme') target.searchParams.set(key, preference(key));

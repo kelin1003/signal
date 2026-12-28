@@ -3,13 +3,14 @@ import { snapshot, replayMinutes, formatTime, threshold } from '@signal/incident
 import { formatValue } from '@signal/ui';
 
 export function report(minute) {
-  const { time, north } = snapshot(minute);
-  const tone = north.stale ? 'neutral' : north.warning ? 'warning' : 'success';
+  const { time, north, sites } = snapshot(minute);
+  const state = north.status.toLowerCase();
+  const evidence = ['stale', 'unknown'].includes(state) ? ` data-state="${state}"` : '';
   const rows = north.samples.map(({atMs, value}) => {
     const event = atMs === north.openedAtMs ? 'Warning opened' :
       atMs === north.closedAtMs ? 'Warning cleared' :
       value === null ? 'No measurement' : value > threshold ? 'Above threshold' : 'Within limit';
-    return `<tr><th scope="row">${formatTime(atMs)}</th><td>${value === null ? 'Missing' : formatValue(value) + ' ms'}</td><td>${event}</td></tr>`;
+    return `<tr><th scope="row">${formatTime(atMs)}</th><td data-numeric>${value === null ? 'Missing' : formatValue(value) + ' ms'}</td><td>${event}</td></tr>`;
   }).join('');
   return `<!doctype html>
 <html lang="en" data-look="folio" data-theme="light">
@@ -29,20 +30,33 @@ ${shell('report', minute)}
 <main id="overview" tabindex="-1">
   <button class="sg-button" id="print" hidden>Print</button>
   <div class="eyebrow">Shift handover · Synthetic data</div>
-  <h1>North 07 <span class="sg-status" data-tone="${tone}">${north.status}</span></h1>
+  <h1>North 07 <span class="sg-status" data-state="${state}">${north.status}</span></h1>
   <p>15 January 2026 · Snapshot at ${time} UTC</p>
   <p id="receipt" hidden></p>
   <nav aria-label="Snapshot time (UTC)">${replayMinutes.map(m => `<a href="./${m}.html" ${m === minute ? 'aria-current="page"' : ''}>${snapshot(m).time}</a>`).join('')}</nav>
+  <template id="comparison-template">
+  <section id="comparison" aria-labelledby="comparison-title">
+    <h2 id="comparison-title">Site comparison</h2>
+    <p></p>
+    <table class="sg-table">
+      <caption class="sg-visually-hidden">Selected site observations</caption>
+      <thead><tr><th scope="col">Site</th><th scope="col">At ${time} UTC</th><th scope="col">Readings in window (UTC · ms)</th></tr></thead>
+      <tbody>${sites.map(site => `<tr data-site="${site.id}"><th scope="row">${site.name}</th>
+        <td><span class="sg-status" data-state="${site.status.toLowerCase()}">${site.status}</span></td>
+        <td>${site.samples.map(({atMs, value}) => `<span data-time="${atMs}">${formatTime(atMs)} · ${value === null ? 'Missing' : formatValue(value)}</span>`).join(' ')}</td></tr>`).join('')}</tbody>
+    </table>
+  </section>
+  </template>
   <div class="layout">
     <section>
-      <dl class="sg-metric"><dt>${north.stale ? 'Last known' : 'Latest'} p95 latency</dt>
+      <dl class="sg-metric"${evidence}><dt>${north.stale ? 'Last known' : 'Latest'} p95 latency</dt>
         <dd>${formatValue(north.latency)}${north.latency !== null ? ' ms' : ''}</dd><dd>${north.lastTime} UTC</dd>
       </dl>
       <figure>
         <sg-trend></sg-trend>
         <figcaption>${north.summary}</figcaption>
       </figure>
-      <aside class="sg-notice" data-tone="${tone}">
+      <aside class="sg-notice" data-state="${state}">
         <strong>Suggested check · Simulation</strong>
         <div>${north.recommendation}</div>
       </aside>
@@ -52,7 +66,7 @@ ${shell('report', minute)}
     <section>
       <table class="sg-table">
         <caption>Minute readings</caption>
-        <thead><tr><th scope="col">UTC</th><th scope="col">p95</th><th scope="col">Observation</th></tr></thead>
+        <thead><tr><th scope="col">UTC</th><th scope="col" data-numeric>p95</th><th scope="col">Observation</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </section>

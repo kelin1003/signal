@@ -59,6 +59,10 @@ test('keyboard navigation and compact RTL across all hosts', async ({page,browse
     await page.keyboard.press('Escape');
     await expect(menu).toBeFocused();
     await expect(page.locator('.sg-app-nav')).toBeHidden();
+    // The arrow of a link points in the direction of the text.
+    if (path === 'console/' || path === 'maintenance/') {
+      await expect.soft(page.locator('.ops-links .ops-arrow').first(), path).toHaveCSS('transform', 'matrix(-1, 0, 0, 1, 0, 0)');
+    }
     await page.evaluate(() => document.fonts.ready);
     expect.soft(await page.evaluate(()=>document.documentElement.scrollWidth),path).toBeLessThanOrEqual(320);
     if (browserName === 'chromium') {
@@ -76,10 +80,24 @@ test('reports print without demo navigation and work without scripts', async ({b
     await expect(nav).toBeVisible();
     await page.emulateMedia({media:'print'});
     await expect(nav).toBeHidden();
+    await expect(page.locator('main nav')).toBeHidden();
     await expect(page.locator('table')).toBeVisible();
     await page.emulateMedia({media:'screen'});
   }
   await page.close();
+});
+
+test('a dark page prints dark ink on light paper and keeps the state signs', async ({page}) => {
+  await page.goto('/console/');
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  const ink = () => page.evaluate(() => {
+    const [red, green, blue] = getComputedStyle(document.querySelector('.site-table td:last-child')!).color.match(/[\d.]+/g)!.map(Number);
+    return (red + green + blue) / 3;
+  });
+  expect(await ink()).toBeGreaterThan(128);
+  await page.emulateMedia({media:'print'});
+  expect(await ink()).toBeLessThan(90);
+  await expect(page.locator('.site-table .sg-status').first()).toHaveCSS('print-color-adjust', 'exact');
 });
 
 test('the five tour positions follow the navigation even without advancing time', async ({page}) => {
