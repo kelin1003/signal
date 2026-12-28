@@ -7,7 +7,9 @@
   "documentAccess": "dynamic-page",
   "networkAccess": { "allowedDomains": ["none"] },
   "menu": [
-    { "name": "Create library or apply repository tokens", "command": "sync" },
-    { "name": "Review local token differences", "command": "review" }
+    { "name": "Create or update the library", "command": "sync" },
+    { "name": "Review the differences", "command": "review" },
+    { "name": "Show ids for Code Connect", "command": "links" },
+    { "name": "Update and export documentation", "command": "export" }
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "revision": "82ed16990da73da876157cfdbb2013313c55da2a0a5285d3fc8ffe65b4009c0a",
+  "aliases": [
+    [
+      "accent",
+      "paper/900",
+      "paper/75"
+    ],
+    [
+      "brand",
+      "rust/700",
+      "rust/300"
+    ],
+    [
+      "warning",
+      "amber/700",
+      "amber/300"
+    ]
+  ],
+  "sets": 44,
+  "variants": 201,
+  "assets": {
+    "north-07": {
+      "width": 1768,
+      "height": 1344,
+      "sha256": "dafad355290ae2363095f71087d4854a3e8a239de8656cecba354b55fa27985d"
+    },
+    "light": {
+      "width": 1979,
+      "height": 7800,
+      "sha256": "fddbe38f10c1f57023ad1b3f416c5cd8881fc03debef03a3dba1df041ce6a84c"
+    },
+    "dark": {
+      "width": 1979,
+      "height": 7800,
+      "sha256": "c7b702ba990f3677bae9c92c0d98dbb73118ece47f5f5bc49283efedf690b510"
+    },
+    "advanced": {
+      "width": 2632,
+      "height": 1338,
+      "sha256": "ee5b692e96b03e24106ab5fcd4549089e69bb1510160bd3b72ac94caa53c277e"
+    },
+    "action": {
+      "width": 1612,
+      "height": 1544,
+      "sha256": "00e14d135f6e7092427044bc5bd8ceb7bcb5ded014cfd145032107e1e9c40821"
+    }
+  }
+}

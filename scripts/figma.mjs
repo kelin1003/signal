@@ -1,69 +1,54 @@
+import { presentation } from '../figma/presentation.mjs';
 import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import ts from 'typescript';
 import { snapshot } from '@signal/incident-model';
+import { bundle, createKit, inventory } from '../figma/kit.mjs';
+import { connect } from '../figma/code-connect/build.mjs';
 
+/** The public documentation. Each component set links to its page here. */
+const site = 'https://kelin1003.github.io/signal/';
 const output = 'dist/figma';
 const json = async path => JSON.parse(await readFile(path, 'utf8'));
-const { folio } = await json('tokens/dist/palettes.json');
-const overrides = await json('tokens/folio.json');
-const css = await readFile('tokens/dist/tokens.css', 'utf8');
-const folioCSS = await readFile('tokens/dist/folio.css', 'utf8');
+const folder = async path => Object.fromEntries(await Promise.all((await readdir(path)).filter(file => file.endsWith('.json'))
+  .map(async file => [file.slice(0, -5), await json(join(path, file))])));
 
-function pixels(source, key) {
-  const result = source.match(new RegExp('--sg-' + key + ':\\s*(\\d+)px;'));
-  if (!result) throw Error('Missing pixel token --sg-' + key);
-  return Number(result[1]);
-}
-
-const colors = {};
-for (const key of new Set([...Object.keys(folio.light), ...Object.keys(folio.dark), 'art'])) {
-  const values = key === 'art' ? overrides : folio;
-  const pair = { light: values.light[key], dark: values.dark[key] };
-  if (Object.values(pair).some(hex => !/^#[0-9a-f]{6}$/i.test(hex))) {
-    throw Error('Expected light and dark Folio colors for ' + key);
-  }
-  colors[key] = pair;
-}
-
-const sizes = {
-  radius: pixels(folioCSS, 'radius'),
-  'control-height': pixels(css, 'control-height'),
-  'cell-padding': pixels(css, 'cell-padding'),
-  'type/label': 12,
-  'type/body': 14,
-  'type/metric': 28,
-  'type/display': 36,
-};
-for (let step = 1; step <= 8; step++) sizes['space-' + step] = pixels(css, 'space-' + step);
-
-const states = [5, 8, 9, 10].map(minute => {
-  const { north, time } = snapshot(minute);
-  return { time, status: north.status, lastTime: north.lastTime, latency: north.latency,
-    summary: north.summary, threshold: north.model.threshold, samples: north.samples.map(s => s.value) };
-});
-const data = {
-  colors, sizes, states,
+const system = await folder('tokens/system');
+const preferences = await folder('tokens/preferences');
+const tokens = await json('tokens/dist/tokens.json');
+const catalogue = await json('packages/ui/catalogue.json');
+const input = {
+  tokens, catalogue, site,
+  sources: {
+    reference: await json('tokens/reference/color.json'),
+    system: { light: system.light, dark: system.dark },
+    foundation: system.foundation,
+    density: Object.fromEntries(Object.keys(tokens.density).map(name => [name, system[name]])),
+    contrast: { light: preferences['contrast.light'], dark: preferences['contrast.dark'] },
+    themes: await folder('tokens/themes'),
+  },
   mark: (await json('tokens/mark.json')).path,
-  catalogue: (await json('packages/ui/catalogue.json')).map(({name, selector, guidance}) => ({name, selector, guidance})),
+  states: [5, 8, 9, 10].map(minute => {
+    const { north, time } = snapshot(minute);
+    return { time, lastTime: north.lastTime, latency: north.latency, summary: north.summary,
+      threshold: north.model.threshold, samples: north.samples.map(s => s.value) };
+  }),
 };
-const source = await readFile('figma/plugin.ts', 'utf8');
-const { outputText } = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.None, target: ts.ScriptTarget.ES2017, alwaysStrict: true },
-});
-const code = `(function () {
-"use strict";
-const kit = ${JSON.stringify(data)};
-${outputText}
-})();`;
+const { kit, warnings } = createKit(input);
+kit.presentation = presentation(kit);
+for (const warning of warnings) console.warn('Figma: ' + warning);
 
 await mkdir(output, { recursive: true });
 await copyFile('figma/manifest.json', join(output, 'manifest.json'));
-await writeFile(join(output, 'code.js'), code);
-await writeFile(join(output, 'tokens.json'), JSON.stringify({ colors, sizes }, null, 2) + '\n');
-await copyFile('docs/figma.md', join(output, 'README.md'));
-await copyFile('docs/figma.md', 'dist/figma.md');
+await writeFile(join(output, 'code.js'), bundle(kit, await readFile('figma/plugin.ts', 'utf8')));
+const { collections, text, effects, skipped } = kit;
+await writeFile(join(output, 'tokens.json'), JSON.stringify({ collections, textStyles: text, effectStyles: effects, skipped }, null, 2) + '\n');
+const guide = await readFile('docs/figma.md', 'utf8') + inventory(kit);
+await writeFile(join(output, 'README.md'), guide);
+await writeFile('dist/figma.md', guide);
 const archive = execFileSync('zip', ['-q', '-X', '-', 'manifest.json', 'code.js', 'tokens.json', 'README.md'], { cwd: output });
 await writeFile('dist/signal-figma.zip', archive);
-console.log('Folio plugin ready in dist/figma and dist/signal-figma.zip');
+
+await rm('dist/figma-code-connect', { recursive: true, force: true });
+const connected = await connect('dist/figma-code-connect');
+console.log(`Figma plugin ready in ${output} and dist/signal-figma.zip: ${kit.sets.length} component sets, ${collections.reduce((sum, c) => sum + c.variables.length, 0)} variables. ${connected}`);
