@@ -10,14 +10,6 @@ const guide = {
   guidance: 'Use local filters for a bounded list. Preserve the query when no sites match and offer a way to clear it.',
   keyboard: 'Keep labels visible. Use native keyboard support and announce the result count without moving focus away from the field.',
   failure: 'No matches and a failed request need different messages. Use Clear to restore the unfiltered list.',
-  html: `<label class="sg-field">Search sites
-  <input type="search" name="query">
-</label>
-<output>8 sites</output>`,
-  react: `<label className="sg-field">Search sites
-  <input type="search" value={query} onChange={e => setQuery(e.currentTarget.value)} />
-</label>
-<output>{matches.length} sites</output>`,
   demo(root: HTMLElement, failed: boolean) {
     root.innerHTML = `<div class="row fields">
       <label class="sg-field">Search sites<input type="search" placeholder="Site name"></label>

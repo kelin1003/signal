@@ -6,11 +6,6 @@ const render = recipe('Empty State', {
   inputs: 'div.sg-empty-state · explanation · optional recovery action',
   keyboard: 'Keep help visible. When the recovery action disappears, move focus to the restored result.',
   failure: 'A failed request gives a retry action. It does not imply the filter matched zero records.',
-  react: `<div className="sg-empty-state">
-  <strong>No matching sites</strong>
-  <p>Try another region.</p>
-  <button className="sg-button" type="button" onClick={clear}>Clear filters</button>
-</div>`,
   setup(root, failed) {
     const button = root.querySelector('button')!
     if (failed) {

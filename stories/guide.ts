@@ -1,4 +1,20 @@
+/// <reference types="vite/client" />
 import catalogue from '@signal/ui/catalogue.json'
+
+const find = (name: string) => catalogue.find(entry => entry.name === name) as { status: string; since: string; markup: string; script?: string; react?: string }
+const status = (name: string) => {
+  const { status, since } = find(name)
+  return `${status[0].toUpperCase()}${status.slice(1)} · Since version ${since}`
+}
+
+/** The markup and the script that the check of the package runs. */
+function source(name: string) {
+  const { markup, script } = find(name)
+  return script ? `${markup}\n<script type="module">\n${script.replace(/^(?=.)/gm, '  ')}\n</script>` : markup
+}
+
+/** The files that the tests of the React package render. */
+const reactExamples: Record<string, string> = import.meta.glob('../packages/react/examples/*.tsx', { query: '?raw', import: 'default', eager: true })
 
 export const components: Record<string, string> = Object.fromEntries(catalogue.map(entry => [entry.name, entry.description]))
 
@@ -6,7 +22,7 @@ export function page(section: string, title: string, description: string) {
   const main = document.createElement('main')
   main.className = 'guide'
   main.innerHTML = `<header>
-    <div class="eyebrow"><span class="folio-mark" aria-hidden="true"></span> Signal &nbsp;/&nbsp; ${section}</div>
+    <div class="eyebrow"><span class="sg-mark" aria-hidden="true"></span> Signal &nbsp;/&nbsp; ${section}</div>
     <h1>${title}</h1><p class="lead">${description}</p>
   </header>`
   return main
@@ -30,14 +46,12 @@ type Guide = {
   inputs: string
   guidance: string
   keyboard: string
-  html: string
-  react: string
   failure: string
   demo: (root: HTMLElement, failed: boolean) => void
 }
 
 export function example(guide: Guide, failed = false) {
-  const { name, inputs, guidance, keyboard, html, react, failure, demo } = guide
+  const { name, inputs, guidance, keyboard, failure, demo } = guide
   const main = page('Components', name, components[name])
   const target = failed ? 'overview' : 'failure'
   const id = 'components-' + name.toLowerCase().replaceAll(' ', '-') + '--' + target
@@ -59,7 +73,9 @@ export function example(guide: Guide, failed = false) {
     <p>Load <code>@signal/ui/styles.css</code> once in the host application.</p>`)
   main.querySelector('.inputs')!.textContent = inputs
   demo(main.querySelector<HTMLElement>('.demo')!, failed)
-  main.append(codeExample('HTML and JavaScript', html, true), codeExample('React 19', react))
-  main.insertAdjacentHTML('beforeend', '<p class="note">Experimental · Signal UI 0.1 · Initial interface</p>')
+  main.append(codeExample(find(name).script ? 'HTML and JavaScript' : 'HTML', source(name), true))
+  const react = reactExamples[`../packages/react/examples/${find(name).react}.tsx`]
+  if (react) main.append(codeExample('React 19', react.trim()))
+  main.insertAdjacentHTML('beforeend', `<p class="note">${status(name)}</p>`)
   return main
 }

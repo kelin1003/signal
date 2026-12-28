@@ -1,4 +1,4 @@
-import { recipe } from './recipe'
+import { playground, recipe } from './recipe'
 
 export default { title: 'Components/Select' }
 
@@ -6,12 +6,6 @@ const render = recipe('Select', {
   inputs: 'select.sg-input.sg-select · required · option · disabled',
   keyboard: 'Use the browser select keyboard commands. The label remains visible after selection.',
   failure: 'No regions are available. The control is disabled until options load.',
-  react: `<label className="sg-field">Region
-  <select className="sg-input sg-select" name="region" defaultValue="" required>
-    <option value="">Choose region</option>
-    <option>North</option><option>West</option>
-  </select>
-</label>`,
   setup(root, failed) {
     const select = root.querySelector('select')!
     const status = document.createElement('output')
@@ -27,3 +21,5 @@ const render = recipe('Select', {
 
 export const Overview = { render: () => render() }
 export const Failure = { render: () => render(true) }
+/** Try each public attribute. */
+export const Playground = playground('Select')

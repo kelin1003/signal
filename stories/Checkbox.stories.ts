@@ -3,18 +3,15 @@ import { recipe } from './recipe'
 export default { title: 'Components/Checkbox' }
 
 const render = recipe('Checkbox', {
-  inputs: 'label.sg-checkbox · input[type=checkbox] · checked · disabled',
+  inputs: 'label.sg-checkbox · input[type=checkbox] · checked · disabled · required · div.sg-choice > small · aria-describedby · aria-invalid',
   keyboard: 'Use Space to toggle the option. The whole label is clickable.',
-  failure: 'Unavailable history cannot be included. Explain the disabled option in visible text.',
-  react: `<label className="sg-checkbox">
-  <input type="checkbox" checked={includeHistory}
-    onChange={event => setIncludeHistory(event.target.checked)} />
-  Include incident history
-</label>`,
+  failure: 'The period has no history, so the option is not available. The help gives the reason, and a screen reader reads it after the label.',
   setup(root, failed) {
+    if (!failed) return
+    root.innerHTML = `<div class="sg-choice">${root.innerHTML}<small id="history-help">This period has no incident history.</small></div>`
     const checkbox = root.querySelector('input')!
-    checkbox.disabled = failed
-    if (failed) root.insertAdjacentHTML('beforeend', '<p>History is unavailable for this period.</p>')
+    checkbox.disabled = true
+    checkbox.setAttribute('aria-describedby', 'history-help')
   },
 })
 

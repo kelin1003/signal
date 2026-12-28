@@ -1,4 +1,5 @@
-import { codeExample, components, page } from './guide'
+import catalogue from '@signal/ui/catalogue.json'
+import { codeExample, page } from './guide'
 
 export default { title: 'Introduction' }
 
@@ -8,24 +9,22 @@ export const StartHere = {
     main.insertAdjacentHTML('beforeend', `
       <h2>Component catalogue</h2>
       <nav aria-label="Components" class="cards">
-        ${Object.entries(components).map(([name, description]) => `
-          <a href="./?path=/story/components-${name.toLowerCase().replaceAll(' ', '-')}--overview" target="_top">
+        ${catalogue.map(({ name, description, story }) => `
+          <a href="./?path=/story/${story}" target="_top">
             ${name}<span>${description}</span>
           </a>`).join('')}
       </nav>
       <h2>Try a different environment</h2>
-      <p>Switch theme, density or reading direction in the toolbar. Explore the
+      <p>Select a look, theme, contrast, density or direction in the toolbar. A playground story also has controls for the attributes. Explore the
         <a href="./?path=/story/foundations--tokens" target="_top">design tokens</a> that power each example.</p>
       <h2>Use a local build</h2>
-      <p>Build Signal in the repository and install the packed archive in a separate application. Use a bundler such as Vite to resolve the package and stylesheet imports.</p>`)
+      <p>Signal has no registry release. Build the archives and install them in your application. Use a bundler that imports CSS, such as Vite.</p>`)
     main.append(
-      codeExample('Terminal', `# From the Signal repository
-pnpm run build:libs
-cd packages/ui
-pnpm pack
+      codeExample('Terminal', `# In the Signal repository
+pnpm pack:all
 
-# In your application
-pnpm add /path/to/signal/packages/ui/signal-ui-0.1.0.tgz`, true),
+# In your application, with the path of the repository
+pnpm add ../signal/artifacts/signal-ui-*.tgz ../signal/artifacts/signal-react-*.tgz`, true),
       codeExample('Application entry', `import '@signal/ui/styles.css'
 import '@signal/ui/folio.css'
 document.documentElement.dataset.look = 'folio'

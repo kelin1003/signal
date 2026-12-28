@@ -1,8 +1,10 @@
 import mark from '../tokens/mark.json'
 import { addons } from 'storybook/manager-api'
-import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
+import { GLOBALS_UPDATED, STORY_CHANGED } from 'storybook/internal/core-events'
 import { create } from 'storybook/theming/create'
-import folio from '../tokens/folio.json'
+import palettes from '@signal/ui/colors.json'
+
+const { folio } = palettes
 
 function theme(base: keyof typeof folio) {
   const colors = folio[base]
@@ -16,11 +18,11 @@ function theme(base: keyof typeof folio) {
     brandTitle: 'Signal',
     brandUrl: './?path=/story/introduction--start-here',
     brandTarget: '_self',
-    colorPrimary: colors.brand,
-    colorSecondary: colors.brand,
+    colorPrimary: colors.accent,
+    colorSecondary: colors.accent,
     textColor: colors.text,
     textMutedColor: colors.muted,
-    textInverseColor: colors['on-brand'],
+    textInverseColor: colors['on-accent'],
     appBg: colors.bg,
     appContentBg: colors.surface,
     appPreviewBg: colors.surface,
@@ -28,8 +30,8 @@ function theme(base: keyof typeof folio) {
     appBorderRadius: 2,
     barBg: colors.surface,
     barTextColor: colors.muted,
-    barSelectedColor: colors.brand,
-    barHoverColor: colors.brand,
+    barSelectedColor: colors.accent,
+    barHoverColor: colors.accent,
     inputBg: colors.subtle,
     inputBorder: colors.border,
     inputTextColor: colors.text,
@@ -38,15 +40,24 @@ function theme(base: keyof typeof folio) {
 }
 
 // Storybook always uses white text for the selected sidebar item.
-document.documentElement.style.setProperty('--folio-selection', folio.light.brand)
-const globals = new URLSearchParams(location.search).get('globals')?.split(';')
-let mode: keyof typeof folio = globals?.includes('theme:dark') ? 'dark' : 'light'
-addons.setConfig({ layout: { showPanel: false }, theme: theme(mode) })
+document.documentElement.style.setProperty('--folio-selection', folio.light.accent)
+const system = matchMedia('(prefers-color-scheme: dark)')
+const resolve = (theme?: string): keyof typeof folio => theme === 'dark' || (theme === 'auto' && system.matches) ? 'dark' : 'light'
+let selected = new URLSearchParams(location.search).get('globals')?.match(/theme:(\w+)/)?.[1]
+let mode = resolve(selected)
+// Only a playground has controls. The panel would be empty next to the other stories.
+addons.setConfig({ layout: { showPanel: location.search.includes('--playground') }, theme: theme(mode) })
+function follow() {
+  const next = resolve(selected)
+  if (next === mode) return
+  mode = next
+  addons.setConfig({ theme: theme(mode) })
+}
+system.addEventListener('change', follow)
 addons.register('signal/folio', api => {
   api.on(GLOBALS_UPDATED, ({ globals }) => {
-    const next = globals.theme === 'dark' ? 'dark' : 'light'
-    if (next === mode) return
-    mode = next
-    addons.setConfig({ theme: theme(mode) })
+    selected = globals.theme
+    follow()
   })
+  api.on(STORY_CHANGED, id => api.togglePanel(id.endsWith('--playground')))
 })

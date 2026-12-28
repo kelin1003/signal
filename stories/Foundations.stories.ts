@@ -4,7 +4,7 @@ export default { title: 'Foundations' }
 
 export const Tokens = {
   render() {
-    const main = page('Foundations', 'Design tokens', 'Use semantic CSS properties to keep intent consistent across themes. Set theme, density and text direction independently.')
+    const main = page('Foundations', 'Design tokens', 'Use semantic CSS properties to keep intent consistent across themes. Set look, theme, contrast, density and direction independently.')
     const names = ['success', 'info', 'warning', 'danger']
     main.insertAdjacentHTML('beforeend', `
       <h2>Semantic color</h2>

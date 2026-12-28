@@ -3,17 +3,20 @@ import { recipe } from './recipe'
 export default { title: 'Components/Radio' }
 
 const render = recipe('Radio', {
-  inputs: 'label.sg-radio · input[type=radio] · name · value · checked',
+  inputs: 'fieldset.sg-choice[role=radiogroup] · legend · small · aria-describedby · aria-invalid · label.sg-radio · input[type=radio] · name · value · checked · required',
   keyboard: 'Tab into the group. Arrow keys move the selection among available options.',
-  failure: 'A partial shift cannot be exported. The last hour remains available.',
-  react: `<fieldset>
-  <legend>Report interval</legend>
-  <label className="sg-radio"><input type="radio" name="interval" value="hour" defaultChecked />Last hour</label>
-  <label className="sg-radio"><input type="radio" name="interval" value="shift" />Full shift</label>
-</fieldset>`,
+  failure: 'The operator sends the report without an answer. The set shows the error until the operator selects an option.',
   setup(root, failed) {
-    root.querySelectorAll('input')[1].disabled = failed
-    if (failed) root.insertAdjacentHTML('beforeend', '<p>Full shift records are incomplete.</p>')
+    if (!failed) return
+    const set = root.querySelector('fieldset')!
+    set.querySelector('input')!.checked = false
+    set.insertAdjacentHTML('beforeend', '<small id="interval-help">Select the period of the report.</small>')
+    set.setAttribute('aria-describedby', 'interval-help')
+    set.setAttribute('aria-invalid', 'true')
+    set.onchange = () => {
+      set.removeAttribute('aria-invalid')
+      set.querySelector('small')!.textContent = 'A full shift has 8 hours.'
+    }
   },
 })
 

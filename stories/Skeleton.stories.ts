@@ -6,9 +6,6 @@ const render = recipe('Skeleton', {
   inputs: 'span.sg-skeleton · aria-hidden · aria-busy · role=status',
   keyboard: 'Keep placeholders out of the tab order. Resume with real content and a concise message.',
   failure: 'A stalled request replaces the placeholders with a retry action.',
-  react: `<section aria-busy={loading}>
-  {loading ? <span className="sg-skeleton" aria-hidden="true" /> : summary}
-</section>`,
   setup(root, failed) {
     const status = root.querySelector('p')!
     const content = root.querySelector<HTMLElement>('[aria-busy]')!

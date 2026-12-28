@@ -6,10 +6,6 @@ const render = recipe('Pagination', {
   inputs: 'nav.sg-pagination · aria-label · aria-current=page · disabled',
   keyboard: 'Use Tab to reach each available page and Enter to activate. Maintain focus when a direction becomes disabled.',
   failure: 'Beyond the last page, Next is disabled. Previous remains available.',
-  react: `<nav className="sg-pagination" aria-label="Site pages">
-  {[1, 2].map(page => <button key={page} aria-current={page === current ? 'page' : undefined}
-    aria-label={'Page ' + page} onClick={() => setPage(page)}>{page}</button>)}
-</nav>`,
   setup(root, failed) {
     const [previous, first, last, next] = root.querySelectorAll('button')
     const output = document.createElement('output')
