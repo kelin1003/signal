@@ -1,0 +1,340 @@
+{
+  "sg": {
+    "font": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Controls and body text. The system font supplies Arabic and other scripts."
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": "{sg.font}",
+      "$description": "Page and section headings. A theme can supply a display face."
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Consolas",
+        "monospace"
+      ],
+      "$description": "Identifiers, code and axis labels."
+    },
+    "type": {
+      "$type": "typography",
+      "axis": {
+        "$value": {
+          "fontFamily": "{sg.mono}",
+          "fontSize": {
+            "value": 0.6875,
+            "unit": "rem"
+          },
+          "fontWeight": 400,
+          "lineHeight": 1.4,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Chart axis labels."
+      },
+      "caption": {
+        "$value": {
+          "fontFamily": "{sg.font}",
+          "fontSize": {
+            "value": 0.75,
+            "unit": "rem"
+          },
+          "fontWeight": 600,
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Status labels and short metadata."
+      },
+      "small": {
+        "$value": {
+          "fontFamily": "{sg.font}",
+          "fontSize": {
+            "value": 0.8125,
+            "unit": "rem"
+          },
+          "fontWeight": 400,
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Help text, table headings and timestamps."
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "{sg.font}",
+          "fontSize": {
+            "value": 0.875,
+            "unit": "rem"
+          },
+          "fontWeight": 400,
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Default text of each component."
+      },
+      "label": {
+        "$value": {
+          "fontFamily": "{sg.font}",
+          "fontSize": {
+            "value": 0.875,
+            "unit": "rem"
+          },
+          "fontWeight": 600,
+          "lineHeight": 1.4,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Buttons and field labels."
+      },
+      "title": {
+        "$value": {
+          "fontFamily": "{sg.font}",
+          "fontSize": {
+            "value": 1,
+            "unit": "rem"
+          },
+          "fontWeight": 600,
+          "lineHeight": 1.4,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Titles inside a panel."
+      },
+      "heading": {
+        "$value": {
+          "fontFamily": "{sg.display}",
+          "fontSize": {
+            "value": 1.75,
+            "unit": "rem"
+          },
+          "fontWeight": 400,
+          "lineHeight": 1.2,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Section headings."
+      },
+      "metric": {
+        "$value": {
+          "fontFamily": "{sg.font}",
+          "fontSize": {
+            "value": 1.75,
+            "unit": "rem"
+          },
+          "fontWeight": 600,
+          "lineHeight": 1.25,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "The primary value of a metric."
+      },
+      "code": {
+        "$value": {
+          "fontFamily": "{sg.mono}",
+          "fontSize": {
+            "value": 0.875,
+            "unit": "rem"
+          },
+          "fontWeight": 400,
+          "lineHeight": 1.6,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Code and log messages."
+      }
+    },
+    "space": {
+      "1": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "2": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "3": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "4": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "5": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "6": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "7": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "8": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "$type": "dimension"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Corners of controls and panels. Dialogs use twice this value."
+    },
+    "control-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Minimum height of an interactive control."
+    },
+    "control-height-small": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Height of a control in a dense toolbar or a table row."
+    },
+    "cell-padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Block padding of a table cell."
+    },
+    "focus-ring": {
+      "$type": "border",
+      "$value": {
+        "color": "{sg.focus}",
+        "width": {
+          "value": 3,
+          "unit": "px"
+        },
+        "style": "solid"
+      },
+      "$description": "Outline of the focused control."
+    },
+    "focus-offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Distance between a control and its focus ring."
+    },
+    "motion-fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "Feedback on hover and press. Zero with reduced motion."
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.039216,
+            0.098039,
+            0.176471
+          ],
+          "alpha": 0.14
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 12,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 32,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Shadow of a surface above the page."
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.023529,
+          0.078431,
+          0.145098
+        ],
+        "alpha": 0.48
+      },
+      "$description": "Backdrop behind a modal dialog."
+    },
+    "layer-sticky": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Stack order of sticky headings in a scroll region."
+    },
+    "layer-overlay": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Stack order of the skip link. Menus and dialogs use the browser top layer."
+    }
+  }
+}

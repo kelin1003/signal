@@ -1,0 +1,59 @@
+{
+  "sg": {
+    "$type": "color",
+    "bg": {
+      "$value": "{palette.paper.25}"
+    },
+    "surface": {
+      "$value": "{palette.paper.25}"
+    },
+    "subtle": {
+      "$value": "{palette.paper.50}"
+    },
+    "selected": {
+      "$value": "{palette.paper.100}"
+    },
+    "text": {
+      "$value": "{palette.paper.900}"
+    },
+    "muted": {
+      "$value": "{palette.paper.600}"
+    },
+    "border": {
+      "$value": "{palette.paper.200}"
+    },
+    "control-border": {
+      "$value": "{palette.paper.500}"
+    },
+    "accent": {
+      "$value": "{palette.paper.900}"
+    },
+    "on-accent": {
+      "$value": "{palette.paper.25}"
+    },
+    "focus": {
+      "$value": "{palette.blue.650}"
+    },
+    "brand": {
+      "$value": "{palette.rust.700}"
+    },
+    "on-brand": {
+      "$value": "{palette.slate.0}"
+    },
+    "art": {
+      "$value": "{palette.rust.500}"
+    },
+    "chart": {
+      "$value": "{palette.blue.650}"
+    },
+    "chart-2": {
+      "$value": "{palette.paper.900}"
+    },
+    "chart-3": {
+      "$value": "{palette.plum.700}"
+    },
+    "chart-4": {
+      "$value": "{palette.paper.550}"
+    }
+  }
+}

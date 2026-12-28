@@ -1,0 +1,22 @@
+/* An example theme: blue, with round corners. Load it after the styles of Signal. */
+@layer signal.themes {
+  /* The second selector keeps the theme when a region changes data-theme. */
+  [data-look="precision"], [data-look="precision"] [data-theme]:not([data-look]) {
+    --sg-bg: light-dark(#f6f8fd, #0c1122);
+    --sg-surface: light-dark(#ffffff, #131a30);
+    --sg-subtle: light-dark(#f0f3fb, #1b2440);
+    --sg-selected: light-dark(#e8eeff, #243157);
+    --sg-text: light-dark(#131b32, #edf1fc);
+    --sg-muted: light-dark(#535f77, #aab6d3);
+    --sg-border: light-dark(#dfe4ee, #2c385a);
+    --sg-control-border: light-dark(#73809c, #8592b4);
+    --sg-accent: light-dark(#1c3cca, #b0c2ff);
+    --sg-on-accent: light-dark(#ffffff, #0c1122);
+    --sg-focus: var(--sg-accent);
+    --sg-brand: var(--sg-accent);
+    --sg-on-brand: var(--sg-on-accent);
+    --sg-art: light-dark(#2855fa, #6f8dff);
+    --sg-chart: light-dark(#234bde, #8aa8ff);
+    --sg-radius: 8px;
+  }
+}

@@ -1,0 +1,22 @@
+/* An example theme: green, with small corners. Load it after the styles of Signal. */
+@layer signal.themes {
+  /* The second selector keeps the theme when a region changes data-theme. */
+  [data-look="relay"], [data-look="relay"] [data-theme]:not([data-look]) {
+    --sg-bg: light-dark(#f7faf3, #0c100f);
+    --sg-surface: light-dark(#ffffff, #101514);
+    --sg-subtle: light-dark(#f1f5ea, #171e1b);
+    --sg-selected: light-dark(#e9f1df, #26331f);
+    --sg-text: light-dark(#101912, #f2f5f1);
+    --sg-muted: light-dark(#526056, #abb6b4);
+    --sg-border: light-dark(#dce4da, #33403b);
+    --sg-control-border: light-dark(#74826f, #7f9188);
+    --sg-accent: light-dark(#3a5700, #c1f971);
+    --sg-on-accent: light-dark(#ffffff, #11150f);
+    --sg-focus: var(--sg-accent);
+    --sg-brand: var(--sg-accent);
+    --sg-on-brand: var(--sg-on-accent);
+    --sg-art: light-dark(#539600, #c1f971);
+    --sg-chart: light-dark(#40780b, #c1f971);
+    --sg-radius: 3px;
+  }
+}

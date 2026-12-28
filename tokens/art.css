@@ -1,0 +1,8 @@
+/* Colors for the artwork of the documentation. They are not in the package. */
+:root {
+  --label-font: var(--sg-mono);
+  --wash: light-dark(#ffe6d6, #482d22);
+  --mid: light-dark(#fa9262, #dc6038);
+  --pale: light-dark(#ffbe97, #91391e);
+  --grid: light-dark(#ebdfcb, #443d35);
+}

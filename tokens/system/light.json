@@ -1,0 +1,121 @@
+{
+  "sg": {
+    "$type": "color",
+    "bg": {
+      "$value": "{palette.slate.25}",
+      "$description": "Page background."
+    },
+    "surface": {
+      "$value": "{palette.slate.0}",
+      "$description": "Panels, controls and dialogs."
+    },
+    "subtle": {
+      "$value": "{palette.slate.50}",
+      "$description": "Quiet fills: hover, table headings, code."
+    },
+    "selected": {
+      "$value": "{palette.slate.150}",
+      "$description": "Fill of a selected row or option. Add a second cue such as a bar or a check."
+    },
+    "text": {
+      "$value": "{palette.slate.900}",
+      "$description": "Primary text."
+    },
+    "muted": {
+      "$value": "{palette.slate.600}",
+      "$description": "Secondary text."
+    },
+    "border": {
+      "$value": "{palette.slate.200}",
+      "$description": "Lines between regions."
+    },
+    "control-border": {
+      "$value": "{palette.slate.500}",
+      "$description": "Edges of interactive controls."
+    },
+    "accent": {
+      "$value": "{palette.slate.900}",
+      "$description": "Interaction: links, primary actions, selection. Keep it far from the state colors."
+    },
+    "on-accent": {
+      "$value": "{palette.slate.0}",
+      "$description": "Text on accent."
+    },
+    "focus": {
+      "$value": "{palette.blue.600}",
+      "$description": "Focus ring."
+    },
+    "brand": {
+      "$value": "{palette.teal.600}",
+      "$description": "Product identity. Do not use it for state or interaction."
+    },
+    "on-brand": {
+      "$value": "{palette.slate.0}",
+      "$description": "Text on brand."
+    },
+    "art": {
+      "$value": "{palette.teal.600}",
+      "$description": "Decoration and the product mark."
+    },
+    "chart": {
+      "$value": "{palette.blue.600}",
+      "$description": "First data series."
+    },
+    "chart-2": {
+      "$value": "{palette.slate.900}",
+      "$description": "Second data series."
+    },
+    "chart-3": {
+      "$value": "{palette.plum.600}",
+      "$description": "Third data series."
+    },
+    "chart-4": {
+      "$value": "{palette.slate.450}",
+      "$description": "Fourth data series."
+    },
+    "warning": {
+      "$value": "{palette.amber.700}",
+      "$description": "Text and marks for a warning."
+    },
+    "warning-bg": {
+      "$value": "{palette.amber.50}",
+      "$description": "Fill behind warning."
+    },
+    "success": {
+      "$value": "{palette.teal.650}",
+      "$description": "Text and marks for a confirmed normal state."
+    },
+    "success-bg": {
+      "$value": "{palette.teal.50}",
+      "$description": "Fill behind success."
+    },
+    "danger": {
+      "$value": "{palette.red.600}",
+      "$description": "Text and marks for a critical state or a destructive action."
+    },
+    "danger-bg": {
+      "$value": "{palette.red.50}",
+      "$description": "Fill behind danger."
+    },
+    "on-danger": {
+      "$value": "{palette.slate.0}",
+      "$description": "Text on a solid danger fill."
+    },
+    "info": {
+      "$value": "{palette.blue.700}",
+      "$description": "Text and marks for planned or neutral events."
+    },
+    "info-bg": {
+      "$value": "{palette.blue.50}",
+      "$description": "Fill behind info."
+    },
+    "major": {
+      "$value": "{palette.orange.650}",
+      "$description": "Major alarm severity, between warning and danger."
+    },
+    "major-bg": {
+      "$value": "{palette.orange.50}",
+      "$description": "Fill behind major."
+    }
+  }
+}

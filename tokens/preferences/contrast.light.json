@@ -1,0 +1,41 @@
+{
+  "sg": {
+    "$type": "color",
+    "muted": {
+      "$value": "{palette.gray.800}"
+    },
+    "border": {
+      "$value": "{palette.gray.600}"
+    },
+    "control-border": {
+      "$value": "{palette.gray.800}"
+    },
+    "focus": {
+      "$value": "{palette.blue.800}"
+    },
+    "chart": {
+      "$value": "{palette.blue.600}"
+    },
+    "chart-3": {
+      "$value": "{palette.plum.800}"
+    },
+    "chart-4": {
+      "$value": "{palette.gray.600}"
+    },
+    "warning": {
+      "$value": "{palette.amber.800}"
+    },
+    "success": {
+      "$value": "{palette.teal.800}"
+    },
+    "danger": {
+      "$value": "{palette.red.800}"
+    },
+    "info": {
+      "$value": "{palette.blue.800}"
+    },
+    "major": {
+      "$value": "{palette.orange.800}"
+    }
+  }
+}
