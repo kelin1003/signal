@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@signal/incident-model": "workspace:*",
+    "@signal/react": "workspace:*",
     "@signal/ui": "workspace:*",
     "lucide-react": "1.96.0",
     "react": "19.3.1",

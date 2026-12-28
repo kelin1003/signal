@@ -1,0 +1,39 @@
+{
+  "name": "@signal/tools",
+  "version": "0.1.0",
+  "description": "Lint rules, editor data and migrations for Signal",
+  "keywords": ["design-system", "eslint", "eslintplugin", "codemod"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kelin1003/signal.git",
+    "directory": "packages/tools"
+  },
+  "type": "module",
+  "files": ["src", "CHANGELOG.md"],
+  "bin": {
+    "signal": "./src/cli.js"
+  },
+  "exports": {
+    "./eslint": {
+      "types": "./src/eslint.d.ts",
+      "default": "./src/eslint.js"
+    }
+  },
+  "peerDependencies": {
+    "@signal/ui": "workspace:~0.1.0",
+    "eslint": ">=9"
+  },
+  "peerDependenciesMeta": {
+    "eslint": { "optional": true }
+  },
+  "devDependencies": {
+    "@signal/ui": "workspace:*",
+    "eslint": "^10.17.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  }
+}

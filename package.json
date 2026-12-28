@@ -8,6 +8,8 @@
   },
   "dependencies": {
     "@signal/incident-model": "workspace:*",
+    "@signal/react": "workspace:*",
+    "@signal/tools": "workspace:*",
     "@signal/ui": "workspace:*"
   },
   "devDependencies": {
@@ -33,23 +35,28 @@
   },
   "scripts": {
     "tokens": "node scripts/tokens.mjs",
-    "build:libs": "node scripts/tokens.mjs && pnpm --filter @signal/incident-model build && pnpm --filter @signal/ui build && node scripts/brand.mjs",
-    "build:site": "pnpm run build:libs && pnpm --filter @signal/console build && node scripts/site.mjs && pnpm build:figma && pnpm build:starter",
+    "build:libs": "node scripts/tokens.mjs && pnpm --filter @signal/incident-model build && pnpm --filter @signal/ui build && pnpm --filter @signal/react build && node scripts/brand.mjs",
+    "build:site": "pnpm run build:libs && pnpm run build:hosts",
+    "build:hosts": "pnpm --filter @signal/console build && node scripts/site.mjs && pnpm build:gallery && pnpm build:figma && pnpm build:starter",
+    "build:gallery": "tsc -p packages/react/tests && vite build examples/react",
     "build:stories": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build -o dist/storybook",
     "build": "pnpm run build:site && pnpm run build:stories",
     "storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook dev -p 6006",
     "dev": "pnpm run build:libs && pnpm --filter @signal/console dev",
-    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "preview": "vite preview --host 127.0.0.1 --port ${SIGNAL_PORT:-4173} --strictPort",
     "lint": "eslint .",
     "test": "vitest run packages",
+    "test:scripts": "node --test 'figma/*.test.mjs' 'scripts/*.test.mjs'",
     "e2e": "playwright test",
     "verify:package": "node scripts/verify-package.mjs",
-    "verify": "pnpm run build && pnpm check && node scripts/check-site.mjs && pnpm test && node --test figma/*.test.mjs scripts/*.test.mjs && pnpm verify:package && pnpm release:rehearse && pnpm e2e",
+    "verify": "node scripts/verify.mjs",
     "api:update": "node scripts/check-api.mjs --write",
-    "check": "eslint . && tsc -p stories && tsc -p tests && node scripts/check-api.mjs",
+    "check": "node scripts/verify.mjs --check",
+    "check:sizes": "node scripts/package-sizes.mjs",
     "release:rehearse": "node scripts/rehearse.mjs",
+    "release:version": "node scripts/release-peers.mjs --open && changeset version && node scripts/release-peers.mjs",
     "benchmark": "node scripts/benchmark.mjs",
-    "pack:ui": "pnpm build:libs && mkdir -p artifacts && npm pack ./packages/ui --cache ./node_modules/.cache/pack --offline --ignore-scripts --pack-destination artifacts",
+    "pack:all": "pnpm build:libs && node scripts/pack.mjs",
     "build:starter": "node scripts/starter.mjs",
     "build:figma": "tsc -p figma && node scripts/figma.mjs"
   }

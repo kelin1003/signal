@@ -169,6 +169,12 @@ importers:
       '@signal/incident-model':
         specifier: workspace:*
         version: link:packages/incident-model
+      '@signal/react':
+        specifier: workspace:*
+        version: link:packages/react
+      '@signal/tools':
+        specifier: workspace:*
+        version: link:packages/tools
       '@signal/ui':
         specifier: workspace:*
         version: link:packages/ui
@@ -236,6 +242,9 @@ importers:
       '@signal/incident-model':
         specifier: workspace:*
         version: link:../../packages/incident-model
+      '@signal/react':
+        specifier: workspace:*
+        version: link:../../packages/react
       '@signal/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -260,6 +269,33 @@ importers:
         version: 6.4.0(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2))
 
   packages/incident-model: {}
+
+  packages/react:
+    devDependencies:
+      '@signal/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@types/react':
+        specifier: 19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.4)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+
+  packages/tools:
+    devDependencies:
+      '@signal/ui':
+        specifier: workspace:*
+        version: link:../ui
+      eslint:
+        specifier: ^10.17.0
+        version: 10.17.0
 
   packages/ui: {}
 

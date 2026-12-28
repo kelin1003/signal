@@ -1,0 +1,54 @@
+{
+  "name": "@signal/react",
+  "version": "0.1.0",
+  "description": "Typed React components for Signal",
+  "keywords": ["design-system", "network-operations", "accessibility", "react"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kelin1003/signal.git",
+    "directory": "packages/react"
+  },
+  "type": "module",
+  "files": ["dist", "CHANGELOG.md"],
+  "sideEffects": ["./dist/trend.js", "./dist/topology.js"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./trend": {
+      "types": "./dist/trend.d.ts",
+      "default": "./dist/trend.js"
+    },
+    "./topology": {
+      "types": "./dist/topology.d.ts",
+      "default": "./dist/topology.js"
+    },
+    "./jsx": {
+      "types": "./dist/jsx.d.ts",
+      "default": "./dist/jsx.js"
+    }
+  },
+  "peerDependencies": {
+    "@signal/ui": "workspace:~0.1.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": { "optional": true }
+  },
+  "devDependencies": {
+    "@signal/ui": "workspace:*",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tests"
+  }
+}
