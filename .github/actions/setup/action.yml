@@ -1,0 +1,26 @@
+name: Set up Node, pnpm and the browsers
+description: Install the locked dependencies, and optionally the browsers for Playwright.
+inputs:
+  node-version:
+    description: The Node version. The default is the version in .nvmrc.
+    default: ''
+  browsers:
+    description: The Playwright browsers, separated by spaces.
+    default: ''
+runs:
+  using: composite
+  steps:
+    # pnpm comes first, because setup-node asks it for the location of the store.
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: ${{ inputs.node-version }}
+        node-version-file: ${{ inputs.node-version == '' && '.nvmrc' || '' }}
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    - if: inputs.browsers != ''
+      run: pnpm exec playwright install --only-shell ${{ runner.os == 'Linux' && '--with-deps' || '' }} $BROWSERS
+      shell: bash
+      env:
+        BROWSERS: ${{ inputs.browsers }}
