@@ -1,39 +1,74 @@
-// Exercise Changesets in a disposable copy without versioning the actual checkout.
-import { mkdtemp, mkdir, readdir, cp, readFile, writeFile, rm, symlink } from 'node:fs/promises';
+// Run Changesets on a copy of all public packages. The checkout does not change.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { execFileSync } from 'node:child_process';
-import assert from 'node:assert/strict';
+import { run } from './parallel.mjs';
+import { nextVersion, peerRange, pendingChanges, publicPackages } from './version.mjs';
 
+const json = async file => JSON.parse(await readFile(file, 'utf8'));
+const directories = (await readdir('packages')).map(name => `packages/${name}`);
+const notes = (await readdir('.changeset')).filter(file => file.endsWith('.md') && file !== 'README.md').map(file => `.changeset/${file}`);
+const real = [...directories.flatMap(name => [`${name}/package.json`, `${name}/CHANGELOG.md`]), ...notes, '.changeset/config.json'].filter(existsSync);
+const state = async () => {
+  const hash = createHash('sha256');
+  for (const file of real) hash.update(file).update(await readFile(file));
+  return [hash.digest('hex'), ...directories.map(name => existsSync(`${name}/CHANGELOG.md`)), (await readdir('.changeset')).length].join();
+};
+
+const before = await state();
 const cwd = await mkdtemp(join(tmpdir(), 'signal-rehearsal-'));
 try {
-  await mkdir(join(cwd, 'packages/ui'), {recursive: true});
-  await mkdir(join(cwd, '.changeset'));
-  for (const path of ['pnpm-workspace.yaml', 'packages/ui/package.json', '.changeset/config.json']) {
-    await cp(path, join(cwd, path));
+  await writeFile(join(cwd, 'package.json'), JSON.stringify({ name: 'rehearsal', private: true }));
+  await symlink(resolve('node_modules'), join(cwd, 'node_modules'), 'dir');
+  for (const file of ['pnpm-workspace.yaml', ...real]) await cp(file, join(cwd, file));
+  const packages = Object.fromEntries(publicPackages().map(({ name, ...item }) => [name, item]));
+  const changes = pendingChanges();
+  for (const { file, releases } of changes) {
+    for (const { name, type } of releases) {
+      assert.ok(packages[name], `${file}: "${name}" is not a public package.`);
+      assert.ok(type !== 'major' || !packages[name].version.startsWith('0.'), `${file}: use minor for an incompatible change of ${name} before 1.0.`);
+    }
   }
-  await writeFile(join(cwd, 'package.json'), JSON.stringify({ name: 'rehearsal', private: true, workspaces:['packages/*'] }));
-  await symlink(resolve('node_modules'), join(cwd,'node_modules'), 'dir');
-  const manifest = async () => JSON.parse(await readFile(join(cwd,'packages/ui/package.json'), 'utf8'));
-  const [major, minor, patch] = (await manifest()).version.split('.').map(Number);
-  const message = 'Local rehearsal of a compatible documentation correction.';
-  await writeFile(join(cwd,'.changeset/local-only.md'), `---\n"@signal/ui": patch\n---\n\n${message}\n`);
-  execFileSync(resolve('node_modules/.bin/changeset'), ['version'], {cwd, stdio:'inherit'});
-  assert.equal((await manifest()).version, [major,minor,patch+1].join('.'));
-  assert.ok((await readFile(join(cwd,'packages/ui/CHANGELOG.md'),'utf8')).includes(message));
-  console.log('Verified a patch increment and changelog in a disposable workspace.');
+  const first = '@signal/ui';
+  const add = async (type, line) => {
+    await mkdir(join(cwd, '.changeset'), { recursive: true });
+    await writeFile(join(cwd, '.changeset/rehearsal.md'), `---\n"${first}": ${type}\n---\n\n${line}\n`);
+    return [{ file: `the ${type} exercise`, releases: [{ name: first, type }], line }];
+  };
 
-  // After a real release Changesets consumes this file.
-  if ((await readdir('.changeset')).includes('folio-library.md')) {
-    const note = '.changeset/folio-library.md';
-    await cp(note, join(cwd, note));
-    execFileSync(resolve('node_modules/.bin/changeset'), ['version'], {cwd, stdio:'inherit'});
-    assert.equal((await manifest()).version, [major,minor+1,0].join('.'));
-    const changelog = await readFile(join(cwd,'packages/ui/CHANGELOG.md'),'utf8');
-    assert.ok(changelog.includes('opt-in Folio styles'));
-    assert.ok(changelog.includes(message));
-    console.log('Rehearsed the pending Folio minor update while retaining the previous changelog.');
+  /** Make one release in the copy, and compare it with the version that the archives promise. */
+  async function release(changes) {
+    const peers = (...args) => run(process.execPath, [resolve('scripts/release-peers.mjs'), ...args], { cwd });
+    const { version } = await json(join(cwd, packages[first].directory, 'package.json'));
+    const expected = nextVersion(version, changes);
+    await peers('--open');
+    await run(resolve('node_modules/.bin/changeset'), ['version'], { cwd });
+    await peers();
+    for (const [name, { directory }] of Object.entries(packages)) {
+      const manifest = await json(join(cwd, directory, 'package.json'));
+      // All public packages have one version number, and none of them reaches 1.0 by accident.
+      assert.equal(manifest.version, expected, `${name}: Changesets gives an unexpected version.`);
+      const changelog = await readFile(join(cwd, directory, 'CHANGELOG.md'), 'utf8');
+      for (const { file, releases, line } of changes) {
+        if (releases.some(item => item.name === name)) assert.ok(changelog.includes(line), `${name}: the changelog does not contain ${file}.`);
+      }
+      const peer = manifest.peerDependencies?.['@signal/ui'];
+      if (peer) assert.equal(peer, `workspace:${peerRange(expected)}`, `${name}: the peer range does not follow @signal/ui.`);
+    }
+    assert.deepEqual((await readdir(join(cwd, '.changeset'))).filter(file => file.endsWith('.md') && file !== 'README.md'), []);
+    console.log(`All public packages ${version} → ${expected}`);
   }
+
+  // Without a pending change, the exercise starts from the state directly after a release.
+  if (nextVersion(packages[first].version, changes)) await release(changes);
+  // The next releases start from the ranges and versions of the one before.
+  await release(await add('minor', 'Rehearsal of an addition.'));
+  await release(await add('patch', 'Rehearsal of a correction.'));
+  assert.equal(await state(), before, 'The rehearsal changed the checkout.');
+  console.log(`Rehearsed ${notes.length} pending changesets and two later releases in a copy. The checkout did not change.`);
 } finally {
-  await rm(cwd, { recursive:true, force:true });
+  await rm(cwd, { recursive: true, force: true });
 }

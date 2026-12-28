@@ -1,50 +1,292 @@
 {
-  "entries": [
-    ".",
-    "./trend",
-    "./folio.css",
-    "./colors.json",
-    "./styles.css",
-    "./custom-elements.json",
-    "./catalogue.json"
-  ],
-  "types": [
-    "export type Sample = Readonly<{",
-    "    atMs: number;",
-    "    value: number | null;",
-    "}>;",
-    "export type TrendModel = Readonly<{",
-    "    /** Sorted, unique observations. Include null for each missing period. */",
-    "    samples: readonly Sample[];",
-    "    threshold: number;",
-    "    unit: string;",
-    "    label: string;",
-    "    locale?: string;",
-    "    timeZone?: string;",
-    "    interval?: Readonly<{",
-    "        startMs: number;",
-    "        endMs: number;",
-    "    }>;",
-    "}>;",
-    "export type SortDirection = 'ascending' | 'descending';",
-    "/** Sort unformatted values of one kind. Missing values stay last in either direction. */",
-    "export declare function sortRows<T>(rows: readonly T[], get: (row: T) => string | number | null, direction: SortDirection): T[];",
-    "export declare function formatValue(value: number | null, locale?: string): string;",
-    "/** Give the title tabindex=\"-1\" for long content. Supply a stable fallback when filtering. */",
-    "export declare function openDialog(dialog: HTMLDialogElement, opener: HTMLElement, fallback?: HTMLElement): void;",
-    "/**",
-    " * Enhance a horizontal tablist with automatic activation. Give each tab a",
-    " * unique aria-controls target inside root. Dispose before replacing its markup.",
-    " */",
-    "export declare function bindTabs(root: HTMLElement): () => void;",
-    "/**",
-    " * Enhance an existing, adjacent role=tooltip description. Keep interactive",
-    " * content in a popover. The returned function disconnects all listeners.",
-    " */",
-    "export declare function bindTooltip(trigger: HTMLElement): () => void;",
-    "/** Copy only the supplied text. Keep the source selectable if clipboard access is denied. */",
-    "export declare function copyText(source: HTMLElement): Promise<'copied' | 'selected' | 'unavailable'>;"
-  ],
+  "packages": {
+    "@signal/react": {
+      "entries": [
+        ".",
+        "./trend",
+        "./topology",
+        "./jsx"
+      ],
+      "peers": {
+        "@signal/ui": "workspace:~0.1.0",
+        "@types/react": "^19.0.0",
+        "react": "^19.0.0"
+      },
+      "types": {
+        ".": {
+          "Badge": "export declare function Badge({ value, locale, missing, className, ...rest }: BadgeProps): import(\"react\").JSX.Element;",
+          "BadgeProps": "export type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & MeasuredProps & { value: number | null; };",
+          "Breadcrumbs": "export declare function Breadcrumbs({ label, items, current, className, ...rest }: BreadcrumbsProps): import(\"react\").JSX.Element;",
+          "BreadcrumbsProps": "export type BreadcrumbsProps = Omit<ComponentProps<'nav'>, 'aria-label' | 'children'> & { label?: string; items: readonly Destination[]; current: ReactNode; };",
+          "Button": "export declare function Button({ variant, size, busy, type, className, onClick, ...rest }: ButtonProps): import(\"react\").JSX.Element;",
+          "ButtonGroup": "export declare function ButtonGroup({ label, layout, className, ...rest }: ButtonGroupProps): import(\"react\").JSX.Element;",
+          "ButtonGroupProps": "export type ButtonGroupProps = Omit<ComponentProps<'div'>, 'aria-label'> & { label: string; layout?: 'segmented'; };",
+          "ButtonProps": "export type ButtonProps = ComponentProps<'button'> & Look & { busy?: boolean; type?: 'button' | 'submit' | 'reset'; };",
+          "ButtonVariant": "export type ButtonVariant = 'primary' | 'quiet' | 'danger';",
+          "Card": "export declare function Card({ inset, ...props }: CardProps): import(\"react\").JSX.Element;",
+          "CardProps": "export type CardProps = (ComponentProps<'div'> & Inset & { href?: never; }) | (ComponentProps<'a'> & Inset & { href: string; });",
+          "Checkbox": "export declare function Checkbox({ indeterminate, ref, ...rest }: CheckboxProps): import(\"react\").JSX.Element;",
+          "CheckboxProps": "export type CheckboxProps = ChoiceProps & { indeterminate?: boolean; };",
+          "CodeBlock": "export declare function CodeBlock({ code, messages, className, ...rest }: CodeBlockProps): import(\"react\").JSX.Element;",
+          "CodeBlockMessages": "export type CodeBlockMessages = Readonly<{ copy: string; copied: string; selected: string; unavailable: string; }>;",
+          "CodeBlockProps": "export type CodeBlockProps = Omit<ComponentProps<'div'>, 'children'> & { code: string; messages?: Partial<CodeBlockMessages>; };",
+          "Combobox": "export declare function Combobox(props: ComboboxProps): import(\"react\").JSX.Element;",
+          "ComboboxProps": "export type ComboboxProps = Omit<ComponentProps<'input'>, 'children' | 'defaultValue' | 'list' | 'role' | 'size' | 'type' | 'value'> & Omit<FieldText, 'label'> & { label: string; options: readonly ComboboxOption[]; value?: string | null; defaultValue?: string | null; onValueChange?: (option: ComboboxOption | null) => void; onQuery?: (query: string, signal: AbortSignal) => void; status?: ComboboxStatus; locale?: string; messages?: Partial<ComboboxMessages>; };",
+          "ControlSize": "export type ControlSize = 'small';",
+          "Destination": "export type Destination = Omit<ComponentProps<'a'>, 'aria-current' | 'children' | 'href'> & { label: ReactNode; href: string; };",
+          "Dialog": "export declare function Dialog({ className, ...rest }: DialogProps): import(\"react\").JSX.Element;",
+          "DialogProps": "export type DialogProps = Omit<ComponentProps<'dialog'>, 'open' | 'title' | 'onClose'> & { title: ReactNode; open: boolean; onClose: () => void; opener: RefObject<HTMLElement | null>; fallback?: RefObject<HTMLElement | null>; actions?: ReactNode; closeLabel?: string; };",
+          "Disclosure": "export declare function Disclosure({ label, className, children, ...rest }: DisclosureProps): import(\"react\").JSX.Element;",
+          "DisclosureProps": "export type DisclosureProps = ComponentProps<'details'> & { label: ReactNode; };",
+          "Drawer": "export declare function Drawer({ className, ...rest }: DrawerProps): import(\"react\").JSX.Element;",
+          "DrawerProps": "export type DrawerProps = DialogProps;",
+          "EmptyState": "export declare function EmptyState({ title, children, action, className, ...rest }: EmptyStateProps): import(\"react\").JSX.Element;",
+          "EmptyStateProps": "export type EmptyStateProps = Omit<ComponentProps<'div'>, 'title'> & { title: ReactNode; children: ReactNode; action?: ReactNode; };",
+          "EventLog": "export declare function EventLog(props: EventLogProps): import(\"react\").JSX.Element;",
+          "EventLogProps": "export type EventLogProps = Omit<ComponentProps<'div'>, 'aria-label' | 'children'> & EventLogSettings & { label: string; entries: readonly LogEntry[]; };",
+          "Field": "export declare function Field({ label, hideLabel, help, error, controlId, className, children, ...rest }: FieldProps): import(\"react\").JSX.Element;",
+          "FieldControl": "export type FieldControl = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: true; };",
+          "FieldProps": "export type FieldProps = Omit<ComponentProps<'div'>, 'children'> & FieldText & { controlId?: string; children: (control: FieldControl) => ReactNode; };",
+          "IconButton": "export declare function IconButton({ label, className, ...rest }: IconButtonProps): import(\"react\").JSX.Element;",
+          "IconButtonProps": "export type IconButtonProps = Omit<ButtonProps, 'children' | 'aria-label'> & { label: string; children: ReactNode; };",
+          "LinkButton": "export declare function LinkButton({ variant, size, className, ...rest }: LinkButtonProps): import(\"react\").JSX.Element;",
+          "LinkButtonProps": "export type LinkButtonProps = ComponentProps<'a'> & Look & { href: string; };",
+          "Menu": "export declare function Menu({ trigger, placement, className, ref, children, ...rest }: MenuProps): import(\"react\").JSX.Element;",
+          "MenuItem": "export declare function MenuItem({ variant, ...props }: MenuItemProps): import(\"react\").JSX.Element;",
+          "MenuItemProps": "export type MenuItemProps = (Omit<ComponentProps<'button'>, 'role' | 'type'> & MenuItemLook & { href?: never; }) | (Omit<ComponentProps<'a'>, 'role'> & MenuItemLook & { href: string; });",
+          "MenuProps": "export type MenuProps = Omit<ComponentProps<'div'>, 'id' | 'popover' | 'role'> & { trigger: Trigger; placement?: Placement; children: ReactNode; };",
+          "Metric": "export declare function Metric({ label, value, unit, time, state, locale, missing, className, ...rest }: MetricProps): import(\"react\").JSX.Element;",
+          "MetricProps": "export type MetricProps = Omit<ComponentProps<'dl'>, 'children'> & MeasuredProps & { label: ReactNode; value: number | null; unit?: string; time: ReactNode; state?: 'stale' | 'unknown'; };",
+          "Notice": "export declare function Notice({ state, tone, className, ...rest }: NoticeProps): import(\"react\").JSX.Element;",
+          "NoticeProps": "export type NoticeProps = ComponentProps<'div'> & StateOrTone & { children: ReactNode; };",
+          "Pagination": "export declare function Pagination({ label, page, pageCount, onPageChange, previousLabel, nextLabel, pageLabel, className, ref, ...rest }: PaginationProps): import(\"react\").JSX.Element;",
+          "PaginationProps": "export type PaginationProps = Omit<ComponentProps<'nav'>, 'aria-label' | 'children'> & { label: string; page: number; pageCount: number; onPageChange: (page: number) => void; previousLabel?: string; nextLabel?: string; pageLabel?: (page: number) => string; };",
+          "Popover": "export declare function Popover({ trigger, placement, closeLabel, className, ref, children, ...rest }: PopoverProps): import(\"react\").JSX.Element;",
+          "PopoverProps": "export type PopoverProps = Omit<ComponentProps<'div'>, 'id' | 'popover'> & { trigger: Trigger; placement?: Placement; closeLabel?: string; };",
+          "Progress": "export declare function Progress({ label, value, max, locale, missing, className, ...rest }: ProgressProps): import(\"react\").JSX.Element;",
+          "ProgressProps": "export type ProgressProps = Omit<ComponentProps<'progress'>, 'children' | 'value' | 'max'> & MeasuredProps & { label: ReactNode; value: number | null; max?: number; };",
+          "RadioGroup": "export declare function RadioGroup<const Value extends string>({ label, help, error, options, name, required, value, defaultValue, onValueChange, className, ...rest }: RadioGroupProps<Value>): import(\"react\").JSX.Element;",
+          "RadioGroupProps": "export type RadioGroupProps<Value extends string = string> = Omit<ComponentProps<'fieldset'>, 'children' | 'defaultValue' | 'role'> & Pick<FieldText, 'help' | 'error'> & { label: ReactNode; options: readonly RadioOption<Value>[]; name?: string; required?: boolean; value?: NoInfer<Value> | null; defaultValue?: NoInfer<Value>; onValueChange?: (value: Value) => void; };",
+          "RadioOption": "export type RadioOption<Value extends string = string> = Readonly<{ value: Value; label: ReactNode; disabled?: boolean; }>;",
+          "ReactRowWindow": "export type ReactRowWindow = RowWindow & Readonly<{ ref: RefCallback<HTMLElement>; }>;",
+          "ReactTableSelection": "export type ReactTableSelection = Readonly<{ selected: readonly string[]; all: SelectionCheckbox; row(id: string): SelectionCheckbox; select(ids: Iterable<string>): void; }>;",
+          "RowWindowSettings": "export type RowWindowSettings = Readonly<{ count: number; rowHeight: number; overscan?: number; initialHeight?: number; }>;",
+          "SearchField": "export declare function SearchField({ label, hideLabel, help, error, landmark, onSearch, searchLabel, clearLabel, className, ref, ...rest }: SearchFieldProps): import(\"react\").JSX.Element;",
+          "SearchFieldProps": "export type SearchFieldProps = Omit<ComponentProps<'input'>, 'children' | 'size' | 'type'> & FieldText & { landmark: string; onSearch: (query: string) => void; searchLabel?: string; clearLabel?: string; };",
+          "SelectField": "export declare function SelectField({ label, hideLabel, help, error, className, ...rest }: SelectFieldProps): import(\"react\").JSX.Element;",
+          "SelectFieldProps": "export type SelectFieldProps = Omit<ComponentProps<'select'>, 'multiple' | 'size'> & FieldText & { children: ReactNode; };",
+          "SelectionCheckbox": "export type SelectionCheckbox = Readonly<{ type: 'checkbox'; checked: boolean; ref: RefCallback<HTMLInputElement>; onChange: (event: ChangeEvent<HTMLInputElement>) => void; onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void; onMouseDown?: (event: MouseEvent<HTMLInputElement>) => void; }>;",
+          "Severity": "export declare function Severity({ severity, className, children, ...rest }: SeverityProps): import(\"react\").JSX.Element;",
+          "SeverityProps": "export type SeverityProps = ComponentProps<'span'> & { severity: AlarmSeverity; children?: ReactNode; };",
+          "SideNavigation": "export declare function SideNavigation({ label, items, current, density, className, ...rest }: SideNavigationProps): import(\"react\").JSX.Element;",
+          "SideNavigationProps": "export type SideNavigationProps = Omit<ComponentProps<'nav'>, 'aria-label' | 'children'> & { label: string; items: readonly Destination[]; current?: string; density?: 'compact'; };",
+          "Skeleton": "export declare function Skeleton({ label, lines, ...rest }: SkeletonProps): import(\"react\").JSX.Element;",
+          "SkeletonProps": "export type SkeletonProps = Omit<ComponentProps<'div'>, 'children'> & { label: ReactNode; lines?: number; };",
+          "SortHeader": "export declare function SortHeader({ direction, onSort, children, ...rest }: SortHeaderProps): import(\"react\").JSX.Element;",
+          "SortHeaderProps": "export type SortHeaderProps = Omit<ComponentProps<'th'>, 'aria-sort' | 'children'> & { direction?: SortDirection | null; onSort: (direction: SortDirection) => void; children: ReactNode; };",
+          "Spinner": "export declare function Spinner({ label, className, ...rest }: SpinnerProps): import(\"react\").JSX.Element;",
+          "SpinnerProps": "export type SpinnerProps = Omit<ComponentProps<'span'>, 'children'> & { label: ReactNode; };",
+          "StateOrTone": "export type StateOrTone = { state: NetworkState; tone?: never; } | { state?: never; tone?: Tone; };",
+          "Status": "export declare function Status({ state, tone, className, ...rest }: StatusProps): import(\"react\").JSX.Element;",
+          "StatusProps": "export type StatusProps = ComponentProps<'span'> & StateOrTone & { children: ReactNode; };",
+          "Switch": "export declare function Switch(props: SwitchProps): import(\"react\").JSX.Element;",
+          "SwitchProps": "export type SwitchProps = Omit<ChoiceProps, 'role'>;",
+          "TabItem": "export type TabItem<Value extends string = string> = Readonly<{ value: Value; label: ReactNode; content: ReactNode; disabled?: boolean; }>;",
+          "Table": "export declare function Table({ caption, hideCaption, className, children, ...rest }: TableProps): import(\"react\").JSX.Element;",
+          "TableProps": "export type TableProps = ComponentProps<'table'> & { caption: ReactNode; hideCaption?: boolean; children: ReactNode; };",
+          "TableScroll": "export declare function TableScroll({ label, className, ...rest }: TableScrollProps): import(\"react\").JSX.Element;",
+          "TableScrollProps": "export type TableScrollProps = Omit<ComponentProps<'div'>, 'aria-label'> & { label: string; };",
+          "TableSelectionSettings": "export type TableSelectionSettings = Readonly<{ selected?: readonly string[]; defaultSelected?: readonly string[]; onSelectedChange?: (ids: readonly string[]) => void; }>;",
+          "Tabs": "export declare function Tabs<const Value extends string>({ label, items, value, defaultValue, onValueChange, className, ...rest }: TabsProps<Value>): import(\"react\").JSX.Element;",
+          "TabsProps": "export type TabsProps<Value extends string = string> = Omit<ComponentProps<'div'>, 'children' | 'defaultValue'> & { label: string; items: readonly TabItem<Value>[]; value?: NoInfer<Value>; defaultValue?: NoInfer<Value>; onValueChange?: (value: Value) => void; };",
+          "TextArea": "export declare function TextArea({ label, hideLabel, help, error, className, ...rest }: TextAreaProps): import(\"react\").JSX.Element;",
+          "TextAreaProps": "export type TextAreaProps = Omit<ComponentProps<'textarea'>, 'children'> & FieldText;",
+          "TextField": "export declare function TextField({ label, hideLabel, help, error, type, className, ...rest }: TextFieldProps): import(\"react\").JSX.Element;",
+          "TextFieldProps": "export type TextFieldProps = Omit<ComponentProps<'input'>, 'children' | 'size' | 'type'> & FieldText & { type?: 'text' | 'email' | 'number' | 'password' | 'tel' | 'url' | 'date' | 'time' | 'datetime-local'; };",
+          "TimeRangeField": "export declare function TimeRangeField(props: TimeRangeFieldProps): import(\"react\").JSX.Element;",
+          "TimeRangeFieldMessages": "export type TimeRangeFieldMessages = Readonly<Record<TimeRangeProblem, string> & { presets: string; start: string; end: string; apply: string; }>;",
+          "TimeRangeFieldProps": "export type TimeRangeFieldProps = Omit<ComponentProps<'fieldset'>, 'children' | 'defaultValue'> & Pick<FieldText, 'help' | 'error'> & { label: ReactNode; startName?: string; endName?: string; required?: boolean; nowMs: number; maxMs?: number; value?: TimeRange | null; defaultValue?: TimeRange | null; onValueChange?: (range: TimeRange | null) => void; presets?: readonly TimeRangePreset[]; messages?: Partial<TimeRangeFieldMessages>; };",
+          "TimeRangePreset": "export type TimeRangePreset = Readonly<{ minutes: number; label: string; }>;",
+          "Toast": "export declare function Toast({ message, onDismiss, dismissLabel, className, ...rest }: ToastProps): import(\"react\").JSX.Element;",
+          "ToastProps": "export type ToastProps = Omit<ComponentProps<'div'>, 'children' | 'hidden'> & { message: ReactNode; onDismiss: () => void; dismissLabel?: string; };",
+          "Tooltip": "export declare function Tooltip({ text, children, className, ...props }: TooltipProps): import(\"react\").JSX.Element;",
+          "TooltipProps": "export type TooltipProps = Omit<ComponentProps<'span'>, 'children' | 'hidden' | 'role' | keyof TriggerProps> & { text: string; children: ReactElement<TriggerProps & { 'aria-describedby'?: string; }>; };",
+          "VisuallyHidden": "export declare function VisuallyHidden({ className, ...rest }: VisuallyHiddenProps): import(\"react\").JSX.Element;",
+          "VisuallyHiddenProps": "export type VisuallyHiddenProps = ComponentProps<'span'>;",
+          "useRowWindow": "export declare function useRowWindow({ count, rowHeight, overscan, initialHeight }: RowWindowSettings): ReactRowWindow;",
+          "useTableSelection": "export declare function useTableSelection(ids: readonly string[], settings?: TableSelectionSettings): ReactTableSelection;"
+        },
+        "./trend": {
+          "TopologyElementProps": "export type TopologyElementProps = DetailedHTMLProps<HTMLAttributes<SignalTopology>, SignalTopology> & { model?: TopologyModel; selected?: string | null; 'onsg-topology-select'?: (event: CustomEvent<TopologySelection>) => void; 'onsg-topology-error'?: (event: CustomEvent<Error>) => void; };",
+          "Trend": "export declare function Trend({ model, selectedAt, onSelect, onError, ref, ...rest }: TrendProps): import(\"react\").JSX.Element;",
+          "TrendElementProps": "export type TrendElementProps = DetailedHTMLProps<HTMLAttributes<SignalTrend>, SignalTrend> & { model?: TrendModel; selectedAt?: number | null; 'onsg-trend-select'?: (event: CustomEvent<TrendSelection>) => void; 'onsg-trend-error'?: (event: CustomEvent<Error>) => void; };",
+          "TrendProps": "export type TrendProps = Omit<TrendElementProps, 'children' | 'onError' | 'onSelect' | `onsg-${string}` | 'model' | 'selectedAt'> & { model: TrendModel; selectedAt?: number | null; onSelect?: (selection: TrendSelection) => void; onError?: (error: Error) => void; };"
+        },
+        "./topology": {
+          "Topology": "export declare function Topology({ model, selected, onSelect, onError, ref, ...rest }: TopologyProps): import(\"react\").JSX.Element;",
+          "TopologyElementProps": "export type TopologyElementProps = DetailedHTMLProps<HTMLAttributes<SignalTopology>, SignalTopology> & { model?: TopologyModel; selected?: string | null; 'onsg-topology-select'?: (event: CustomEvent<TopologySelection>) => void; 'onsg-topology-error'?: (event: CustomEvent<Error>) => void; };",
+          "TopologyProps": "export type TopologyProps = Omit<TopologyElementProps, 'children' | 'onError' | 'onSelect' | `onsg-${string}` | 'model' | 'selected'> & { model: TopologyModel; selected?: string | null; onSelect?: (selection: TopologySelection) => void; onError?: (error: Error) => void; };",
+          "TrendElementProps": "export type TrendElementProps = DetailedHTMLProps<HTMLAttributes<SignalTrend>, SignalTrend> & { model?: TrendModel; selectedAt?: number | null; 'onsg-trend-select'?: (event: CustomEvent<TrendSelection>) => void; 'onsg-trend-error'?: (event: CustomEvent<Error>) => void; };"
+        },
+        "./jsx": {
+          "TopologyElementProps": "export type TopologyElementProps = DetailedHTMLProps<HTMLAttributes<SignalTopology>, SignalTopology> & { model?: TopologyModel; selected?: string | null; 'onsg-topology-select'?: (event: CustomEvent<TopologySelection>) => void; 'onsg-topology-error'?: (event: CustomEvent<Error>) => void; };",
+          "TrendElementProps": "export type TrendElementProps = DetailedHTMLProps<HTMLAttributes<SignalTrend>, SignalTrend> & { model?: TrendModel; selectedAt?: number | null; 'onsg-trend-select'?: (event: CustomEvent<TrendSelection>) => void; 'onsg-trend-error'?: (event: CustomEvent<Error>) => void; };"
+        }
+      },
+      "internal": {
+        "button.d.ts Look": "type Look = { variant?: ButtonVariant; size?: ControlSize; };",
+        "choice.d.ts ChoiceProps": "type ChoiceProps = Omit<ComponentProps<'input'>, 'children' | 'size' | 'type'> & Pick<FieldText, 'help' | 'error'> & { label: ReactNode; };",
+        "content.d.ts Inset": "type Inset = { inset?: 'none'; };",
+        "feedback.d.ts MeasuredProps": "export type MeasuredProps = { locale?: string; missing?: string; };",
+        "field.d.ts FieldText": "export type FieldText = { label: ReactNode; hideLabel?: boolean; help?: ReactNode; error?: ReactNode; };",
+        "overlay.d.ts MenuItemLook": "type MenuItemLook = { variant?: 'danger'; };",
+        "overlay.d.ts Trigger": "type Trigger = ReactElement<TriggerProps>;",
+        "overlay.d.ts TriggerProps": "type TriggerProps = { id?: string; popoverTarget?: string; 'aria-haspopup'?: 'menu'; };"
+      },
+      "augmentations": {
+        "jsx.d.ts react": "declare module 'react' { namespace JSX { interface IntrinsicElements { 'sg-trend': TrendElementProps; 'sg-topology': TopologyElementProps; } } }"
+      }
+    },
+    "@signal/tools": {
+      "entries": [
+        "./eslint"
+      ],
+      "peers": {
+        "@signal/ui": "workspace:~0.1.0",
+        "eslint": ">=9"
+      },
+      "commands": [
+        "signal"
+      ],
+      "types": {
+        "./eslint": {
+          "default": "declare const plugin: { meta: { name: string }; rules: Record<'known-class' | 'known-value' | 'known-token' | 'no-deprecated' | 'icon-button-name', Rule.RuleModule>; configs: { recommended: Linter.Config }; };"
+        }
+      },
+      "internal": {},
+      "augmentations": {}
+    },
+    "@signal/ui": {
+      "entries": [
+        ".",
+        "./trend",
+        "./topology",
+        "./theme",
+        "./tokens",
+        "./styles.css",
+        "./tokens.css",
+        "./css/*.css",
+        "./folio.css",
+        "./colors.json",
+        "./tokens.json",
+        "./custom-elements.json",
+        "./vscode.html-custom-data.json",
+        "./vscode.css-custom-data.json",
+        "./catalogue.json",
+        "./catalogue.schema.json",
+        "./deprecations.json"
+      ],
+      "types": {
+        ".": {
+          "AlarmSeverity": "export type AlarmSeverity = (typeof severities)[number];",
+          "ComboboxControl": "export type ComboboxControl = Readonly<{ value(): string | null; update(change: Partial<ComboboxSettings>): void; dispose(): void; }>;",
+          "ComboboxMessages": "export type ComboboxMessages = Readonly<{ empty: string; loading: string; error: string; results(count: number): string; limited(shown: number, total: number): string; unmatched(text: string): string; }>;",
+          "ComboboxOption": "export type ComboboxOption = Readonly<{ value: string; label: string; detail?: string; disabled?: boolean; }>;",
+          "ComboboxSettings": "export type ComboboxSettings = Readonly<{ options: readonly ComboboxOption[]; value?: string | null; keepOnReset?: boolean; status?: ComboboxStatus; locale?: string; messages?: Partial<ComboboxMessages>; onChange?: (option: ComboboxOption | null) => void; onQuery?: (query: string, signal: AbortSignal) => void; }>;",
+          "ComboboxStatus": "export type ComboboxStatus = 'ready' | 'loading' | 'error';",
+          "EventLogControl": "export type EventLogControl = Readonly<{ append(entries: readonly LogEntry[]): void; follow(): void; clear(): void; dispose(): void; }>;",
+          "EventLogMessages": "export type EventLogMessages = Readonly<{ unread(count: number): string; severity(severity: AlarmSeverity): string; }>;",
+          "EventLogSettings": "export type EventLogSettings = Readonly<{ limit?: number; locale?: string; timeZone?: string; messages?: Partial<EventLogMessages>; }>;",
+          "LogEntry": "export type LogEntry = Readonly<{ id: string; atMs: number; message: string; source?: string; severity?: AlarmSeverity; }>;",
+          "NetworkState": "export type NetworkState = keyof typeof networkStates;",
+          "OverlayControl": "export type OverlayControl = Readonly<{ dispose(): void; }>;",
+          "Placement": "export type Placement = Readonly<{ side?: 'block-end' | 'block-start' | 'inline-end' | 'inline-start'; align?: 'start' | 'center' | 'end'; matchWidth?: boolean; }>;",
+          "RowWindow": "export type RowWindow = Readonly<{ start: number; end: number; before: number; after: number; }>;",
+          "Sample": "export type Sample = Readonly<{ atMs: number; value: number | null; }>;",
+          "SortDirection": "export type SortDirection = 'ascending' | 'descending';",
+          "TableSelection": "export type TableSelection = Readonly<{ selected(): readonly string[]; select(ids: Iterable<string>): void; refresh(ids?: Iterable<string>): void; dispose(): void; }>;",
+          "TableSelectionSettings": "export type TableSelectionSettings = Readonly<{ onChange?: (ids: readonly string[]) => void; keepOnReset?: boolean; }>;",
+          "TabsControl": "export type TabsControl = Readonly<{ selected(): string; select(panelId: string): void; dispose(): void; }>;",
+          "TabsSettings": "export type TabsSettings = Readonly<{ onChange?: (panelId: string) => void; }>;",
+          "TimeRange": "export type TimeRange = Readonly<{ startMs: number; endMs: number; }>;",
+          "TimeRangeControl": "export type TimeRangeControl = Readonly<{ value(): TimeRange | null; update(change: Partial<TimeRangeSettings>): void; dispose(): void; }>;",
+          "TimeRangeProblem": "export type TimeRangeProblem = 'incomplete' | 'reversed' | 'future' | 'too-long';",
+          "TimeRangeSettings": "export type TimeRangeSettings = Readonly<{ nowMs: number; maxMs?: number; value?: TimeRange | null; keepOnReset?: boolean; messages?: Partial<Record<TimeRangeProblem, string>>; onChange?: (range: TimeRange | null) => void; }>;",
+          "Tone": "export type Tone = 'neutral' | 'warning' | 'success' | 'info' | 'danger';",
+          "TopologyLink": "export type TopologyLink = Readonly<{ source: string; target: string; state: NetworkState; label?: string; }>;",
+          "TopologyMessages": "export type TopologyMessages = Readonly<{ state(state: NetworkState): string; node(node: TopologyNode, links: number): string; selection(node: TopologyNode, links: readonly TopologyNeighbor[]): string; hint: string; empty: string; invalid: string; }>;",
+          "TopologyModel": "export type TopologyModel = Readonly<{ label: string; nodes: readonly TopologyNode[]; links: readonly TopologyLink[]; messages?: Partial<TopologyMessages>; }>;",
+          "TopologyNeighbor": "export type TopologyNeighbor = Readonly<{ node: string; state: NetworkState; label?: string; }>;",
+          "TopologyNode": "export type TopologyNode = Readonly<{ id: string; label: string; state: NetworkState; detail?: string; tier?: number; position?: Readonly<{ x: number; y: number; }>; }>;",
+          "TopologySelection": "export type TopologySelection = Readonly<{ id: string; }>;",
+          "TrendMessages": "export type TrendMessages = Readonly<{ missing: string; threshold: string; previous: string; next: string; inspect(label: string): string; empty(period: string): string; invalid: string; }>;",
+          "TrendModel": "export type TrendModel = TrendBase & (Readonly<{ samples: readonly Sample[]; series?: never; }> | Readonly<{ series: readonly TrendSeries[]; samples?: never; }>);",
+          "TrendSelection": "export type TrendSelection = Readonly<{ atMs: number; values: readonly (number | null)[]; }>;",
+          "TrendSeries": "export type TrendSeries = Readonly<{ label: string; samples: readonly Sample[]; }>;",
+          "VirtualRows": "export type VirtualRows<T> = Readonly<{ update(rows: readonly T[]): void; scrollTo(index: number): void; dispose(): void; }>;",
+          "bindCombobox": "export declare function bindCombobox(root: HTMLElement, settings: ComboboxSettings): ComboboxControl;",
+          "bindEventLog": "export declare function bindEventLog(root: HTMLElement, settings?: EventLogSettings): EventLogControl;",
+          "bindMenu": "export declare function bindMenu(trigger: HTMLElement, placement?: Placement): OverlayControl;",
+          "bindPopover": "export declare function bindPopover(trigger: HTMLElement, placement?: Placement): OverlayControl;",
+          "bindTableSelection": "export declare function bindTableSelection(table: HTMLTableElement, { onChange, keepOnReset }?: TableSelectionSettings): TableSelection;",
+          "bindTabs": "export declare function bindTabs(root: HTMLElement, { onChange }?: TabsSettings): TabsControl;",
+          "bindTimeRange": "export declare function bindTimeRange(root: HTMLElement, settings: TimeRangeSettings): TimeRangeControl;",
+          "bindTooltip": "export declare function bindTooltip(trigger: HTMLElement): OverlayControl;",
+          "bindVirtualRows": "export declare function bindVirtualRows<T>(table: HTMLTableElement, settings: Readonly<{ rows: readonly T[]; render: (row: T, index: number, current?: HTMLTableRowElement) => HTMLTableRowElement; overscan?: number; key?: (row: T) => unknown; }>): VirtualRows<T>;",
+          "checkTimeRange": "export declare function checkTimeRange(startMs: number | null, endMs: number | null, { nowMs, maxMs }: Readonly<{ nowMs: number; maxMs?: number; }>): TimeRangeProblem | null;",
+          "compareSeverity": "export declare function compareSeverity(a: AlarmSeverity, b: AlarmSeverity): number;",
+          "copyText": "export declare function copyText(source: HTMLElement): Promise<'copied' | 'selected' | 'unavailable'>;",
+          "formatValue": "export declare function formatValue(value: number | null, locale?: string, missing?: string): string;",
+          "fromUtcInput": "export declare function fromUtcInput(value: string): number | null;",
+          "networkStates": "export declare const networkStates: { readonly normal: \"success\"; readonly warning: \"warning\"; readonly critical: \"danger\"; readonly stale: \"neutral\"; readonly unknown: \"neutral\"; readonly maintenance: \"info\"; readonly acknowledged: \"info\"; readonly suppressed: \"neutral\"; readonly cleared: \"success\"; };",
+          "openDialog": "export declare function openDialog(dialog: HTMLDialogElement, opener: HTMLElement, fallback?: HTMLElement): void;",
+          "placeOverlay": "export declare function placeOverlay(overlay: HTMLElement, anchor: Element, placement?: Placement, onLost?: () => void): () => void;",
+          "rowWindow": "export declare function rowWindow({ scrollTop, height, rowHeight, count, overscan }: Readonly<{ scrollTop: number; height: number; rowHeight: number; count: number; overscan?: number; }>): RowWindow;",
+          "severities": "export declare const severities: readonly [\"critical\", \"major\", \"minor\", \"warning\", \"indeterminate\", \"cleared\"];",
+          "sortRows": "export declare function sortRows<T>(rows: readonly T[], get: (row: T) => string | number | null | undefined, direction: SortDirection, locale?: string): T[];",
+          "stateTone": "export declare function stateTone(state: string): Tone;",
+          "toUtcInput": "export declare function toUtcInput(atMs: number): string;"
+        },
+        "./trend": {
+          "SignalTrend": "export declare class SignalTrend extends ElementBase { #private; constructor(); set model(value: TrendModel | undefined); get model(): TrendModel | undefined; set selectedAt(value: number | null); get selectedAt(): number | null; connectedCallback(): void; disconnectedCallback(): void; }",
+          "TrendMessages": "export type TrendMessages = Readonly<{ missing: string; threshold: string; previous: string; next: string; inspect(label: string): string; empty(period: string): string; invalid: string; }>;",
+          "TrendModel": "export type TrendModel = TrendBase & (Readonly<{ samples: readonly Sample[]; series?: never; }> | Readonly<{ series: readonly TrendSeries[]; samples?: never; }>);",
+          "TrendSelection": "export type TrendSelection = Readonly<{ atMs: number; values: readonly (number | null)[]; }>;",
+          "TrendSeries": "export type TrendSeries = Readonly<{ label: string; samples: readonly Sample[]; }>;"
+        },
+        "./topology": {
+          "SignalTopology": "export declare class SignalTopology extends ElementBase { #private; constructor(); set model(value: TopologyModel | undefined); get model(): TopologyModel | undefined; set selected(value: string | null); get selected(): string | null; connectedCallback(): void; disconnectedCallback(): void; }",
+          "TopologyLink": "export type TopologyLink = Readonly<{ source: string; target: string; state: NetworkState; label?: string; }>;",
+          "TopologyMessages": "export type TopologyMessages = Readonly<{ state(state: NetworkState): string; node(node: TopologyNode, links: number): string; selection(node: TopologyNode, links: readonly TopologyNeighbor[]): string; hint: string; empty: string; invalid: string; }>;",
+          "TopologyModel": "export type TopologyModel = Readonly<{ label: string; nodes: readonly TopologyNode[]; links: readonly TopologyLink[]; messages?: Partial<TopologyMessages>; }>;",
+          "TopologyNeighbor": "export type TopologyNeighbor = Readonly<{ node: string; state: NetworkState; label?: string; }>;",
+          "TopologyNode": "export type TopologyNode = Readonly<{ id: string; label: string; state: NetworkState; detail?: string; tier?: number; position?: Readonly<{ x: number; y: number; }>; }>;",
+          "TopologySelection": "export type TopologySelection = Readonly<{ id: string; }>;"
+        },
+        "./theme": {
+          "ColorRole": "export type ColorRole = 'bg' | 'surface' | 'subtle' | 'selected' | 'text' | 'muted' | 'border' | 'control-border' | 'accent' | 'on-accent' | 'focus' | 'brand' | 'on-brand' | 'art' | 'chart' | 'chart-2' | 'chart-3' | 'chart-4' | 'warning' | 'warning-bg' | 'success' | 'success-bg' | 'danger' | 'danger-bg' | 'on-danger' | 'info' | 'info-bg' | 'major' | 'major-bg';",
+          "ThemeColors": "export type ThemeColors = Readonly<Record<ColorRole, string>>;",
+          "Vision": "export type Vision = keyof typeof vision;",
+          "checkTheme": "export declare function checkTheme(colors: ThemeColors, contrast?: 'standard' | 'more'): string[];",
+          "colorDistance": "export declare function colorDistance(a: string, b: string, seenWith?: Vision): number;",
+          "contrastRatio": "export declare function contrastRatio(foreground: string, background: string): number;"
+        },
+        "./tokens": {
+          "TokenName": "export type TokenName = keyof typeof tokens;",
+          "tokens": "export declare const tokens: Readonly<{ 'bg': 'var(--sg-bg)'; 'surface': 'var(--sg-surface)'; 'subtle': 'var(--sg-subtle)'; 'selected': 'var(--sg-selected)'; 'text': 'var(--sg-text)'; 'muted': 'var(--sg-muted)'; 'border': 'var(--sg-border)'; 'control-border': 'var(--sg-control-border)'; 'accent': 'var(--sg-accent)'; 'on-accent': 'var(--sg-on-accent)'; 'focus': 'var(--sg-focus)'; 'brand': 'var(--sg-brand)'; 'on-brand': 'var(--sg-on-brand)'; 'art': 'var(--sg-art)'; 'chart': 'var(--sg-chart)'; 'chart-2': 'var(--sg-chart-2)'; 'chart-3': 'var(--sg-chart-3)'; 'chart-4': 'var(--sg-chart-4)'; 'warning': 'var(--sg-warning)'; 'warning-bg': 'var(--sg-warning-bg)'; 'success': 'var(--sg-success)'; 'success-bg': 'var(--sg-success-bg)'; 'danger': 'var(--sg-danger)'; 'danger-bg': 'var(--sg-danger-bg)'; 'on-danger': 'var(--sg-on-danger)'; 'info': 'var(--sg-info)'; 'info-bg': 'var(--sg-info-bg)'; 'major': 'var(--sg-major)'; 'major-bg': 'var(--sg-major-bg)'; 'font': 'var(--sg-font)'; 'display': 'var(--sg-display)'; 'mono': 'var(--sg-mono)'; 'type-axis': 'var(--sg-type-axis)'; 'type-caption': 'var(--sg-type-caption)'; 'type-small': 'var(--sg-type-small)'; 'type-body': 'var(--sg-type-body)'; 'type-label': 'var(--sg-type-label)'; 'type-title': 'var(--sg-type-title)'; 'type-heading': 'var(--sg-type-heading)'; 'type-metric': 'var(--sg-type-metric)'; 'type-code': 'var(--sg-type-code)'; 'space-1': 'var(--sg-space-1)'; 'space-2': 'var(--sg-space-2)'; 'space-3': 'var(--sg-space-3)'; 'space-4': 'var(--sg-space-4)'; 'space-5': 'var(--sg-space-5)'; 'space-6': 'var(--sg-space-6)'; 'space-7': 'var(--sg-space-7)'; 'space-8': 'var(--sg-space-8)'; 'radius': 'var(--sg-radius)'; 'control-height': 'var(--sg-control-height)'; 'control-height-small': 'var(--sg-control-height-small)'; 'cell-padding': 'var(--sg-cell-padding)'; 'focus-ring': 'var(--sg-focus-ring)'; 'focus-offset': 'var(--sg-focus-offset)'; 'motion-fast': 'var(--sg-motion-fast)'; 'elevation': 'var(--sg-elevation)'; 'overlay': 'var(--sg-overlay)'; 'layer-sticky': 'var(--sg-layer-sticky)'; 'layer-overlay': 'var(--sg-layer-overlay)'; }>;"
+        }
+      },
+      "internal": {
+        "define-element.d.ts ElementBase": "export declare const ElementBase: typeof HTMLElement;",
+        "theme.d.ts vision": "declare const vision: { protanopia: [[number, number, number], [number, number, number], [number, number, number]]; deuteranopia: [[number, number, number], [number, number, number], [number, number, number]]; tritanopia: [[number, number, number], [number, number, number], [number, number, number]]; };",
+        "trend-model.d.ts TrendBase": "type TrendBase = Readonly<{ label: string; unit: string; threshold?: number; domain?: 'zero' | 'data' | readonly [low: number, high: number]; locale?: string; timeZone?: string; interval?: Readonly<{ startMs: number; endMs: number; }>; messages?: Partial<TrendMessages>; }>;"
+      },
+      "augmentations": {
+        "topology.d.ts global": "declare global { interface HTMLElementTagNameMap { 'sg-topology': SignalTopology; } interface HTMLElementEventMap { 'sg-topology-select': CustomEvent<TopologySelection>; 'sg-topology-error': CustomEvent<Error>; } }",
+        "trend.d.ts global": "declare global { interface HTMLElementTagNameMap { 'sg-trend': SignalTrend; } interface HTMLElementEventMap { 'sg-trend-select': CustomEvent<TrendSelection>; 'sg-trend-error': CustomEvent<Error>; } }"
+      }
+    }
+  },
   "elements": [
     {
       "tagName": "sg-trend",
@@ -52,36 +294,112 @@
         {
           "kind": "field",
           "name": "model",
-          "description": "Replace the model as a DOM property. Never put arrays in attributes.",
+          "description": "Replace the model as a DOM property. Never put arrays in attributes.\nThe selected time and the keyboard focus stay when a new model arrives.",
           "type": {
             "text": "TrendModel | undefined"
           }
+        },
+        {
+          "kind": "field",
+          "name": "selectedAt",
+          "description": "The selected time in epoch milliseconds, or null to follow the latest reading. The element moves a time\nwithout a sample to the nearest sample of any series. Set it to select a reading without an event.",
+          "type": {
+            "text": "number | null"
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "sg-trend-error",
+          "type": {
+            "text": "CustomEvent<Error>"
+          },
+          "description": "The model or selectedAt is not valid. The detail is the Error with the cause and the correction. The console shows it too."
+        },
+        {
+          "name": "sg-trend-select",
+          "type": {
+            "text": "CustomEvent<TrendSelection>"
+          },
+          "description": "The operator selected a reading. An update of the model or of selectedAt does not send this event."
+        }
+      ]
+    },
+    {
+      "tagName": "sg-topology",
+      "members": [
+        {
+          "kind": "field",
+          "name": "model",
+          "description": "Replace the model as a DOM property. Never put arrays in attributes.",
+          "type": {
+            "text": "TopologyModel | undefined"
+          }
+        },
+        {
+          "kind": "field",
+          "name": "selected",
+          "description": "The id of the selected node, or null. Set it to select a node without an event. The id stays\nwhen the node leaves the model, so the selection returns with the node.",
+          "type": {
+            "text": "string | null"
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "sg-topology-error",
+          "type": {
+            "text": "CustomEvent<Error>"
+          },
+          "description": "The model is not valid. The detail is the Error with the cause and the correction. The console shows it too."
+        },
+        {
+          "name": "sg-topology-select",
+          "type": {
+            "text": "CustomEvent<TopologySelection>"
+          },
+          "description": "The operator selected a node."
         }
       ]
     }
   ],
   "variables": [
+    "--sg-accent",
     "--sg-art",
     "--sg-bg",
     "--sg-border",
     "--sg-brand",
     "--sg-cell-padding",
     "--sg-chart",
+    "--sg-chart-2",
+    "--sg-chart-3",
+    "--sg-chart-4",
     "--sg-control-border",
     "--sg-control-height",
+    "--sg-control-height-small",
     "--sg-danger",
     "--sg-danger-bg",
     "--sg-display",
     "--sg-elevation",
     "--sg-focus",
+    "--sg-focus-offset",
+    "--sg-focus-ring",
     "--sg-font",
     "--sg-info",
     "--sg-info-bg",
+    "--sg-layer-overlay",
+    "--sg-layer-sticky",
+    "--sg-major",
+    "--sg-major-bg",
     "--sg-mono",
     "--sg-motion-fast",
     "--sg-muted",
+    "--sg-on-accent",
     "--sg-on-brand",
+    "--sg-on-danger",
+    "--sg-overlay",
     "--sg-radius",
+    "--sg-selected",
     "--sg-space-1",
     "--sg-space-2",
     "--sg-space-3",
@@ -95,213 +413,1222 @@
     "--sg-success-bg",
     "--sg-surface",
     "--sg-text",
+    "--sg-type-axis",
+    "--sg-type-body",
+    "--sg-type-caption",
+    "--sg-type-code",
+    "--sg-type-heading",
+    "--sg-type-label",
+    "--sg-type-metric",
+    "--sg-type-small",
+    "--sg-type-title",
     "--sg-warning",
     "--sg-warning-bg"
   ],
+  "theme": [
+    "[data-contrast=\"more\"]",
+    "[data-density=\"comfortable\"]",
+    "[data-density=\"compact\"]",
+    "[data-look=\"folio\"]",
+    "[data-theme=\"auto\"]",
+    "[data-theme=\"dark\"]",
+    "[data-theme=\"light\"]"
+  ],
+  "layers": "@layer signal.tokens, signal.themes, signal.preferences, signal.components;",
   "patterns": [
     {
       "name": "Action",
+      "status": "experimental",
       "selector": ".sg-button",
-      "variants": [
-        "primary",
-        "quiet"
+      "styles": "action",
+      "parts": [],
+      "attributes": [
+        {
+          "name": "data-variant",
+          "values": [
+            "primary",
+            "quiet",
+            "danger"
+          ]
+        },
+        {
+          "name": "data-size",
+          "values": [
+            "small"
+          ]
+        },
+        {
+          "name": "aria-busy",
+          "values": [
+            "true"
+          ]
+        },
+        {
+          "name": "aria-disabled",
+          "values": [
+            "true"
+          ]
+        },
+        {
+          "name": "disabled"
+        }
       ],
+      "react": "Button",
       "story": "components-action--overview",
       "failure": "components-action--failure"
     },
     {
-      "name": "Filter",
-      "selector": ".sg-field",
-      "story": "components-filter--overview",
-      "failure": "components-filter--failure"
-    },
-    {
-      "name": "Status",
-      "selector": ".sg-status",
-      "tones": [
-        "neutral",
-        "warning",
-        "success",
-        "info",
-        "danger"
-      ],
-      "story": "components-status--overview",
-      "failure": "components-status--failure"
-    },
-    {
-      "name": "Metric",
-      "selector": ".sg-metric",
-      "helpers": [
-        "formatValue"
-      ],
-      "story": "components-metric--overview",
-      "failure": "components-metric--failure"
-    },
-    {
-      "name": "Table",
-      "selector": ".sg-table",
-      "helpers": [
-        "sortRows"
-      ],
-      "story": "components-table--overview",
-      "failure": "components-table--failure"
-    },
-    {
-      "name": "Trend",
-      "selector": "sg-trend",
-      "story": "components-trend--overview",
-      "failure": "components-trend--failure"
-    },
-    {
-      "name": "Dialog",
-      "selector": ".sg-dialog",
-      "helpers": [
-        "openDialog"
-      ],
-      "story": "components-dialog--overview",
-      "failure": "components-dialog--failure"
-    },
-    {
-      "name": "Notice",
-      "selector": ".sg-notice",
-      "tones": [
-        "neutral",
-        "warning",
-        "success",
-        "info",
-        "danger"
-      ],
-      "story": "components-notice--overview",
-      "failure": "components-notice--failure"
-    },
-    {
       "name": "Icon Button",
+      "status": "experimental",
       "selector": ".sg-icon-button",
+      "styles": "action",
+      "parts": [],
+      "attributes": [
+        {
+          "name": "aria-label"
+        },
+        {
+          "name": "data-variant",
+          "values": [
+            "primary",
+            "quiet",
+            "danger"
+          ]
+        },
+        {
+          "name": "data-size",
+          "values": [
+            "small"
+          ]
+        },
+        {
+          "name": "aria-busy",
+          "values": [
+            "true"
+          ]
+        },
+        {
+          "name": "aria-disabled",
+          "values": [
+            "true"
+          ]
+        },
+        {
+          "name": "disabled"
+        }
+      ],
+      "react": "IconButton",
       "story": "components-icon-button--overview",
       "failure": "components-icon-button--failure"
     },
     {
       "name": "Button Group",
+      "status": "experimental",
       "selector": ".sg-button-group",
+      "styles": "action",
+      "parts": [
+        ".sg-button-group .sg-button[aria-pressed=\"true\"]"
+      ],
+      "attributes": [
+        {
+          "name": "data-layout",
+          "values": [
+            "segmented"
+          ]
+        },
+        {
+          "name": "aria-label"
+        },
+        {
+          "name": "aria-pressed",
+          "values": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "react": "ButtonGroup",
       "story": "components-button-group--overview",
       "failure": "components-button-group--failure"
     },
     {
       "name": "Text Input",
+      "status": "experimental",
       "selector": ".sg-text-input",
+      "styles": "field",
+      "parts": [
+        ".sg-input",
+        ".sg-field small"
+      ],
+      "attributes": [
+        {
+          "name": "aria-invalid",
+          "values": [
+            "true"
+          ]
+        },
+        {
+          "name": "aria-describedby"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "disabled"
+        }
+      ],
+      "react": "TextField",
       "story": "components-text-input--overview",
       "failure": "components-text-input--failure"
     },
     {
+      "name": "Text Area",
+      "status": "experimental",
+      "selector": ".sg-text-area",
+      "styles": "field",
+      "parts": [],
+      "attributes": [
+        {
+          "name": "aria-invalid",
+          "values": [
+            "true"
+          ]
+        }
+      ],
+      "react": "TextArea",
+      "story": "components-text-area--overview",
+      "failure": "components-text-area--failure"
+    },
+    {
       "name": "Select",
+      "status": "experimental",
       "selector": ".sg-select",
+      "styles": "field",
+      "parts": [
+        ".sg-field small"
+      ],
+      "attributes": [
+        {
+          "name": "aria-invalid",
+          "values": [
+            "true"
+          ]
+        },
+        {
+          "name": "aria-describedby"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "disabled"
+        }
+      ],
+      "react": "SelectField",
       "story": "components-select--overview",
       "failure": "components-select--failure"
     },
     {
+      "name": "Combobox",
+      "status": "experimental",
+      "selector": ".sg-combobox",
+      "styles": "combobox",
+      "needs": [
+        "content",
+        "field"
+      ],
+      "parts": [
+        ".sg-listbox",
+        ".sg-listbox mark",
+        ".sg-combobox [role=\"status\"]"
+      ],
+      "attributes": [
+        {
+          "name": "aria-controls"
+        },
+        {
+          "name": "aria-invalid",
+          "values": [
+            "true"
+          ]
+        },
+        {
+          "name": "aria-describedby"
+        },
+        {
+          "name": "disabled"
+        }
+      ],
+      "helpers": [
+        "bindCombobox"
+      ],
+      "react": "Combobox",
+      "story": "components-combobox--overview",
+      "failure": "components-combobox--failure"
+    },
+    {
       "name": "Checkbox",
+      "status": "experimental",
       "selector": ".sg-checkbox",
+      "styles": "choice",
+      "parts": [
+        ".sg-choice",
+        ".sg-choice > small"
+      ],
+      "attributes": [
+        {
+          "name": "checked"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "aria-describedby"
+        },
+        {
+          "name": "aria-invalid",
+          "values": [
+            "true"
+          ]
+        }
+      ],
+      "react": "Checkbox",
       "story": "components-checkbox--overview",
       "failure": "components-checkbox--failure"
     },
     {
       "name": "Radio",
+      "status": "experimental",
       "selector": ".sg-radio",
+      "styles": "choice",
+      "parts": [
+        ".sg-choice",
+        ".sg-choice > legend",
+        ".sg-choice > small"
+      ],
+      "attributes": [
+        {
+          "name": "role",
+          "values": [
+            "radiogroup"
+          ]
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "checked"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "aria-describedby"
+        },
+        {
+          "name": "aria-invalid",
+          "values": [
+            "true"
+          ]
+        }
+      ],
+      "react": "RadioGroup",
       "story": "components-radio--overview",
       "failure": "components-radio--failure"
     },
     {
       "name": "Switch",
+      "status": "experimental",
       "selector": ".sg-switch",
+      "styles": "choice",
+      "parts": [
+        ".sg-choice",
+        ".sg-choice > small"
+      ],
+      "attributes": [
+        {
+          "name": "role",
+          "values": [
+            "switch"
+          ]
+        },
+        {
+          "name": "checked"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "aria-describedby"
+        },
+        {
+          "name": "aria-invalid",
+          "values": [
+            "true"
+          ]
+        }
+      ],
+      "react": "Switch",
       "story": "components-switch--overview",
       "failure": "components-switch--failure"
     },
     {
       "name": "Search",
+      "status": "experimental",
       "selector": ".sg-search",
+      "styles": "field",
+      "needs": [
+        "action"
+      ],
+      "parts": [
+        ".sg-search .sg-field"
+      ],
+      "attributes": [
+        {
+          "name": "aria-label"
+        }
+      ],
+      "react": "SearchField",
       "story": "components-search--overview",
       "failure": "components-search--failure"
     },
     {
+      "name": "Time Range",
+      "status": "experimental",
+      "selector": ".sg-time-range",
+      "styles": "time-range",
+      "needs": [
+        "action",
+        "field"
+      ],
+      "parts": [
+        ".sg-time-range-problem",
+        ".sg-time-range > small"
+      ],
+      "attributes": [
+        {
+          "name": "data-minutes"
+        },
+        {
+          "name": "data-apply"
+        },
+        {
+          "name": "aria-pressed",
+          "values": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "aria-describedby"
+        },
+        {
+          "name": "aria-invalid",
+          "values": [
+            "true"
+          ]
+        }
+      ],
+      "helpers": [
+        "bindTimeRange",
+        "checkTimeRange",
+        "toUtcInput",
+        "fromUtcInput"
+      ],
+      "react": "TimeRangeField",
+      "story": "components-time-range--overview",
+      "failure": "components-time-range--failure"
+    },
+    {
+      "name": "Filter",
+      "status": "experimental",
+      "selector": ".sg-field",
+      "styles": "field",
+      "parts": [
+        ".sg-field small"
+      ],
+      "attributes": [],
+      "react": "Field",
+      "story": "components-filter--overview",
+      "failure": "components-filter--failure"
+    },
+    {
+      "name": "Status",
+      "status": "experimental",
+      "selector": ".sg-status",
+      "styles": "status",
+      "parts": [],
+      "attributes": [
+        {
+          "name": "data-state",
+          "values": [
+            "normal",
+            "warning",
+            "critical",
+            "stale",
+            "unknown",
+            "maintenance",
+            "acknowledged",
+            "suppressed",
+            "cleared"
+          ]
+        },
+        {
+          "name": "data-tone",
+          "values": [
+            "neutral",
+            "warning",
+            "success",
+            "info",
+            "danger"
+          ]
+        }
+      ],
+      "react": "Status",
+      "story": "components-status--overview",
+      "failure": "components-status--failure"
+    },
+    {
+      "name": "Severity",
+      "status": "experimental",
+      "selector": ".sg-severity",
+      "styles": "severity",
+      "parts": [],
+      "attributes": [
+        {
+          "name": "data-severity",
+          "values": [
+            "critical",
+            "major",
+            "minor",
+            "warning",
+            "indeterminate",
+            "cleared"
+          ]
+        }
+      ],
+      "helpers": [
+        "compareSeverity"
+      ],
+      "react": "Severity",
+      "story": "components-severity--overview",
+      "failure": "components-severity--failure"
+    },
+    {
+      "name": "Notice",
+      "status": "experimental",
+      "selector": ".sg-notice",
+      "styles": "notice",
+      "parts": [],
+      "attributes": [
+        {
+          "name": "data-state",
+          "values": [
+            "normal",
+            "warning",
+            "critical",
+            "stale",
+            "unknown",
+            "maintenance",
+            "acknowledged",
+            "suppressed",
+            "cleared"
+          ]
+        },
+        {
+          "name": "data-tone",
+          "values": [
+            "neutral",
+            "warning",
+            "success",
+            "info",
+            "danger"
+          ]
+        },
+        {
+          "name": "role",
+          "values": [
+            "status",
+            "alert"
+          ]
+        }
+      ],
+      "react": "Notice",
+      "story": "components-notice--overview",
+      "failure": "components-notice--failure"
+    },
+    {
       "name": "Toast",
+      "status": "experimental",
       "selector": ".sg-toast",
+      "styles": "notice",
+      "needs": [
+        "action"
+      ],
+      "parts": [],
+      "attributes": [
+        {
+          "name": "role",
+          "values": [
+            "status"
+          ]
+        }
+      ],
+      "react": "Toast",
       "story": "components-toast--overview",
       "failure": "components-toast--failure"
     },
     {
       "name": "Badge",
+      "status": "experimental",
       "selector": ".sg-badge",
+      "styles": "status",
+      "parts": [],
+      "attributes": [],
+      "react": "Badge",
       "story": "components-badge--overview",
       "failure": "components-badge--failure"
     },
     {
       "name": "Progress",
+      "status": "experimental",
       "selector": ".sg-progress",
+      "styles": "progress",
+      "parts": [
+        ".sg-progress progress"
+      ],
+      "attributes": [
+        {
+          "name": "value"
+        },
+        {
+          "name": "max"
+        }
+      ],
+      "react": "Progress",
       "story": "components-progress--overview",
       "failure": "components-progress--failure"
     },
     {
+      "name": "Spinner",
+      "status": "experimental",
+      "selector": ".sg-spinner",
+      "styles": "progress",
+      "parts": [],
+      "attributes": [],
+      "react": "Spinner",
+      "story": "components-spinner--overview",
+      "failure": "components-spinner--failure"
+    },
+    {
       "name": "Skeleton",
+      "status": "experimental",
       "selector": ".sg-skeleton",
+      "styles": "progress",
+      "parts": [],
+      "attributes": [
+        {
+          "name": "aria-hidden"
+        },
+        {
+          "name": "aria-busy",
+          "values": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "react": "Skeleton",
       "story": "components-skeleton--overview",
       "failure": "components-skeleton--failure"
     },
     {
       "name": "Tabs",
+      "status": "experimental",
       "selector": ".sg-tabs",
+      "styles": "navigation",
+      "parts": [
+        ".sg-tabs [role=\"tablist\"]",
+        ".sg-tabs [role=\"tab\"]",
+        ".sg-tabs [role=\"tabpanel\"]"
+      ],
+      "attributes": [
+        {
+          "name": "aria-label"
+        },
+        {
+          "name": "aria-controls"
+        },
+        {
+          "name": "aria-selected",
+          "values": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "disabled"
+        }
+      ],
       "helpers": [
         "bindTabs"
       ],
+      "react": "Tabs",
       "story": "components-tabs--overview",
       "failure": "components-tabs--failure"
     },
     {
       "name": "Breadcrumbs",
+      "status": "experimental",
       "selector": ".sg-breadcrumbs",
+      "styles": "navigation",
+      "parts": [
+        ".sg-breadcrumbs ol",
+        ".sg-breadcrumbs li",
+        ".sg-breadcrumbs a"
+      ],
+      "attributes": [
+        {
+          "name": "aria-label"
+        },
+        {
+          "name": "aria-current",
+          "values": [
+            "page"
+          ]
+        }
+      ],
+      "react": "Breadcrumbs",
       "story": "components-breadcrumbs--overview",
       "failure": "components-breadcrumbs--failure"
     },
     {
       "name": "Pagination",
+      "status": "experimental",
       "selector": ".sg-pagination",
+      "styles": "navigation",
+      "parts": [],
+      "attributes": [
+        {
+          "name": "aria-label"
+        },
+        {
+          "name": "aria-current",
+          "values": [
+            "page"
+          ]
+        },
+        {
+          "name": "aria-label"
+        },
+        {
+          "name": "disabled"
+        }
+      ],
+      "react": "Pagination",
       "story": "components-pagination--overview",
       "failure": "components-pagination--failure"
     },
     {
       "name": "Side Navigation",
+      "status": "experimental",
       "selector": ".sg-side-navigation",
+      "styles": "navigation",
+      "parts": [
+        ".sg-side-navigation a"
+      ],
+      "attributes": [
+        {
+          "name": "data-density",
+          "values": [
+            "compact"
+          ]
+        },
+        {
+          "name": "aria-label"
+        },
+        {
+          "name": "aria-current",
+          "values": [
+            "page"
+          ]
+        }
+      ],
+      "react": "SideNavigation",
       "story": "components-side-navigation--overview",
       "failure": "components-side-navigation--failure"
     },
     {
-      "name": "Drawer",
-      "selector": ".sg-drawer",
+      "name": "Application Shell",
+      "status": "experimental",
+      "selector": ".sg-app-shell",
+      "styles": "shell",
+      "needs": [
+        "action"
+      ],
+      "parts": [
+        ".sg-app-skip",
+        ".sg-app-bar",
+        ".sg-app-toggle",
+        ".sg-app-nav"
+      ],
+      "attributes": [
+        {
+          "name": "data-layout",
+          "values": [
+            "inline"
+          ]
+        },
+        {
+          "name": "aria-current",
+          "values": [
+            "page"
+          ]
+        }
+      ],
+      "story": "components-application-shell--overview",
+      "failure": "components-application-shell--failure"
+    },
+    {
+      "name": "Dialog",
+      "status": "experimental",
+      "selector": ".sg-dialog",
+      "styles": "dialog",
+      "needs": [
+        "action"
+      ],
+      "parts": [
+        ".sg-dialog-actions",
+        ".sg-dialog::backdrop"
+      ],
+      "attributes": [
+        {
+          "name": "aria-labelledby"
+        },
+        {
+          "name": "tabindex",
+          "values": [
+            "-1"
+          ]
+        }
+      ],
       "helpers": [
         "openDialog"
       ],
+      "react": "Dialog",
+      "story": "components-dialog--overview",
+      "failure": "components-dialog--failure"
+    },
+    {
+      "name": "Drawer",
+      "status": "experimental",
+      "selector": ".sg-drawer",
+      "styles": "dialog",
+      "needs": [
+        "action"
+      ],
+      "parts": [
+        ".sg-dialog-actions",
+        ".sg-dialog.sg-drawer",
+        ".sg-dialog::backdrop"
+      ],
+      "attributes": [
+        {
+          "name": "aria-labelledby"
+        },
+        {
+          "name": "tabindex",
+          "values": [
+            "-1"
+          ]
+        }
+      ],
+      "helpers": [
+        "openDialog"
+      ],
+      "react": "Drawer",
       "story": "components-drawer--overview",
       "failure": "components-drawer--failure"
     },
     {
       "name": "Tooltip",
+      "status": "experimental",
       "selector": ".sg-tooltip",
+      "styles": "overlay",
+      "needs": [
+        "action"
+      ],
+      "parts": [
+        ".sg-tooltip-anchor"
+      ],
+      "attributes": [
+        {
+          "name": "aria-describedby"
+        }
+      ],
       "helpers": [
         "bindTooltip"
       ],
+      "react": "Tooltip",
       "story": "components-tooltip--overview",
       "failure": "components-tooltip--failure"
     },
     {
       "name": "Popover",
+      "status": "experimental",
       "selector": ".sg-popover",
+      "styles": "overlay",
+      "needs": [
+        "action"
+      ],
+      "parts": [],
+      "attributes": [
+        {
+          "name": "popovertarget"
+        },
+        {
+          "name": "popovertargetaction",
+          "values": [
+            "hide"
+          ]
+        }
+      ],
+      "helpers": [
+        "bindPopover"
+      ],
+      "react": "Popover",
       "story": "components-popover--overview",
       "failure": "components-popover--failure"
     },
     {
+      "name": "Menu",
+      "status": "experimental",
+      "selector": ".sg-menu",
+      "styles": "overlay",
+      "needs": [
+        "action"
+      ],
+      "parts": [
+        ".sg-menu [role=\"menuitem\"]",
+        ".sg-menu hr"
+      ],
+      "attributes": [
+        {
+          "name": "popovertarget"
+        },
+        {
+          "name": "data-variant",
+          "values": [
+            "danger"
+          ]
+        },
+        {
+          "name": "aria-disabled",
+          "values": [
+            "true"
+          ]
+        }
+      ],
+      "helpers": [
+        "bindMenu"
+      ],
+      "react": "Menu",
+      "story": "components-menu--overview",
+      "failure": "components-menu--failure"
+    },
+    {
+      "name": "Table",
+      "status": "experimental",
+      "selector": ".sg-table",
+      "styles": "table",
+      "parts": [
+        ".sg-table-scroll",
+        ".sg-table-message"
+      ],
+      "attributes": [
+        {
+          "name": "aria-sort",
+          "values": [
+            "ascending",
+            "descending"
+          ]
+        },
+        {
+          "name": "data-numeric"
+        },
+        {
+          "name": "data-state",
+          "values": [
+            "stale"
+          ]
+        },
+        {
+          "name": "data-tone",
+          "values": [
+            "danger"
+          ]
+        },
+        {
+          "name": "data-select"
+        },
+        {
+          "name": "data-select-all"
+        },
+        {
+          "name": "aria-busy",
+          "values": [
+            "true"
+          ]
+        }
+      ],
+      "helpers": [
+        "sortRows",
+        "formatValue",
+        "bindTableSelection",
+        "bindVirtualRows",
+        "rowWindow"
+      ],
+      "react": "Table",
+      "story": "components-table--overview",
+      "failure": "components-table--failure"
+    },
+    {
+      "name": "Event Log",
+      "status": "experimental",
+      "selector": ".sg-log",
+      "styles": "log",
+      "needs": [
+        "action",
+        "severity"
+      ],
+      "parts": [
+        ".sg-log-time",
+        ".sg-log-source",
+        ".sg-log-message",
+        ".sg-log-summary"
+      ],
+      "attributes": [
+        {
+          "name": "data-follow"
+        }
+      ],
+      "helpers": [
+        "bindEventLog"
+      ],
+      "react": "EventLog",
+      "story": "components-event-log--overview",
+      "failure": "components-event-log--failure"
+    },
+    {
+      "name": "Metric",
+      "status": "experimental",
+      "selector": ".sg-metric",
+      "styles": "metric",
+      "parts": [
+        ".sg-metric dt",
+        ".sg-metric dt + dd",
+        ".sg-metric dd"
+      ],
+      "attributes": [
+        {
+          "name": "data-state",
+          "values": [
+            "stale",
+            "unknown"
+          ]
+        }
+      ],
+      "helpers": [
+        "formatValue"
+      ],
+      "react": "Metric",
+      "story": "components-metric--overview",
+      "failure": "components-metric--failure"
+    },
+    {
+      "name": "Trend",
+      "status": "experimental",
+      "selector": "sg-trend",
+      "styles": "trend",
+      "needs": [
+        "action"
+      ],
+      "parts": [
+        ".sg-trend-legend",
+        ".sg-trend-graph",
+        ".sg-trend-range",
+        ".sg-trend-controls",
+        ".sg-trend-reading"
+      ],
+      "attributes": [],
+      "register": "@signal/ui/trend",
+      "property": "model",
+      "events": [
+        "sg-trend-select",
+        "sg-trend-error"
+      ],
+      "react": "Trend",
+      "story": "components-trend--overview",
+      "failure": "components-trend--failure"
+    },
+    {
+      "name": "Topology",
+      "status": "experimental",
+      "selector": "sg-topology",
+      "styles": "topology",
+      "needs": [
+        "action",
+        "status",
+        "table"
+      ],
+      "parts": [
+        ".sg-topology-map",
+        ".sg-topology-node",
+        ".sg-topology-link",
+        ".sg-topology-sign",
+        ".sg-topology-text"
+      ],
+      "attributes": [],
+      "register": "@signal/ui/topology",
+      "property": "model",
+      "events": [
+        "sg-topology-select",
+        "sg-topology-error"
+      ],
+      "react": "Topology",
+      "story": "components-topology--overview",
+      "failure": "components-topology--failure"
+    },
+    {
       "name": "Empty State",
+      "status": "experimental",
       "selector": ".sg-empty-state",
+      "styles": "notice",
+      "needs": [
+        "action"
+      ],
+      "parts": [
+        ".sg-empty-state > strong",
+        ".sg-empty-state p"
+      ],
+      "attributes": [],
+      "react": "EmptyState",
       "story": "components-empty-state--overview",
       "failure": "components-empty-state--failure"
+    },
+    {
+      "name": "Card",
+      "status": "experimental",
+      "selector": ".sg-card",
+      "styles": "content",
+      "parts": [],
+      "attributes": [
+        {
+          "name": "data-inset",
+          "values": [
+            "none"
+          ]
+        }
+      ],
+      "react": "Card",
+      "story": "components-card--overview",
+      "failure": "components-card--failure"
+    },
+    {
+      "name": "Disclosure",
+      "status": "experimental",
+      "selector": ".sg-disclosure",
+      "styles": "content",
+      "parts": [
+        ".sg-disclosure > summary"
+      ],
+      "attributes": [
+        {
+          "name": "open"
+        }
+      ],
+      "react": "Disclosure",
+      "story": "components-disclosure--overview",
+      "failure": "components-disclosure--failure"
+    },
+    {
+      "name": "Code Block",
+      "status": "experimental",
+      "selector": ".sg-code-block",
+      "styles": "content",
+      "needs": [
+        "action"
+      ],
+      "parts": [
+        ".sg-code-block pre"
+      ],
+      "attributes": [],
+      "helpers": [
+        "copyText"
+      ],
+      "react": "CodeBlock",
+      "story": "components-code-block--overview",
+      "failure": "components-code-block--failure"
+    },
+    {
+      "name": "Visually Hidden",
+      "status": "experimental",
+      "selector": ".sg-visually-hidden",
+      "styles": "content",
+      "parts": [],
+      "attributes": [],
+      "react": "VisuallyHidden",
+      "story": "components-visually-hidden--overview",
+      "failure": "components-visually-hidden--failure"
+    }
+  ],
+  "deprecations": [
+    {
+      "kind": "class",
+      "name": "folio-mark",
+      "replacement": "sg-mark",
+      "since": "0.2.0",
+      "removal": "0.2.0",
+      "note": "The class had no Signal prefix and could match host markup."
+    },
+    {
+      "kind": "variable",
+      "name": "--display",
+      "replacement": "--sg-display",
+      "since": "0.2.0",
+      "removal": "0.2.0",
+      "note": "The variable had no Signal prefix and could change host styles."
+    },
+    {
+      "kind": "variable",
+      "name": "--label",
+      "replacement": "--sg-mono",
+      "since": "0.2.0",
+      "removal": "0.2.0",
+      "note": "The variable had no Signal prefix and could change host styles."
+    },
+    {
+      "kind": "variable",
+      "name": "--art",
+      "replacement": "--sg-art",
+      "since": "0.2.0",
+      "removal": "0.2.0",
+      "note": "The variable had no Signal prefix and could change host styles."
     }
   ]
 }

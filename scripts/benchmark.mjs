@@ -35,11 +35,42 @@ try {
       }
       return durations;
     });
+    const virtual = await page.evaluate(async () => {
+      const {bindVirtualRows} = await import('./ui/index.js');
+      const scroll = document.createElement('div');
+      scroll.className = 'sg-table-scroll';
+      const table = document.createElement('table');
+      table.className = 'sg-table';
+      scroll.append(table);
+      document.body.replaceChildren(scroll);
+      const start = performance.now();
+      bindVirtualRows(table, {
+        rows: Array.from({length:10000}, (_,i) => i),
+        render(value) {
+          const row = document.createElement('tr');
+          for (let i=0; i<6; i++) row.insertCell().textContent = 'Value ' + value;
+          return row;
+        },
+      });
+      void scroll.offsetHeight;
+      const first = +(performance.now()-start).toFixed(2);
+      const steps = [];
+      for (let i=0; i<60; i++) {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        const begin = performance.now();
+        scroll.scrollTop += 700;
+        scroll.dispatchEvent(new Event('scroll'));
+        void scroll.offsetHeight;
+        steps.push(+(performance.now()-begin).toFixed(2));
+      }
+      steps.sort((a,b) => a-b);
+      return {measurement:'10,000 synthetic rows with bindVirtualRows, script and layout without paint, ms', first, median:steps[30], p95:steps[56]};
+    });
     const ordered = samples.toSorted((a,b) => a-b);
     const result = {
       environment: [platform(),release(),arch(),cpus()[0].model,'Chromium '+browser.version()],
       measurement: '100 synthetic rows, sort and reorder through two animation frames, ms',
-      samples, median:(ordered[14]+ordered[15])/2, p95:ordered[28],
+      samples, median:(ordered[14]+ordered[15])/2, p95:ordered[28], virtual,
     };
     await mkdir('artifacts', {recursive:true});
     await writeFile('artifacts/benchmark.json', JSON.stringify(result,null,2));
