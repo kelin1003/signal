@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+pnpm-lock.yaml linguist-generated
+tests/public-api.json linguist-generated
